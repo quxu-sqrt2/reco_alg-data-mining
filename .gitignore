@@ -1,0 +1,25 @@
+# 数据与产物
+data/*
+!data/.gitkeep
+outputs/*
+!outputs/.gitkeep
+checkpoints/
+*.sqlite
+*.parquet
+*.jsonl.gz
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 编辑器与系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
