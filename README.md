@@ -19,6 +19,17 @@ data/            原始与中间数据（不进版本库）
 outputs/         实验结果、图表、模型缓存（不进版本库）
 ```
 
+## Demo
+
+`demo/index.html`，单文件，双击打开。八个真实用户案例，左栏是只看喜欢（ItemCF），右栏是减去讨厌（正负画像），左栏里被他打过 1–2 星的条目会标红。
+
+重新生成：
+
+```bash
+python scripts/build_demo.py --users 8 --scan 15000
+python scripts/build_demo_html.py
+```
+
 ## 快速开始
 
 ```bash

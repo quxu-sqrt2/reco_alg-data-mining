@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>推荐对比 Demo</title>
+<style>
+:root { color-scheme: light }
+* { box-sizing: border-box }
+body {
+  margin: 0; background: #f7f4ee; color: #1c1a18;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: 1.6;
+}
+header { padding: 28px 32px 18px; border-bottom: 1px solid #ddd6c9 }
+h1 { margin: 0 0 6px; font-size: 24px; font-weight: 600; letter-spacing: .5px }
+.sub { color: #6d6558; font-size: 14px }
+.wrap { display: flex; gap: 0; align-items: stretch; min-height: calc(100vh - 92px) }
+aside { width: 168px; border-right: 1px solid #ddd6c9; padding: 18px 14px; flex-shrink: 0 }
+aside .label { font-size: 12px; color: #8a8272; margin-bottom: 10px; letter-spacing: 1px }
+.case-btn {
+  display: block; width: 100%; text-align: left; margin-bottom: 6px;
+  padding: 8px 10px; border: 1px solid transparent; background: transparent;
+  font: inherit; font-size: 14px; color: #3a352e; cursor: pointer; border-radius: 3px;
+}
+.case-btn:hover { background: #efeade }
+.case-btn.on { background: #fff; border-color: #c9c0ae; font-weight: 600 }
+main { flex: 1; padding: 24px 32px 40px; overflow-y: auto }
+.profile { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 22px }
+.profile > div { flex: 1; min-width: 280px }
+.profile h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #6d6558; letter-spacing: 1px }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.chip { padding: 3px 10px; border-radius: 999px; font-size: 13px; border: 1px solid #d5cbb8; background: #fff }
+.chip.bad { border-color: #d9a99c; background: #fdf1ee; color: #8d3626 }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px }
+@media (max-width: 900px) { .cols { grid-template-columns: 1fr } }
+.col { background: #fff; border: 1px solid #ddd6c9; border-radius: 4px; overflow: hidden }
+.col-head { padding: 12px 16px; border-bottom: 1px solid #e9e3d7; font-size: 14px }
+.col-head b { font-weight: 600 }
+.col-head span { color: #7d7466; font-size: 12px; margin-left: 6px }
+ol { margin: 0; padding: 6px 0; list-style: none }
+li { display: flex; gap: 10px; padding: 7px 16px; font-size: 14px; align-items: baseline }
+li .no { color: #a49a88; font-size: 12px; width: 16px; flex-shrink: 0; font-variant-numeric: tabular-nums }
+li .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+li.hit { background: #fdf1ee }
+li.hit .name { color: #8d3626 }
+.tag { font-size: 11px; color: #8d3626; border: 1px solid #e2b6a8; padding: 0 5px; border-radius: 2px; flex-shrink: 0 }
+.note { margin-top: 20px; padding: 14px 16px; border-left: 3px solid #b3432f; background: #fbf7ef; font-size: 14px; color: #4a443a }
+.note b { color: #8d3626 }
+.foot { margin-top: 16px; font-size: 12px; color: #8a8272 }
+</style>
+</head>
+<body>
+<header>
+  <h1>左栏只看你喜欢的，右栏还知道你讨厌什么</h1>
+  <div class="sub" id="proto"></div>
+</header>
+<div class="wrap">
+  <aside><div class="label">选择用户</div><div id="cases"></div></aside>
+  <main>
+    <div class="profile">
+      <div><h3>他给过 4–5 星的</h3><div class="chips" id="liked"></div></div>
+      <div><h3>他给过 1–2 星的</h3><div class="chips" id="disliked"></div></div>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <div class="col-head"><b>只看喜欢</b><span>ItemCF · 不区分喜恶</span></div>
+        <ol id="left"></ol>
+      </div>
+      <div class="col">
+        <div class="col-head"><b>减去讨厌</b><span>正负画像 · α=0.5</span></div>
+        <ol id="right"></ol>
+      </div>
+    </div>
+    <div class="note" id="note"></div>
+    <div class="foot" id="foot"></div>
+  </main>
+</div>
+<script>
+const DATA = {"protocol": "每个用户的候选集 = 99 个随机未交互商品 + 该用户打过 1–2 星的全部商品 + 测试项", "note": "左栏只用 4–5 星的正反馈；右栏在此基础上减掉与 1–2 星商品的相似度（α=0.5）", "cases": [{"id": "案例 1", "liked": ["Nero Wolfe: The Complete Classic Whodunit Series", "Vikings: Season 2 (DVD)", "Vikings: Season 1", "B001B1RFSW", "B0056GLNLI", "American History X (DVD)"], "disliked": ["B004SUDQBS", "The Good German [DVD]", "Carol", "B00011V8J0"], "left": [{"asin": "B000OY8NBK", "title": "The Good German [DVD]", "disliked": true}, {"asin": "B00DHHWXYY", "title": "The Great Gatsby (Two-Disc Special Edition DVD)", "disliked": false}, {"asin": "B00005JKQ6", "title": "The Swimmer [DVD]", "disliked": false}, {"asin": "078324228X", "title": "The Hurricane", "disliked": false}, {"asin": "B0001NBMH6", "title": "The Enemy Below", "disliked": false}, {"asin": "6305428557", "title": "The Englishman Who Went Up a Hill But Came Down a Mountain", "disliked": false}, {"asin": "B004SIP71M", "title": "Doubt", "disliked": false}, {"asin": "B0189H44UM", "title": "Carol", "disliked": true}, {"asin": "B00VSG3L5G", "title": "Game of Thrones: Season 5", "disliked": false}, {"asin": "B0000Y40PW", "title": "Oz: Season 3", "disliked": false}], "right": [{"asin": "B00DHHWXYY", "title": "The Great Gatsby (Two-Disc Special Edition DVD)", "disliked": false}, {"asin": "B00005JKQ6", "title": "The Swimmer [DVD]", "disliked": false}, {"asin": "078324228X", "title": "The Hurricane", "disliked": false}, {"asin": "B0001NBMH6", "title": "The Enemy Below", "disliked": false}, {"asin": "6305428557", "title": "The Englishman Who Went Up a Hill But Came Down a Mountain", "disliked": false}, {"asin": "B00VSG3L5G", "title": "Game of Thrones: Season 5", "disliked": false}, {"asin": "B0000Y40PW", "title": "Oz: Season 3", "disliked": false}, {"asin": "B002USF1WC", "title": "JENNIFER'S BODY", "disliked": false}, {"asin": "B004SIP71M", "title": "Doubt", "disliked": false}, {"asin": "B004G7XCS0", "title": "Mystery Science Theater 3000: Vol. XX", "disliked": false}], "left_neg_hits": 2, "right_neg_hits": 0, "dropped": [{"title": "The Good German [DVD]"}, {"title": "Carol"}]}, {"id": "案例 2", "liked": ["Star 80 [DVD]", "The Lord of the Rings - The Fellowship of the Ring (Platinum Series Special Extended Editi", "A Beautiful Mind", "Snow White and the Seven Dwarfs (Disney Special Platinum Edition)", "Hannibal (Two-Disc Special Edition)", "One Flew over the Cuckoo's Nest (Two-Disc Special Edition)"], "disliked": ["Wendigo [DVD]", "The Grey Zone"], "left": [{"asin": "B00002E223", "title": "Anchors Aweigh", "disliked": false}, {"asin": "B00005JNQA", "title": "The Interpreter (Widescreen Edition)", "disliked": false}, {"asin": "B0007V6ITE", "title": "Blade Trinity (Unrated Version)", "disliked": false}, {"asin": "B000087EYX", "title": "The Grey Zone", "disliked": true}, {"asin": "B00005JPLW", "title": "300 (Two-Disc Special Edition)", "disliked": false}, {"asin": "B000BPL2EM", "title": "Flash, The: The Complete Series [DVD]", "disliked": false}, {"asin": "B0000AM6JI", "title": "Carlito's Way", "disliked": false}, {"asin": "B0013FSL3E", "title": "Wall-E (Single-Disc Edition)", "disliked": false}, {"asin": "B00006SFJM", "title": "Wendigo [DVD]", "disliked": true}, {"asin": "B000083C5F", "title": "Three Colors Trilogy (Blue / White / Red) [DVD]", "disliked": false}], "right": [{"asin": "B00002E223", "title": "Anchors Aweigh", "disliked": false}, {"asin": "B00005JNQA", "title": "The Interpreter (Widescreen Edition)", "disliked": false}, {"asin": "B0007V6ITE", "title": "Blade Trinity (Unrated Version)", "disliked": false}, {"asin": "B00005JPLW", "title": "300 (Two-Disc Special Edition)", "disliked": false}, {"asin": "B000BPL2EM", "title": "Flash, The: The Complete Series [DVD]", "disliked": false}, {"asin": "B0000AM6JI", "title": "Carlito's Way", "disliked": false}, {"asin": "B0013FSL3E", "title": "Wall-E (Single-Disc Edition)", "disliked": false}, {"asin": "B000083C5F", "title": "Three Colors Trilogy (Blue / White / Red) [DVD]", "disliked": false}, {"asin": "B00347AIRQ", "title": "The Two Mrs Grenvilles", "disliked": false}, {"asin": "B002VECLVO", "title": "A Single Man", "disliked": false}], "left_neg_hits": 2, "right_neg_hits": 0, "dropped": [{"title": "The Grey Zone"}, {"title": "Wendigo [DVD]"}]}, {"id": "案例 3", "liked": ["Notting Hill", "Wall-E (Single-Disc Edition)", "The Lady in White [DVD]", "A Christmas Carol: The Musical", "Sleepless in Seattle (10th Anniversary Edition)", "Extremely Loud & Incredibly Close (DVD)"], "disliked": ["B000I0RR80", "Pinocchio (Disney Gold Classic Collection) [DVD]", "Peter Pan (45th Anniversary Limited Edition) [VHS]"], "left": [{"asin": "B00001QEE9", "title": "Pinocchio (Disney Gold Classic Collection) [DVD]", "disliked": true}, {"asin": "078881172X", "title": "Peter Pan (45th Anniversary Limited Edition) [VHS]", "disliked": true}, {"asin": "B0002I838G", "title": "Bug [DVD]", "disliked": false}, {"asin": "B0002I838G", "title": "Bug [DVD]", "disliked": false}, {"asin": "B00000K3U3", "title": "The Tingler", "disliked": false}, {"asin": "B0007G89FK", "title": "Being Julia", "disliked": false}, {"asin": "B00CAAU39G", "title": "Scary Movie 5 (Unrated) (Blu-ray + DVD + UltraViolet)", "disliked": false}, {"asin": "B002FHGESI", "title": "Sin Nombre", "disliked": false}, {"asin": "B00AEBB8NS", "title": "Runaway Bride (1999)", "disliked": false}, {"asin": "B009UWYFFK", "title": "Hotel Transylvania (Blu-ray / DVD)", "disliked": false}], "right": [{"asin": "B0002I838G", "title": "Bug [DVD]", "disliked": false}, {"asin": "B0002I838G", "title": "Bug [DVD]", "disliked": false}, {"asin": "B00000K3U3", "title": "The Tingler", "disliked": false}, {"asin": "B0007G89FK", "title": "Being Julia", "disliked": false}, {"asin": "B00CAAU39G", "title": "Scary Movie 5 (Unrated) (Blu-ray + DVD + UltraViolet)", "disliked": false}, {"asin": "B002FHGESI", "title": "Sin Nombre", "disliked": false}, {"asin": "B00AEBB8NS", "title": "Runaway Bride (1999)", "disliked": false}, {"asin": "B009UWYFFK", "title": "Hotel Transylvania (Blu-ray / DVD)", "disliked": false}, {"asin": "B001N44BVQ", "title": "Body of Lies (Widescreen Edition)", "disliked": false}, {"asin": "B0001I55RE", "title": "The Ugly Dachshund", "disliked": false}], "left_neg_hits": 2, "right_neg_hits": 0, "dropped": [{"title": "Pinocchio (Disney Gold Classic Collection) [DVD]"}, {"title": "Peter Pan (45th Anniversary Limited Edition) [VHS]"}]}, {"id": "案例 4", "liked": ["Arizona Sky", "Milk", "The Andy Griffith Show - The Complete First Season", "Gods and Monsters (Widescreen Collector's Edition)", "The Private Navy of Sgt. O'Farrell", "Michael Jackson: Number Ones"], "disliked": ["First Sunday", "4 Little Girls (DVD)"], "left": [{"asin": "B0014QLEI6", "title": "First Sunday", "disliked": true}, {"asin": "B000B5XOZC", "title": "Christmas in Connecticut", "disliked": false}, {"asin": "B000053V7G", "title": "4 Little Girls (DVD)", "disliked": true}, {"asin": "B00009AOBH", "title": "For Love or Money", "disliked": false}, {"asin": "B00003CXHG", "title": "Keeping The Faith", "disliked": false}, {"asin": "B01GUVOYMM", "title": "Warcraft [DVD]", "disliked": false}, {"asin": "6304602944", "title": "Tango and Cash", "disliked": false}, {"asin": "B000O76ZRG", "title": "Critic's Choice", "disliked": false}, {"asin": "B00013RBX0", "title": "Futurama: Volume Three", "disliked": false}, {"asin": "B000AGTPUK", "title": "The Polar Express (Widescreen Edition) [DVD]", "disliked": false}], "right": [{"asin": "B000B5XOZC", "title": "Christmas in Connecticut", "disliked": false}, {"asin": "B00009AOBH", "title": "For Love or Money", "disliked": false}, {"asin": "B00003CXHG", "title": "Keeping The Faith", "disliked": false}, {"asin": "B01GUVOYMM", "title": "Warcraft [DVD]", "disliked": false}, {"asin": "6304602944", "title": "Tango and Cash", "disliked": false}, {"asin": "B000O76ZRG", "title": "Critic's Choice", "disliked": false}, {"asin": "B00013RBX0", "title": "Futurama: Volume Three", "disliked": false}, {"asin": "B000AGTPUK", "title": "The Polar Express (Widescreen Edition) [DVD]", "disliked": false}, {"asin": "B00005LK94", "title": "Fly Away Home (Special Edition) [DVD]", "disliked": false}, {"asin": "B001C9S0F0", "title": "Dallas: Season 10", "disliked": false}], "left_neg_hits": 2, "right_neg_hits": 0, "dropped": [{"title": "First Sunday"}, {"title": "4 Little Girls (DVD)"}]}, {"id": "案例 5", "liked": ["TaleSpin, Volume 2", "Mission: Impossible - The Fourth TV Season", "TaleSpin Volume 1", "The Wild Wild West: The Complete Series (1965)", "Masterpiece Mystery: Inspector Lewis Season Six", "Captain America: The Winter Soldier"], "disliked": ["Agatha Christie's Marple, Series 1", "3rd Rock from the Sun: The Complete Series", "A Recipe for Success: The Making of Cloudy with a Chance of Meatballs"], "left": [{"asin": "B00LG6YEKE", "title": "How to Train Your Dragon 2", "disliked": false}, {"asin": "B0007Y3XRG", "title": "Agatha Christie's Marple, Series 1", "disliked": true}, {"asin": "B07886H8TF", "title": "Thor: Ragnarok", "disliked": false}, {"asin": "B000PC6YTY", "title": "Foyle's War: Set Four", "disliked": false}, {"asin": "B00BM2JVAA", "title": "3rd Rock from the Sun: The Complete Series", "disliked": true}, {"asin": "B0716P62SQ", "title": "Chicago Justice: Season One [DVD]", "disliked": false}, {"asin": "B001ECDVH2", "title": "The Incredible Hulk: The Complete Series [DVD]", "disliked": false}, {"asin": "B00J2F6CTC", "title": "Sodom And Gomorrah", "disliked": false}, {"asin": "B0038M2SAW", "title": "Life On Mars: The Complete Collection (U.K.)", "disliked": false}, {"asin": "B00S6MBH4W", "title": "Wild [Blu-ray]", "disliked": false}], "right": [{"asin": "B00LG6YEKE", "title": "How to Train Your Dragon 2", "disliked": false}, {"asin": "B07886H8TF", "title": "Thor: Ragnarok", "disliked": false}, {"asin": "B000PC6YTY", "title": "Foyle's War: Set Four", "disliked": false}, {"asin": "B0716P62SQ", "title": "Chicago Justice: Season One [DVD]", "disliked": false}, {"asin": "B001ECDVH2", "title": "The Incredible Hulk: The Complete Series [DVD]", "disliked": false}, {"asin": "B00J2F6CTC", "title": "Sodom And Gomorrah", "disliked": false}, {"asin": "B0038M2SAW", "title": "Life On Mars: The Complete Collection (U.K.)", "disliked": false}, {"asin": "B00S6MBH4W", "title": "Wild [Blu-ray]", "disliked": false}, {"asin": "B0009NZ2XS", "title": "Dunston Checks In", "disliked": false}, {"asin": "B01LW6G2K4", "title": "Nine Lives", "disliked": false}], "left_neg_hits": 2, "right_neg_hits": 0, "dropped": [{"title": "Agatha Christie's Marple, Series 1"}, {"title": "3rd Rock from the Sun: The Complete Series"}]}, {"id": "案例 6", "liked": ["DOCTOR STRANGE", "Hang 'Em High", "Spider-Man: Homecoming [Blu-ray]", "B076X7F6BC", "AVENGERS: INFINITY WAR"], "disliked": ["King Kong", "X-men: Apocalypse [Blu-ray + DVD + Digital HD]]", "Batman: Year One [Blu-ray]"], "left": [{"asin": "B01G9AXWH2", "title": "X-men: Apocalypse [Blu-ray + DVD + Digital HD]]", "disliked": true}, {"asin": "B00267QOEQ", "title": "The Waterboy [Blu-ray]", "disliked": false}, {"asin": "B00Q3DMJZW", "title": "Nightcrawler", "disliked": false}, {"asin": "B004LWZVZM", "title": "The Conspirator (Deluxe Edition) [Blu-ray]", "disliked": false}, {"asin": "B07DLJ9FF4", "title": "Love at First Bark", "disliked": false}, {"asin": "B071YQ222R", "title": "King Kong", "disliked": true}, {"asin": "B006HGXGWA", "title": "Dumb & Dumber: Unrated / The Mask (Double Feature) [Blu-ray]", "disliked": false}, {"asin": "B00005O06J", "title": "Hannah and Her Sisters", "disliked": false}, {"asin": "B00KOW4B0E", "title": "On the Beach", "disliked": false}, {"asin": "B0002WZTIY", "title": "The Naked Jungle [DVD]", "disliked": false}], "right": [{"asin": "B00267QOEQ", "title": "The Waterboy [Blu-ray]", "disliked": false}, {"asin": "B00Q3DMJZW", "title": "Nightcrawler", "disliked": false}, {"asin": "B004LWZVZM", "title": "The Conspirator (Deluxe Edition) [Blu-ray]", "disliked": false}, {"asin": "B07DLJ9FF4", "title": "Love at First Bark", "disliked": false}, {"asin": "B006HGXGWA", "title": "Dumb & Dumber: Unrated / The Mask (Double Feature) [Blu-ray]", "disliked": false}, {"asin": "B00005O06J", "title": "Hannah and Her Sisters", "disliked": false}, {"asin": "B00KOW4B0E", "title": "On the Beach", "disliked": false}, {"asin": "B0002WZTIY", "title": "The Naked Jungle [DVD]", "disliked": false}, {"asin": "B00UL9050A", "title": "Survivor", "disliked": false}, {"asin": "B0039UU3EQ", "title": "Under The Rainbow", "disliked": false}], "left_neg_hits": 2, "right_neg_hits": 0, "dropped": [{"title": "X-men: Apocalypse [Blu-ray + DVD + Digital HD]]"}, {"title": "King Kong"}]}, {"id": "案例 7", "liked": ["Kingdom of Heaven", "Van Damme Four-Feature Film Set (Hard Target / Lionheart / Sudden Death / The Quest)", "The Karate Kid 5-Movie Collection (The Karate Kid / The Karate Kid (Part 2) / The Karate K", "B0002WZTPC", "B00028G7GQ", "Iron Eagle II"], "disliked": ["Star Trek Beyond (BD/DVD/Digital HD Combo)", "Star Trek Into Darkness"], "left": [{"asin": "B073RW6NGL", "title": "Spider-Man: Homecoming [Blu-ray]", "disliked": false}, {"asin": "B01IS31U6S", "title": "Star Trek Beyond (BD/DVD/Digital HD Combo)", "disliked": true}, {"asin": "B00AZMFK3K", "title": "Star Trek Into Darkness", "disliked": true}, {"asin": "B06XPGJT7X", "title": "Murder 101 Collection", "disliked": false}, {"asin": "B01ELI90R0", "title": "Shrek 4-Movie Collection", "disliked": false}, {"asin": "B009AMANH4", "title": "Lincoln (Blu-ray+DVD)", "disliked": false}, {"asin": "B001B3LILU", "title": "A Grandpa for Christmas", "disliked": false}, {"asin": "B00S58LCB0", "title": "Sound of Music 50th Anniversary Edition", "disliked": false}, {"asin": "B006MOYFU4", "title": "The Lion King II: Simba's Pride Special Edition (Two-Disc Blu-ray/DVD Combo in Blu-ray Pac", "disliked": false}, {"asin": "B001UHOWX8", "title": "White Christmas [Blu-ray]", "disliked": false}], "right": [{"asin": "B073RW6NGL", "title": "Spider-Man: Homecoming [Blu-ray]", "disliked": false}, {"asin": "B06XPGJT7X", "title": "Murder 101 Collection", "disliked": false}, {"asin": "B01ELI90R0", "title": "Shrek 4-Movie Collection", "disliked": false}, {"asin": "B009AMANH4", "title": "Lincoln (Blu-ray+DVD)", "disliked": false}, {"asin": "B001B3LILU", "title": "A Grandpa for Christmas", "disliked": false}, {"asin": "B00S58LCB0", "title": "Sound of Music 50th Anniversary Edition", "disliked": false}, {"asin": "B006MOYFU4", "title": "The Lion King II: Simba's Pride Special Edition (Two-Disc Blu-ray/DVD Combo in Blu-ray Pac", "disliked": false}, {"asin": "B001UHOWX8", "title": "White Christmas [Blu-ray]", "disliked": false}, {"asin": "B017AJ0LPC", "title": "Legend - The Complete Series", "disliked": false}, {"asin": "B00005JOEB", "title": "My Three Sons: Season 1, Vol. 1", "disliked": false}], "left_neg_hits": 2, "right_neg_hits": 0, "dropped": [{"title": "Star Trek Beyond (BD/DVD/Digital HD Combo)"}, {"title": "Star Trek Into Darkness"}]}, {"id": "案例 8", "liked": ["The Lord of the Rings: The Return of the King", "An Evening with the Dixie Chicks", "Tootsie", "The Hobbit: An Unexpected Journey (Blu-ray)", "4 Film Favorites: Nightmare on Elm Street 5-8 (Freddy vs Jason, Freddy's Dead: The Final N", "4 Film Favorites: Nightmare on Elm Street 1-4 (A Nightmare on Elm Street, Nightmare on Elm"], "disliked": ["The Polar Express", "Horton Hears a Who", "Dr. Seuss' The Lorax [DVD]", "Salem Witch Trials featuring Kirstie Alley"], "left": [{"asin": "0780630866", "title": "A Nightmare on Elm Street 3 - Dream Warriors", "disliked": false}, {"asin": "B0013D8LAE", "title": "Night of the Living Dead", "disliked": false}, {"asin": "6305168911", "title": "Home Alone 3 [DVD]", "disliked": false}, {"asin": "B0012Q732O", "title": "10,000 B.C.", "disliked": false}, {"asin": "B00275EHFU", "title": "Saw VI (Widescreen Unrated Edition)", "disliked": false}, {"asin": "B00008K77J", "title": "Sabretooth", "disliked": false}, {"asin": "B005LAIH4A", "title": "Dr. Seuss' The Lorax [DVD]", "disliked": true}, {"asin": "B001DPHDCY", "title": "Horton Hears a Who", "disliked": true}, {"asin": "B008C3AW78", "title": "Santa Paws 2: The Santa Pups", "disliked": false}, {"asin": "0800177967", "title": "Glory", "disliked": false}], "right": [{"asin": "0780630866", "title": "A Nightmare on Elm Street 3 - Dream Warriors", "disliked": false}, {"asin": "B0013D8LAE", "title": "Night of the Living Dead", "disliked": false}, {"asin": "6305168911", "title": "Home Alone 3 [DVD]", "disliked": false}, {"asin": "B0012Q732O", "title": "10,000 B.C.", "disliked": false}, {"asin": "B00275EHFU", "title": "Saw VI (Widescreen Unrated Edition)", "disliked": false}, {"asin": "B00008K77J", "title": "Sabretooth", "disliked": false}, {"asin": "B008C3AW78", "title": "Santa Paws 2: The Santa Pups", "disliked": false}, {"asin": "0800177967", "title": "Glory", "disliked": false}, {"asin": "0784011168", "title": "Jacob's Ladder [DVD]", "disliked": false}, {"asin": "B0034G4P8A", "title": "Thor [Blu-ray]", "disliked": false}], "left_neg_hits": 2, "right_neg_hits": 0, "dropped": [{"title": "Dr. Seuss' The Lorax [DVD]"}, {"title": "Horton Hears a Who"}]}]};
+const palette = (list, bad) => list.map(t => `<span class="chip${bad ? ' bad' : ''}">${esc(t)}</span>`).join('');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isAsin = t => /^B0[A-Z0-9]{8}$/.test(t) || /^B1[A-Z0-9]{8}$/.test(t);
+
+function render(i) {
+  const c = DATA.cases[i];
+  document.getElementById('liked').innerHTML = palette(c.liked, false);
+  document.getElementById('disliked').innerHTML = palette(c.disliked, true);
+  const list = (el, items) => {
+    document.getElementById(el).innerHTML = items.map((x, k) => {
+      const name = isAsin(x.title) ? '（该条目在元数据中无标题）' : x.title;
+      return `<li class="${x.disliked ? 'hit' : ''}"><span class="no">${k+1}</span>
+        <span class="name">${esc(name)}</span>
+        ${x.disliked ? '<span class="tag">你打过 1–2 星</span>' : ''}</li>`;
+    }).join('');
+  };
+  list('left', c.left);
+  list('right', c.right);
+  const dropped = c.dropped.filter(d => !isAsin(d.title)).map(d => '《' + d.title + '》');
+  document.getElementById('note').innerHTML = c.left_neg_hits > 0
+    ? `只看喜欢时，前十里有 <b>${c.left_neg_hits}</b> 部是他明确打过 1–2 星的；加上负反馈后降到 <b>${c.right_neg_hits}</b> 部。` +
+      (dropped.length ? ` 被挤掉的是 ${dropped.slice(0, 3).join('、')}。` : '')
+    : `这个用户的负反馈没有进入前十，两栏结果一致。`;
+  document.querySelectorAll('.case-btn').forEach((b, k) => b.classList.toggle('on', k === i));
+}
+
+document.getElementById('proto').textContent = DATA.protocol;
+document.getElementById('cases').innerHTML = DATA.cases
+  .map((c, i) => `<button class="case-btn" onclick="render(${i})">${esc(c.id)}</button>`).join('');
+document.getElementById('foot').textContent = DATA.note;
+render(0);
+</script>
+</body>
+</html>
