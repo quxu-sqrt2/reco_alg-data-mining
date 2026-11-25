@@ -24,9 +24,11 @@ class ItemCF:
 
     name = "itemcf"
 
-    def __init__(self, data, min_rating: float = 4.0):
+    def __init__(self, data, min_rating: float = 4.0, name: str | None = None):
         tr = data["train"]
         n_user, n_item = n_users(data), n_items(data)
+        if name:
+            self.name = name
         keep = tr["rating"] >= min_rating
         rows = tr["user"][keep]
         cols = tr["item"][keep]

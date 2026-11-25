@@ -10,9 +10,9 @@ from __future__ import annotations
 import numpy as np
 from scipy.sparse import csr_matrix
 
-from .metrics import catalog_coverage, ndcg_at_k, negative_hit_rate_at_k, recall_at_k
 from .data import n_items as item_count
 from .data import n_users as user_count
+from .metrics import ndcg_at_k, negative_hit_rate_at_k, recall_at_k
 
 
 def _counts_to_csr(users, items, shape):
@@ -74,8 +74,7 @@ def build_eval_set(
         sampled = draw[:n_neg]
         neg = disliked.indices[disliked.indptr[user] : disliked.indptr[user + 1]]
         # 负反馈商品不受候选池限制：用户真实打过低分的商品本来就该能被排进来。
-        # 顺序固定为 随机负例 → 负反馈商品 → 测试项；负反馈放后面，
-        # 同分时按稳定排序不会因为位置靠前而挤进 top-k。
+        # 顺序固定为 随机负例 → 负反馈商品 → 测试项。
         items_out.append(np.concatenate([sampled, neg, [test_item]]))
         neg_len.append(len(neg))
         indptr.append(indptr[-1] + n_neg + len(neg) + 1)
@@ -92,14 +91,14 @@ def build_eval_set(
     }
 
 
-def evaluate(model, evalset: dict, k: int = 10, progress: int = 20000) -> dict:
-    """逐个用户打分并汇总指标。model.score(user, candidate_items) -> 分数数组。"""
+def evaluate_per_user(model, evalset: dict, k: int = 10) -> dict:
+    """逐用户计算指标，返回数组，便于按历史长度分桶。"""
     users, indptr, items = evalset["users"], evalset["indptr"], evalset["items"]
-    recommended = np.zeros(evalset["n_all_items"], dtype=bool)
     neg_len = evalset["neg_len"]
-    ndcg_sum = recall_sum = neg_sum = 0.0
-    neg_users = 0
-    neg_sum_cond = 0.0
+    recommended = np.zeros(evalset["n_all_items"], dtype=bool)
+    ndcg = np.zeros(len(users))
+    recall = np.zeros(len(users))
+    negrate = np.zeros(len(users))
 
     for pos, user in enumerate(users):
         cand = items[indptr[pos] : indptr[pos + 1]]
@@ -108,32 +107,42 @@ def evaluate(model, evalset: dict, k: int = 10, progress: int = 20000) -> dict:
         test_item = int(evalset["test_items"][pos])
         end = int(indptr[pos + 1]) - 1
         neg = items[end - int(neg_len[pos]) : end]
-        ndcg_sum += ndcg_at_k(top, {test_item}, k)
-        recall_sum += recall_at_k(top, {test_item}, k)
-        hit = negative_hit_rate_at_k(top, set(neg.tolist()), k)
-        neg_sum += hit
-        if len(neg):
-            neg_users += 1
-            neg_sum_cond += hit
+        ndcg[pos] = ndcg_at_k(top, {test_item}, k)
+        recall[pos] = recall_at_k(top, {test_item}, k)
+        negrate[pos] = negative_hit_rate_at_k(top, set(neg.tolist()), k)
         recommended[top] = True
 
-    n = len(users)
-    if n == 0:
-        return {
-            "users": 0,
-            "ndcg@10": 0.0,
-            "recall@10": 0.0,
-            "neg-rate@10": 0.0,
-            "neg-rate@10|有负反馈": 0.0,
-            "users-with-neg": 0,
-            "coverage": 0.0,
-        }
     return {
-        "users": n,
-        "ndcg@10": ndcg_sum / n,
-        "recall@10": recall_sum / n,
-        "neg-rate@10": neg_sum / n,
-        "neg-rate@10|有负反馈": neg_sum_cond / neg_users if neg_users else 0.0,
-        "users-with-neg": neg_users,
-        "coverage": float(recommended[evalset["pool"]].sum()) / evalset["n_items"],
+        "ndcg": ndcg,
+        "recall": recall,
+        "negrate": negrate,
+        "has_neg": neg_len > 0,
+        "coverage": (
+            float(recommended[evalset["pool"]].sum()) / evalset["n_items"]
+            if evalset["n_items"]
+            else 0.0
+        ),
     }
+
+
+def summarize(per_user: dict, name: str) -> dict:
+    n = len(per_user["ndcg"])
+    if n == 0:
+        return {"name": name, "users": 0, "ndcg@10": 0.0, "recall@10": 0.0,
+                "neg-rate@10": 0.0, "neg-rate@10|有负反馈": 0.0, "users-with-neg": 0,
+                "coverage": 0.0}
+    has_neg = per_user["has_neg"]
+    return {
+        "name": name,
+        "users": n,
+        "ndcg@10": float(per_user["ndcg"].mean()),
+        "recall@10": float(per_user["recall"].mean()),
+        "neg-rate@10": float(per_user["negrate"].mean()),
+        "neg-rate@10|有负反馈": float(per_user["negrate"][has_neg].mean()) if has_neg.any() else 0.0,
+        "users-with-neg": int(has_neg.sum()),
+        "coverage": per_user["coverage"],
+    }
+
+
+def evaluate(model, evalset: dict, k: int = 10) -> dict:
+    return summarize(evaluate_per_user(model, evalset, k), getattr(model, "name", "model"))

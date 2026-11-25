@@ -6,33 +6,38 @@ AI3602 数据挖掘 2026 秋期末小组项目。
 
 ## 当前状态
 
-数据流水线、评估协议、热门与 ItemCF 基线已跑通，16 个单测通过。第一版数字：ItemCF NDCG@10 0.3470、Recall@10 0.5104，比热门的 0.3158 / 0.4904 略好，但踩雷率也更高（3.23% vs 2.98%）。下一步是 BPR-MF 基线，然后是正负画像与评论属性融合。
+数据、评估协议、四类模型全部跑通，20,000 用户上的主结果：正负画像（pn-profile）NDCG@10 0.3759、neg-rate 0.03%，优于只用正反馈的 ItemCF（0.3688 / 3.64%）；把低分当正反馈直接混用会让踩雷率翻到 8.02%。内容信号（TF-IDF）目前无效，融合后反而降点，下一步换 LLM 属性抽取再验证。
 
 ## 目录
 
 ```
 docs/            课程要求整理、选题与实验方案、AI 使用记录
-src/recommender/ data（数据读取）、eval（候选集与评估）、metrics、baselines
-scripts/         prepare_data.py（CSV→npz）、run_baselines.py
+src/recommender/ data（数据读取）、eval（候选集与评估）、metrics、baselines、models
+scripts/         prepare_data / sample_reviews / build_item_text / run_baselines / run_experiments
 tests/           单测
 data/            原始与中间数据（不进版本库）
-outputs/         实验结果、图表、模型产物（不进版本库）
+outputs/         实验结果、图表、模型缓存（不进版本库）
 ```
 
 ## 快速开始
 
 ```bash
 pip install -r requirements.txt
-python scripts/prepare_data.py                 # 需要先放好 data/raw/amazon23/*.csv
-python scripts/run_baselines.py --users 20000  # 结果写到 outputs/baseline_results.md
+python scripts/prepare_data.py                 # CSV → npz
+python scripts/run_experiments.py --users 20000 --tune-users 6000
 pytest
 ```
 
-原始数据下载（约 413 MB）：
+第一次跑实验要 8 分钟左右（SVD 与 TF-IDF 拟合），之后模型和逐用户结果都有缓存，改超参重跑在 1 分钟内。结果写到 `outputs/experiments.md` 和 `.json`。
+
+原始数据下载（约 1.7 GB）：
 
 ```bash
-base=https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/benchmark/5core/last_out
-for s in train valid test; do curl -sL "$base/Movies_and_TV.$s.csv" -o "data/raw/amazon23/Movies_and_TV.$s.csv"; done
+base=https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main
+for s in train valid test; do curl -sL "$base/benchmark/5core/last_out/Movies_and_TV.$s.csv" -o "data/raw/amazon23/Movies_and_TV.$s.csv"; done
+curl -sL -C - "$base/raw/meta_categories/meta_Movies_and_TV.jsonl" -o data/raw/amazon23/meta_Movies_and_TV.jsonl
+python scripts/sample_reviews.py --ranges 10 --mb 80
+python scripts/build_item_text.py
 ```
 
 ## 文档

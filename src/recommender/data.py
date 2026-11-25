@@ -59,10 +59,15 @@ def load_dataset(processed_dir: str | Path) -> dict[str, dict[str, np.ndarray]]:
         return {split: {name: bundle[f"{split}_{name}"] for name in COLUMNS} for split in SPLITS}
 
 
+def _max_id(data, field: str) -> int:
+    values = [int(data[split][field].max()) for split in SPLITS if len(data[split][field])]
+    return max(values) if values else -1
+
+
 def n_items(data) -> int:
     """三个划分里出现过的商品总数（编号从 0 连续）。"""
-    return int(max(data[split]["item"].max() for split in SPLITS)) + 1
+    return _max_id(data, "item") + 1
 
 
 def n_users(data) -> int:
-    return int(max(data[split]["user"].max() for split in SPLITS)) + 1
+    return _max_id(data, "user") + 1
