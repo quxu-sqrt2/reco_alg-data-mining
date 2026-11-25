@@ -6,25 +6,33 @@ AI3602 数据挖掘 2026 秋期末小组项目。
 
 ## 当前状态
 
-需求与方案已定稿（见 `docs/`），代码处于骨架阶段：切分、评估指标可运行并有单测，模型与数据流水线待实现。
+数据流水线、评估协议、热门与 ItemCF 基线已跑通，16 个单测通过。第一版数字：ItemCF NDCG@10 0.3470、Recall@10 0.5104，比热门的 0.3158 / 0.4904 略好，但踩雷率也更高（3.23% vs 2.98%）。下一步是 BPR-MF 基线，然后是正负画像与评论属性融合。
 
 ## 目录
 
 ```
 docs/            课程要求整理、选题与实验方案、AI 使用记录
-src/recommender/ 评估指标、数据切分；后续放基线、画像与融合模型
+src/recommender/ data（数据读取）、eval（候选集与评估）、metrics、baselines
+scripts/         prepare_data.py（CSV→npz）、run_baselines.py
 tests/           单测
 data/            原始与中间数据（不进版本库）
 outputs/         实验结果、图表、模型产物（不进版本库）
 ```
 
-## 环境
-
-Python 3.9+。
+## 快速开始
 
 ```bash
 pip install -r requirements.txt
+python scripts/prepare_data.py                 # 需要先放好 data/raw/amazon23/*.csv
+python scripts/run_baselines.py --users 20000  # 结果写到 outputs/baseline_results.md
 pytest
+```
+
+原始数据下载（约 413 MB）：
+
+```bash
+base=https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/benchmark/5core/last_out
+for s in train valid test; do curl -sL "$base/Movies_and_TV.$s.csv" -o "data/raw/amazon23/Movies_and_TV.$s.csv"; done
 ```
 
 ## 文档
