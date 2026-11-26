@@ -33,7 +33,7 @@ def key_of(text: str) -> str:
 
 class LLMClient:
     def __init__(self, base_url: str | None = None, api_key: str | None = None,
-                 model: str | None = None, timeout: int = 90):
+                 model: str | None = None, timeout: int = 180):
         self.base_url = (base_url or os.environ.get("LLM_BASE_URL", "")).rstrip("/")
         self.api_key = api_key or os.environ.get("LLM_API_KEY", "")
         self.model = model or os.environ.get("LLM_MODEL", "deepseek-chat")
@@ -42,11 +42,12 @@ class LLMClient:
             raise RuntimeError("缺少 LLM_BASE_URL 或 LLM_API_KEY")
 
     def chat(self, prompt: str) -> str:
+        # 注意：不少中转代理不支持 response_format=json_object，会对该参数直接 502，
+        # 所以靠提示词约束 JSON，再在 parse_array 里兜底解析。
         payload = json.dumps({
             "model": self.model,
             "messages": [{"role": "user", "content": prompt}],
             "temperature": 0,
-            "response_format": {"type": "json_object"},
         }).encode("utf-8")
         request = urllib.request.Request(
             f"{self.base_url}/chat/completions",
