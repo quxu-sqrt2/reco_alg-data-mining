@@ -91,6 +91,8 @@ def main() -> None:
     parser.add_argument("--processed", default="data/processed")
     parser.add_argument("--reviews", default="data/raw/amazon23/reviews_sample.jsonl")
     parser.add_argument("--backend", default="lexicon", choices=["lexicon", "llm"])
+    parser.add_argument("--cache-only", action="store_true",
+                        help="LLM 模式下只用已有缓存，缺的按空处理（配合 label_reviews_llm.py）")
     parser.add_argument("--min-reviews", type=int, default=3)
     parser.add_argument("--betas", default="0.05,0.1,0.2,0.4")
     parser.add_argument("--out", default="outputs/review_experiment.md")
@@ -111,6 +113,8 @@ def main() -> None:
     # 每条评论对商品口碑的贡献，用于在打分时剔除用户自己的那条（防泄漏）
     own_contribution = defaultdict(lambda: defaultdict(lambda: [0, 0]))
     own_reviews = set()
+    # 用户对某部片子的评论贡献的方面计数，用于把他自己对测试项的评论从画像里剔除
+    user_item_counts = defaultdict(lambda: defaultdict(int))
 
     def accumulate(u, it, aspects) -> None:
         for aspect, polarity in aspects.items():
@@ -119,6 +123,8 @@ def main() -> None:
             if u is not None:
                 user_mentions[u][aspect] += 1
                 user_polarity[u][aspect] += polarity
+                if it is not None:
+                    user_item_counts[(u, it)][aspect] += 1
             if it is not None:
                 if polarity > 0:
                     item_pos[it][aspect] += 1
@@ -133,7 +139,8 @@ def main() -> None:
             u = u2i.get(rec.get("user_id"))
             it = i2i.get(rec.get("parent_asin"))
             rating = float(rec.get("rating") or 0)
-            text = f"{rec.get('title') or ''} {rec.get('text') or ''}"
+            # 与 label_reviews_llm.py 保持完全一致，否则缓存键对不上
+            text = f"{rec.get('title') or ''} {rec.get('text') or ''}".strip()[:600]
             if u is not None:
                 user_reviews[u] += 1
                 if it is not None and rating:
@@ -146,35 +153,44 @@ def main() -> None:
     else:
         from recommender.llm import LLMClient, append_cache, extract_batch, key_of, load_cache
 
-        client = LLMClient()
         cache_path = str(Path(args.processed, "aspects_llm.jsonl"))
         cache = load_cache(cache_path)
-        batch: list[tuple] = []
+        print(f"缓存里有 {len(cache)} 条标注", flush=True)
 
-        def flush() -> None:
-            todo = [row for row in batch if key_of(row[3]) not in cache]
-            fresh: dict[str, dict] = {}
-            for start in range(0, len(todo), 20):
-                chunk = todo[start : start + 20]
-                results = extract_batch(client, [row[3] for row in chunk])
-                for (u, it, rating, text), aspects in zip(chunk, results):
-                    cache[key_of(text)] = aspects
-                    fresh[key_of(text)] = aspects
-            if fresh:
-                append_cache(cache_path, list(fresh.items()))
-            for u, it, rating, text in batch:
-                accumulate(u, it, cache.get(key_of(text), {}))
-            batch.clear()
+        if args.cache_only:
+            hit = 0
+            for u, it, rating, text in records():
+                aspects = cache.get(key_of(text))
+                if aspects:
+                    hit += 1
+                accumulate(u, it, aspects or {})
+            print(f"缓存命中 {hit} 条评论", flush=True)
+        else:
+            client = LLMClient()
+            batch: list[tuple] = []
 
-        for row in records():
-            batch.append(row)
-            if len(batch) >= 20:
+            def flush() -> None:
+                todo = [row for row in batch if key_of(row[3]) not in cache]
+                fresh: dict[str, dict] = {}
+                for start in range(0, len(todo), 20):
+                    chunk = todo[start : start + 20]
+                    results = extract_batch(client, [row[3] for row in chunk])
+                    for (u, it, rating, text), aspects in zip(chunk, results):
+                        cache[key_of(text)] = aspects
+                        fresh[key_of(text)] = aspects
+                if fresh:
+                    append_cache(cache_path, list(fresh.items()))
+                for u, it, rating, text in batch:
+                    accumulate(u, it, cache.get(key_of(text), {}))
+                batch.clear()
+
+            for row in records():
+                batch.append(row)
+                if len(batch) >= 20:
+                    flush()
+            if batch:
                 flush()
-                if len(cache) % 2000 < 20:
-                    print(f"  已抽 {len(cache)} 条评论", flush=True)
-        if batch:
-            flush()
-        print(f"[{time.time()-t0:.0f}s] LLM 抽取完成，缓存 {len(cache)} 条", flush=True)
+            print(f"[{time.time()-t0:.0f}s] LLM 抽取完成，缓存 {len(cache)} 条", flush=True)
 
     print(f"[{time.time()-t0:.0f}s] 抽取完成：{len(user_reviews)} 个用户、{len(item_pos)} 个商品有方面信号", flush=True)
 
@@ -197,8 +213,19 @@ def main() -> None:
                 vec[aspect] = (p - n) / (p + n)
         return vec
 
-    def match(u: int, x: int) -> float:
-        cu = care.get(u)
+    def care_of(u: int, exclude_item: int) -> dict[str, float]:
+        """用户在意的方面，剔除他对 exclude_item（测试项）写的那条评论。"""
+        own = user_item_counts.get((u, exclude_item)) or {}
+        vec = {}
+        for aspect, count in user_mentions.get(u, {}).items():
+            effective = count - own.get(aspect, 0)
+            if effective > 0:
+                vec[aspect] = np.log1p(effective)
+        total = sum(vec.values()) or 1.0
+        return {a: v / total for a, v in vec.items()}
+
+    def match(u: int, x: int, exclude_item: int) -> float:
+        cu = care_of(u, exclude_item)
         if not cu:
             return 0.0
         qx = quality(x, u)
@@ -241,7 +268,7 @@ def main() -> None:
         top = cand[order[:10]]
         base_stats["ndcg"].append(ndcg_at_k(top, {test_item}, 10))
         base_stats["hr"].append(float(test_item in top))
-        m = np.array([match(u, int(x)) for x in cand], dtype=np.float64)
+        m = np.array([match(u, int(x), test_item) for x in cand], dtype=np.float64)
         pos_hits += int((m > 0).sum() > 0)
         s_norm = _minmax(s)
         m_rand = rng.permutation(m)  # 对照：同样的扰动幅度，但信号被打乱
@@ -257,6 +284,8 @@ def main() -> None:
             rand_stats[b].append(ndcg_at_k(cand[o_r[:10]], {test_item}, 10))
 
     n = len(eligible)
+    if n == 0:
+        raise SystemExit("没有可用用户：检查 --backend/--cache-only 与缓存键是否一致")
     base_arr = np.array(base_stats["ndcg"])
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
