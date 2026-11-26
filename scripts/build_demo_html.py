@@ -117,7 +117,7 @@ function render(i) {
 document.getElementById('proto').textContent = DATA.protocol;
 document.getElementById('cases').innerHTML = DATA.cases
   .map((c, i) => `<button class="case-btn" onclick="render(${i})">${esc(c.id)}</button>`).join('');
-document.getElementById('foot').textContent = DATA.note;
+document.getElementById('foot').textContent = [DATA.note, DATA.settling].filter(Boolean).join('  ·  ');
 render(0);
 </script>
 </body>
