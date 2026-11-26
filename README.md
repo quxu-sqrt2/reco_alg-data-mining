@@ -16,6 +16,12 @@ AI3602 数据挖掘 2026 秋期末小组项目。
 python scripts/run_protocol_comparison.py --users 20000
 ```
 
+评论偏好这条链路也做了：从用户自己的评论里抽"剧情/演技/节奏/画面/配乐/结局/情感"七个方面，算"他在意什么 × 电影口碑如何"。词典版在 12,424 个用户上没有可测收益（+0.12 点，t=1.19），而且必须先剔除用户自己写的那条评论，否则是泄漏。LLM 版管道已实现（`src/recommender/llm.py`），需要 API key 才能真跑：
+
+```bash
+LLM_BASE_URL=... LLM_API_KEY=... python scripts/run_review_experiment.py --backend llm
+```
+
 ## 目录
 
 ```
