@@ -8,12 +8,8 @@
 from __future__ import annotations
 
 import argparse
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-from recommender.data import build_dataset  # noqa: E402
+from recommender.data import build_dataset
 
 
 def main() -> None:

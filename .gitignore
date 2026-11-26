@@ -23,3 +23,6 @@ Thumbs.db
 
 # 日志
 *.log
+
+# StartLux service
+startlux_service/vendor/*.whl

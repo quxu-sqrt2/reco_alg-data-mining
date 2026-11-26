@@ -12,18 +12,15 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import time
 from pathlib import Path
 
 import numpy as np
 from scipy.sparse import csr_matrix, diags
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-from recommender.data import load_dataset, n_items, n_users  # noqa: E402
-from recommender.eval import build_eval_set  # noqa: E402
-from recommender.metrics import ndcg_at_k  # noqa: E402
+from recommender.data import load_dataset, n_items, n_users
+from recommender.eval import build_eval_set
+from recommender.metrics import ndcg_at_k
 
 
 def weighted_matrix(user, item, weight, shape):
@@ -70,10 +67,25 @@ def main() -> None:
     rank_mask = np.ones(n_item, dtype=bool) if args.full else pool_mask
     print(f"排名范围：{'全库 ' + str(n_item) if args.full else '候选池 ' + str(len(pool))}", flush=True)
 
-    tr = data["train"]
+    tr, va = data["train"], data["valid"]
     positive = tr["rating"] >= 4
     users, items, stamps = tr["user"], tr["item"], tr["timestamp"]
     shape = (n_user, n_item)
+
+    seen = csr_matrix(
+        (
+            np.ones(len(tr["user"]) + len(va["user"]), dtype=np.int8),
+            (
+                np.concatenate([tr["user"], va["user"]]),
+                np.concatenate([tr["item"], va["item"]]),
+            ),
+        ),
+        shape=shape,
+    ).tocsr()
+
+    def mask_seen(score: np.ndarray, user: int) -> np.ndarray:
+        score[seen.indices[seen.indptr[user] : seen.indptr[user + 1]]] = -np.inf
+        return score
 
     # 每个商品的被喜欢次数，用于 IDF
     df = np.bincount(items[positive], minlength=n_item).astype(np.float64)
@@ -111,7 +123,7 @@ def main() -> None:
             idx = matrix.indices[matrix.indptr[uid] : matrix.indptr[uid + 1]]
             profile = sum_rows(by_item, idx)
             score = np.asarray((by_item @ profile.T).todense()).ravel()
-            score = np.where(rank_mask, score, -np.inf)
+            score = mask_seen(np.where(rank_mask, score, -np.inf), uid)
             top = top10(score)
             target = int(ev["test_items"][pos])
             ndcg += ndcg_at_k(top, {target}, 10)
@@ -130,7 +142,7 @@ def main() -> None:
         idx = matrix.indices[matrix.indptr[uid] : matrix.indptr[uid + 1]]
         profile = sum_rows(by_item, idx)
         score = np.asarray((by_item @ profile.T).todense()).ravel()
-        score = np.where(rank_mask, score, -np.inf)
+        score = mask_seen(np.where(rank_mask, score, -np.inf), uid)
         scale = score[rank_mask].max() or 1.0
         raw_scores.append(score / scale)
         target_items.append(int(ev["test_items"][pos]))

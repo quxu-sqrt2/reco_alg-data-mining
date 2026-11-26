@@ -1,24 +1,24 @@
 """跑热门与 ItemCF 基线，输出对比表。
 
+与主实验一致，ItemCF 使用"候选集内 min-max + 热门先验"打破并列。
+
 用法：
-    PYTHONPATH=src python scripts/run_baselines.py --users 2000     # 快速验证
-    PYTHONPATH=src python scripts/run_baselines.py --users all      # 全量
+    uv run python scripts/run_baselines.py --users 2000     # 快速验证
+    uv run python scripts/run_baselines.py --users all      # 全量
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-from recommender.baselines import ItemCF, Popularity  # noqa: E402
-from recommender.data import load_dataset  # noqa: E402
-from recommender.eval import build_eval_set, evaluate  # noqa: E402
+from recommender.baselines import ItemCF, Popularity
+from recommender.data import load_dataset, n_items
+from recommender.eval import build_eval_set, evaluate
+from recommender.models import WithTieBreak
 
 COLUMNS = (
     "users",
@@ -55,8 +55,9 @@ def main() -> None:
         f"评估用户 {len(evalset['users'])}，候选集总长度 {len(evalset['items'])}"
     )
 
+    counts = np.bincount(data["train"]["item"], minlength=n_items(data)).astype(np.float64)
     results = {}
-    for model in (Popularity(data), ItemCF(data)):
+    for model in (Popularity(data), WithTieBreak(ItemCF(data), counts, name="itemcf")):
         metrics = evaluate(model, evalset, k=args.k)
         results[model.name] = metrics
         print(model.name, json.dumps(metrics, ensure_ascii=False))

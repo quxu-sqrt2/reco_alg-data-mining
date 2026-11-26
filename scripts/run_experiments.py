@@ -8,18 +8,16 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import time
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import ttest_rel
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-from recommender.baselines import ItemCF, Popularity  # noqa: E402
-from recommender.data import load_dataset, n_items  # noqa: E402
-from recommender.eval import build_eval_set, evaluate_per_user, summarize  # noqa: E402
-from recommender.models import ContentModel, Fusion, PNProfile, SVDRating, WithTieBreak  # noqa: E402
+from recommender.baselines import ItemCF, Popularity
+from recommender.data import load_dataset, n_items
+from recommender.eval import build_eval_set, evaluate_per_user, summarize
+from recommender.models import ContentModel, Fusion, PNProfile, SVDRating, WithTieBreak
 
 COLUMNS = ("users", "ndcg@10", "recall@10", "neg-rate@10", "neg-rate@10|有负反馈", "coverage")
 
@@ -58,6 +56,15 @@ def main() -> None:
     parser.add_argument("--cache-dir", default="outputs/cache")
     args = parser.parse_args()
     cache = Path(args.cache_dir)
+    meta_text = Path(args.processed) / "item_text_meta.txt"
+    review_text = Path(args.processed) / "item_text_reviews.txt"
+    text_ready = meta_text.exists() and review_text.exists()
+    if not text_ready:
+        print(
+            "未找到商品文本，跳过内容与融合实验（E3/E4）。"
+            "运行 scripts/build_item_text.py 后可补齐。",
+            flush=True,
+        )
 
     t0 = time.time()
     data = load_dataset(args.processed)
@@ -87,7 +94,7 @@ def main() -> None:
                     "recall": bundle["recall"],
                     "negrate": bundle["negrate"],
                     "has_neg": bundle["has_neg"].astype(bool),
-                    "coverage": float(bundle["coverage"]),
+                    "coverage": float(np.asarray(bundle["coverage"]).reshape(-1)[0]),
                 }
             summary = summarize(per_user, label)
             print(f"[{time.time()-t0:.0f}s] {label}: 复用缓存 ndcg={summary['ndcg@10']:.4f}", flush=True)
@@ -114,13 +121,16 @@ def main() -> None:
         """所有方法统一加热门度并列规则，避免并列被候选顺序随机打破。"""
         return WithTieBreak(model, counts, name=name or (getattr(model, "name", "model") + "+热门并列"))
 
+    itemcf_user = None
     for model in (
         Popularity(data),
         tb(ItemCF(data), "itemcf"),
         tb(ItemCF(data, min_rating=0.0, name="itemcf-all"), "itemcf-all"),
     ):
-        summary, _ = run(model, report)
+        summary, per_user = run(model, report)
         results.append(summary)
+        if model.name == "itemcf":
+            itemcf_user = per_user
 
     print(f"[{time.time()-t0:.0f}s] 拟合 SVD-MF ...", flush=True)
     svd = load_or_build(cache, "svd32", lambda: SVDRating(data, rank=32))
@@ -147,36 +157,39 @@ def main() -> None:
     extras["alpha_curve"] = alpha_scores  # 敏感性曲线在调参集上完成
 
     # E3 内容信号：元数据版与评论增强版
-    print(f"[{time.time()-t0:.0f}s] 拟合内容模型 ...", flush=True)
-    content = load_or_build(
-        cache, "content_meta",
-        lambda: ContentModel(data, "data/processed/item_text_meta.txt", "data/processed/items.txt"),
-    )
-    summary, _ = run(tb(content, "content(元数据)"), report)
-    results.append(summary)
-    print(f"[{time.time()-t0:.0f}s] 拟合评论增强内容模型 ...", flush=True)
-    content_rev = load_or_build(
-        cache, "content_reviews",
-        lambda: ContentModel(data, "data/processed/item_text_reviews.txt", "data/processed/items.txt"),
-    )
-    summary, content_rev_user = run(tb(content_rev, "content+评论"), report)
-    results.append(summary)
-    extras["content_meta"] = summary
+    best_beta = None
+    content_rev_user = fusion_user = None
+    if text_ready:
+        print(f"[{time.time()-t0:.0f}s] 拟合内容模型 ...", flush=True)
+        content = load_or_build(
+            cache, "content_meta",
+            lambda: ContentModel(data, meta_text, "data/processed/items.txt"),
+        )
+        summary, _ = run(tb(content, "content(元数据)"), report)
+        results.append(summary)
+        print(f"[{time.time()-t0:.0f}s] 拟合评论增强内容模型 ...", flush=True)
+        content_rev = load_or_build(
+            cache, "content_reviews",
+            lambda: ContentModel(data, review_text, "data/processed/items.txt"),
+        )
+        summary, content_rev_user = run(tb(content_rev, "content+评论"), report)
+        results.append(summary)
+        extras["content_meta"] = summary
 
-    # 融合：用更强的评论增强内容信号，β 在调参集上扫
-    print(f"[{time.time()-t0:.0f}s] 融合 β 扫描 ...", flush=True)
-    beta_grid = [0.25, 0.5, 1.0, 2.0]
-    beta_scores = {}
-    for beta in beta_grid:
-        model = Fusion([(pn, 1.0), (content_rev, beta)], name=f"fusion(β={beta})")
-        summary, _ = run(tb(model), tune)
-        beta_scores[beta] = summary
-    best_beta = max(beta_grid, key=lambda b: beta_scores[b]["ndcg@10"])
-    extras["beta_grid"] = {str(b): beta_scores[b] for b in beta_grid}
-    extras["best_beta"] = best_beta
-    fusion = Fusion([(pn, 1.0), (content_rev, best_beta)], name=f"fusion(β={best_beta})")
-    summary, fusion_user = run(tb(fusion), report)
-    results.append(summary)
+        # 融合：用更强的评论增强内容信号，β 在调参集上扫
+        print(f"[{time.time()-t0:.0f}s] 融合 β 扫描 ...", flush=True)
+        beta_grid = [0.25, 0.5, 1.0, 2.0]
+        beta_scores = {}
+        for beta in beta_grid:
+            model = Fusion([(pn, 1.0), (content_rev, beta)], name=f"fusion(β={beta})")
+            summary, _ = run(tb(model), tune)
+            beta_scores[beta] = summary
+        best_beta = max(beta_grid, key=lambda b: beta_scores[b]["ndcg@10"])
+        extras["beta_grid"] = {str(b): beta_scores[b] for b in beta_grid}
+        extras["best_beta"] = best_beta
+        fusion = Fusion([(pn, 1.0), (content_rev, best_beta)], name=f"fusion(β={best_beta})")
+        summary, fusion_user = run(tb(fusion), report)
+        results.append(summary)
 
     # E5 按历史长度分桶（复用已算好的 per-user 结果，不重复打分）
     tr = data["train"]
@@ -191,7 +204,10 @@ def main() -> None:
     extras["buckets"] = {}
     for label, mask in buckets.items():
         entry = {"users": int(mask.sum())}
-        for name, per in (("pn", pn_user), ("content+评论", content_rev_user), ("fusion", fusion_user)):
+        series = [("pn", pn_user)]
+        if text_ready:
+            series += [("content+评论", content_rev_user), ("fusion", fusion_user)]
+        for name, per in series:
             entry[name] = {
                 "ndcg@10": float(per["ndcg"][mask].mean()),
                 "neg-rate@10": float(per["negrate"][mask].mean()),
@@ -199,10 +215,28 @@ def main() -> None:
         extras["buckets"][label] = entry
 
     # E6 评论增强的对照：同一份元数据文本，加不加评论
-    summary_meta_tune, _ = run(tb(content, "content(元数据)"), tune)
-    extras["content_meta_tune"] = summary_meta_tune
-    summary_rev_tune, _ = run(tb(content_rev, "content+评论"), tune)
-    extras["content_reviews_tune"] = summary_rev_tune
+    if text_ready:
+        summary_meta_tune, _ = run(tb(content, "content(元数据)"), tune)
+        extras["content_meta_tune"] = summary_meta_tune
+        summary_rev_tune, _ = run(tb(content_rev, "content+评论"), tune)
+        extras["content_reviews_tune"] = summary_rev_tune
+
+    def paired(a: np.ndarray, b: np.ndarray) -> dict:
+        test = ttest_rel(a, b)
+        return {"delta": float(np.mean(a - b)), "t": float(test.statistic),
+                "p": float(test.pvalue), "n": int(len(a))}
+
+    extras["paired"] = {
+        "pn vs itemcf": {
+            "ndcg": paired(pn_user["ndcg"], itemcf_user["ndcg"]),
+            "negrate": paired(pn_user["negrate"], itemcf_user["negrate"]),
+        }
+    }
+    if text_ready:
+        extras["paired"]["fusion vs pn"] = {
+            "ndcg": paired(fusion_user["ndcg"], pn_user["ndcg"]),
+            "negrate": paired(fusion_user["negrate"], pn_user["negrate"]),
+        }
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -213,7 +247,17 @@ def main() -> None:
         fh.write("| --- | " + " | ".join("---" for _ in COLUMNS) + " |\n")
         for summary in results:
             fh.write(row(summary) + "\n")
-        fh.write(f"\n最优 α = {best_alpha}，最优 β = {best_beta}。\n\n## 分桶\n\n")
+        tuned = f"最优 α = {best_alpha}"
+        if best_beta is not None:
+            tuned += f"，最优 β = {best_beta}"
+        fh.write(f"\n{tuned}。\n\n## 配对检验（同一批用户）\n\n")
+        fh.write("| 对比 | 指标 | 差值 | t | p |\n| --- | --- | --- | --- | --- |\n")
+        label = {"ndcg": "NDCG@10", "negrate": "neg-rate@10"}
+        for name, metrics in extras["paired"].items():
+            for key, value in metrics.items():
+                fh.write(f"| {name} | {label[key]} | {value['delta']:+.4f} | "
+                         f"{value['t']:.1f} | {value['p']:.2g} |\n")
+        fh.write("\n## 分桶\n\n")
         for label, entry in extras["buckets"].items():
             fh.write(f"**{label}**（{entry['users']} 人）\n\n")
             fh.write("| 方法 | NDCG@10 | neg-rate@10 |\n| --- | --- | --- |\n")

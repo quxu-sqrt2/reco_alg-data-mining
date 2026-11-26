@@ -11,18 +11,14 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-from recommender.baselines import ItemCF  # noqa: E402
-from recommender.data import load_dataset, n_items  # noqa: E402
-from recommender.eval import build_eval_set  # noqa: E402
-from recommender.models import PNProfile  # noqa: E402
-from recommender.models import WithTieBreak  # noqa: E402
+from recommender.baselines import ItemCF
+from recommender.data import load_dataset, n_items
+from recommender.eval import build_eval_set
+from recommender.models import PNProfile, WithTieBreak
 
 DEMO_ITEMS = Path("data/processed/demo_titles.tsv")
 

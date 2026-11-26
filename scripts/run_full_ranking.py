@@ -12,19 +12,16 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import time
 from pathlib import Path
 
 import numpy as np
 from scipy.sparse import csr_matrix, diags
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-from recommender.data import load_dataset, n_items  # noqa: E402
-from recommender.eval import build_eval_set  # noqa: E402
-from recommender.metrics import ndcg_at_k  # noqa: E402
-from recommender.models import build_signals  # noqa: E402
+from recommender.data import load_dataset, n_items, n_users
+from recommender.eval import build_eval_set
+from recommender.metrics import ndcg_at_k
+from recommender.models import build_signals
 
 
 def column_normalized(matrix: csr_matrix) -> csr_matrix:
@@ -64,10 +61,27 @@ def main() -> None:
     by_liked = column_normalized(liked)
     by_disliked = column_normalized(disliked)
 
-    popular_top = np.argsort(-np.where(pool_mask, counts, -1.0), kind="stable")[: args.k]
+    # 全量排序必须排除训练/验证集已交互商品，否则用户看过的热门片会占满 top-k，
+    # 与 SASRec / BERT4Rec 一类论文的口径不一致。
+    tr, va = data["train"], data["valid"]
+    seen = csr_matrix(
+        (
+            np.ones(len(tr["user"]) + len(va["user"]), dtype=np.int8),
+            (
+                np.concatenate([tr["user"], va["user"]]),
+                np.concatenate([tr["item"], va["item"]]),
+            ),
+        ),
+        shape=(n_users(data), n_items(data)),
+    ).tocsr()
+
+    def mask_seen(score: np.ndarray, user: int) -> np.ndarray:
+        score[seen.indices[seen.indptr[user] : seen.indptr[user + 1]]] = -np.inf
+        return score
 
     def top_k_popularity(user):
-        return popular_top
+        score = mask_seen(np.where(pool_mask, counts, -np.inf).astype(np.float64), user)
+        return np.argsort(-score, kind="stable")[: args.k]
 
     def top_k_similarity(user, alpha: float):
         pos = sum_rows(by_liked, liked.indices[liked.indptr[user] : liked.indptr[user + 1]])
@@ -75,7 +89,7 @@ def main() -> None:
         if alpha:
             neg = sum_rows(by_disliked, disliked.indices[disliked.indptr[user] : disliked.indptr[user + 1]])
             score = score - alpha * np.asarray((by_disliked @ neg.T).todense()).ravel()
-        score = np.where(pool_mask, score, -np.inf)
+        score = mask_seen(np.where(pool_mask, score, -np.inf), user)
         return np.argsort(-score, kind="stable")[: args.k]
 
     methods = {
