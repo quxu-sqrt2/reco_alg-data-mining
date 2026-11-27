@@ -41,13 +41,33 @@ def main() -> None:
     parser.add_argument("--valid-users", type=int, default=3000)
     parser.add_argument("--test-users", type=int, default=6000)
     parser.add_argument("--out", default="outputs/goodreads_fusion.md")
+    parser.add_argument("--aspect-source", default="lexicon", choices=["lexicon", "llm"])
+    parser.add_argument("--cache", default="data/processed_goodreads/aspects_llm.jsonl")
+    parser.add_argument("--user-list", default=None, help="只在这些人上比较（JSON 数组）")
+    parser.add_argument("--fixed", default=None, help="固定参数 tau,alpha,beta，跳过验证集调参")
+    parser.add_argument("--restrict-cache", action="store_true", help="词典版也只用 LLM 标注过的那批评论")
     args = parser.parse_args()
 
     t0 = time.time()
     data = load_goodreads(args.data)
     counts = np.bincount(data["train"]["item"], minlength=n_items(data)).astype(np.float64)
 
-    user_mentions, book_pos, book_neg, user_item_counts, user_reviews = tally(load_reviews(args.reviews))
+    if args.aspect_source == "llm":
+        from recommender.aspects import tally_from_cache
+        from recommender.llm import load_cache
+
+        cache = load_cache(args.cache)
+        user_mentions, book_pos, book_neg, user_item_counts, user_reviews = tally_from_cache(
+            load_reviews(args.reviews), cache)
+        print(f"[{time.time()-t0:.0f}s] 属性来自 LLM 缓存（{len(cache)} 条标注）", flush=True)
+    else:
+        filt = None
+        if args.restrict_cache:
+            from recommender.llm import load_cache
+            filt = set(load_cache(args.cache).keys())
+            print(f"词典版限制在 {len(filt)} 条已标注评论上", flush=True)
+        user_mentions, book_pos, book_neg, user_item_counts, user_reviews = tally(
+            load_reviews(args.reviews), key_filter=filt)
     print(f"[{time.time()-t0:.0f}s] 属性统计完成：{len(user_mentions)} 用户、{len(book_pos)} 本书", flush=True)
 
     shared = SharedPenalty(data)
@@ -87,12 +107,30 @@ def main() -> None:
             b = shared.base(u, cand)
             d = shared.penalty(u, cand)
             a = {tau: aspect_vector(u, cand, test_item, tau) for tau in taus}
-            store.append((cand, test_item, lows, b, d, a))
+            store.append((u, cand, test_item, lows, b, d, a))
+        if args.aspect_source == "llm":
+            store = [row for row in store if user_mentions.get(row[0])]
         print(f"[{time.time()-t0:.0f}s] {label} 预计算完成，{len(store)} 用户", flush=True)
         return store
 
     ev_valid = build_eval(data, n_users_cap=args.valid_users, seed=7, min_item_count=20)
     ev_test = build_eval(data, n_users_cap=args.test_users, seed=0, min_item_count=20)
+    if args.user_list:
+        import json as _json
+        wanted = set(_json.load(open(args.user_list)))
+        for ev_ in (ev_valid, ev_test):
+            keep = np.array([int(u) in wanted for u in ev_["users"]], dtype=bool)
+            # 重建 indptr 以保持候选切片一致
+            items, indptr = [], [0]
+            for pos in range(len(ev_["users"])):
+                if keep[pos]:
+                    items.append(ev_["items"][ev_["indptr"][pos] : ev_["indptr"][pos + 1]])
+                    indptr.append(indptr[-1] + len(items[-1]))
+            ev_["users"] = ev_["users"][keep]
+            ev_["test_items"] = ev_["test_items"][keep]
+            ev_["neg_len"] = ev_["neg_len"][keep]
+            ev_["items"] = np.concatenate(items).astype(np.int32) if items else np.empty(0, np.int32)
+            ev_["indptr"] = np.asarray(indptr, dtype=np.int64)
     valid_store = precompute(ev_valid, "验证集")
     test_store = precompute(ev_test, "测试集")
 
@@ -101,7 +139,7 @@ def main() -> None:
 
     def score_with(store, alpha, beta, tau):
         ndcg, rec, low = [], [], []
-        for cand, test_item, lows, b, d, a in store:
+        for u, cand, test_item, lows, b, d, a in store:
             s = _minmax(b)
             if alpha:
                 s = s - alpha * _minmax(d)
@@ -117,7 +155,10 @@ def main() -> None:
     betas = [0.0, 0.2, 0.4, 0.8]
     rows = []
     best = None
-    for tau in taus:
+    if args.fixed:
+        tau, alpha, beta = [float(x) for x in args.fixed.split(",")]
+        best = ((0, 0), tau, alpha, beta, 0.0, 0.0, 0.0)
+    for tau in ([] if args.fixed else taus):
         for alpha in alphas:
             for beta in betas:
                 nd, rc, lw = mean3(score_with(valid_store, alpha, beta, tau))

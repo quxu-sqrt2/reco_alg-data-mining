@@ -18,6 +18,8 @@ Goodreads 数据、时间切分、基线与融合实验已跑通，参数在验�
 - 负反馈：NDCG 基本不变，踩雷率 2.76% → 2.63%
 - 两者叠加：**0.3039 / 踩雷 2.40%**，同时超过最好的基线（ItemCF 仅高评分 0.3021 / 2.51%）
 
+补充：候选 Recall@200 只有 24.5%，重排增益受召回上限约束；LLM 属性在同一批评论上没有优于词典；短历史用户用负反馈会掉点，低分历史 ≥3 条的用户收益最大。
+
 完整数字与协议见 `docs/02-选题与实验方案.md`。Amazon 版实验已归档到 `docs/04-amazon归档.md`。
 
 ## 目录
@@ -29,7 +31,8 @@ src/recommender/         goodreads（数据与评估集）、aspects（属性词
 scripts/                 prepare_goodreads、extract_goodreads_text、
                          run_goodreads_main、run_goodreads_fusion
 data/processed_goodreads/ 切分后的 npz、编号表、训练期评论文本（不进版本库）
-demo/                    静态对比页面（目前仍是 Amazon 版，待迁移）
+demo/                    Amazon 版对比页面（旧）
+demo_goodreads/          图书版对比页面（当前版本）
 ```
 
 ## 快速开始
@@ -45,6 +48,11 @@ python scripts/extract_goodreads_text.py
 python scripts/run_goodreads_main.py --users 6000
 # 4. 属性与融合，验证集选参、测试集报告
 python scripts/run_goodreads_fusion.py --valid-users 3000 --test-users 6000
+
+# 5. 生成 Demo（需要书名）
+python scripts/build_goodreads_demo.py --users 8 --scan 4000
+python scripts/build_goodreads_demo_html.py
+# 打开 demo_goodreads/index.html
 
 pytest
 ```

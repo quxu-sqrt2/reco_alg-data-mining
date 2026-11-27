@@ -53,7 +53,34 @@ def extract(text: str, rating: float) -> dict[str, float]:
     return out
 
 
-def tally(reviews, max_reviews: int | None = None):
+def tally_from_cache(reviews, cache, max_reviews: int | None = None):
+    """与 tally 相同，但属性来自 LLM 缓存（键为评论内容哈希）。"""
+    from .llm import key_of
+
+    user_mentions = defaultdict(lambda: defaultdict(int))
+    book_pos = defaultdict(lambda: defaultdict(int))
+    book_neg = defaultdict(lambda: defaultdict(int))
+    user_item_counts = defaultdict(lambda: defaultdict(int))
+    user_review_count = defaultdict(int)
+    for k, rec in enumerate(reviews):
+        if max_reviews and k >= max_reviews:
+            break
+        u, b = rec["u"], rec["b"]
+        aspects = cache.get(key_of(rec["text"])) or {}
+        user_review_count[u] += 1
+        for aspect, polarity in aspects.items():
+            if polarity not in (1, -1):
+                continue
+            user_mentions[u][aspect] += 1
+            user_item_counts[(u, b)][aspect] += 1
+            if polarity > 0:
+                book_pos[b][aspect] += 1
+            else:
+                book_neg[b][aspect] += 1
+    return user_mentions, book_pos, book_neg, user_item_counts, user_review_count
+
+
+def tally(reviews, max_reviews: int | None = None, key_filter=None):
     """统计用户关注度与图书口碑。
 
     返回 (user_mentions, book_pos, book_neg, user_item_counts)，
@@ -67,6 +94,10 @@ def tally(reviews, max_reviews: int | None = None):
     for k, rec in enumerate(reviews):
         if max_reviews and k >= max_reviews:
             break
+        if key_filter is not None:
+            from .llm import key_of
+            if key_of(rec["text"]) not in key_filter:
+                continue
         u, b, rating = rec["u"], rec["b"], rec["rating"]
         aspects = extract(rec["text"], rating)
         user_review_count[u] += 1
