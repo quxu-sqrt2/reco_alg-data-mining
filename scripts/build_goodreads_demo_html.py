@@ -54,11 +54,18 @@ li.hit .name { color: #8d3626 }
 .ev b { color: #1c1a18 }
 .note { margin-top: 16px; padding: 14px 16px; border-left: 3px solid #b3432f; background: #fbf7ef; font-size: 14px }
 .foot { margin-top: 14px; font-size: 12px; color: #8a8272 }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 3px; font-size: 12px;
+  margin-left: 8px; vertical-align: 2px }
+.badge.up { background: #eaf3e2; color: #3f5a2a; border: 1px solid #b7c7a8 }
+.badge.down { background: #fdf1ee; color: #8d3626; border: 1px solid #d9a99c }
+.badge.flat { background: #f0eee9; color: #6d6558; border: 1px solid #d5cbb8 }
+.metrics { display: flex; gap: 26px; margin: 0 0 16px; font-size: 13px; color: #4a443a }
+.metrics b { font-variant-numeric: tabular-nums }
 </style>
 </head>
 <body>
 <header>
-  <h1>基础协同 vs 负反馈 + 属性重排</h1>
+  <h1>基础协同 vs 负反馈 + 属性重排 <span class="badge" id="kind"></span></h1>
   <div class="sub" id="proto"></div>
 </header>
 <div class="wrap">
@@ -69,6 +76,7 @@ li.hit .name { color: #8d3626 }
       <div><h3>读过且评 1–2 星</h3><div class="chips" id="disliked"></div></div>
       <div><h3>他在评论里最常提</h3><div class="chips" id="aspects"></div></div>
     </div>
+    <div class="metrics" id="metrics"></div>
     <div class="cols">
       <div class="col"><div class="col-head"><b>基础协同</b><span>只用相似度</span></div><ol id="left"></ol></div>
       <div class="col"><div class="col-head"><b>负反馈 + 属性</b><span>减去讨厌的，按在意的方面排序</span></div><ol id="right"></ol></div>
@@ -96,6 +104,13 @@ function render(i) {
   };
   list('left', c.left);
   list('right', c.right);
+  const kindEl = document.getElementById('kind');
+  kindEl.textContent = c.kind;
+  kindEl.className = 'badge ' + ({'改善':'up','变差':'down','持平':'flat'}[c.kind] || 'flat');
+  document.getElementById('metrics').innerHTML =
+    `NDCG@10 <b>${c.left_ndcg.toFixed(3)} → ${c.right_ndcg.toFixed(3)}</b>` +
+    `<span>前十里的踩雷书 <b>${c.left_low} → ${c.right_low}</b></span>` +
+    `<span>两栏位置差异 <b>${c.diff}</b></span>`;
   document.getElementById('ev').innerHTML = c.evidence.map(e =>
     `<div class="ev"><b>${esc(e.title)}</b><br>${esc(e.text)}</div>`).join('');
   document.getElementById('note').innerHTML = c.left_low > 0
@@ -106,7 +121,7 @@ function render(i) {
 document.getElementById('proto').textContent = DATA.protocol;
 document.getElementById('cases').innerHTML = DATA.cases.map((c, i) =>
   `<button class="case-btn" onclick="render(${i})">${esc(c.id)}</button>`).join('');
-document.getElementById('foot').textContent = DATA.settling;
+document.getElementById('foot').textContent = DATA.sampling + '  ' + DATA.settling;
 render(0);
 </script>
 </body>

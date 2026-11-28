@@ -1,192 +1,1221 @@
 {
  "protocol": "候选 = 99 本随机未读 + 测试期正例 + 测试期负例；左栏为基础协同，右栏加负反馈惩罚与属性匹配",
- "settling": "属性来自用户自己的训练期评论，口碑来自全体用户的训练期评论；测试期的书从不参与特征构建",
+ "sampling": "从 4000 个测试用户中，按右栏相对左栏的变化分三类各取若干：改善 5、变差 3、持平 2。三类都保留，没有只挑成功的。",
+ "settling": "属性来自用户自己的训练期评论，口碑来自全体用户的训练期评论；测试期的书不参与特征构建",
  "cases": [
   {
-   "id": "案例 1",
-   "liked": [
-    "Between Shades of Gray",
-    "After You (Me Before You, #2)",
-    "The Dream Thieves (The Raven Cycle, #2)",
-    "The Princess Saves Herself in this One",
-    "Nimona"
-   ],
+   "id": "案例 1（改善）",
+   "liked": [],
    "disliked": [
-    "Suicide Forest (World's Scariest Places, #1)",
-    "Salt & Storm (Salt & Storm, #1)",
-    "And I Darken (The Conqueror's Saga, #1)",
-    "Dare Me"
+    "Kraken",
+    "Downbelow Station (The Company Wars #1)"
    ],
    "aspects": [
     {
-     "name": "剧情",
-     "w": 0.176
+     "name": "文笔",
+     "w": 0.241
+    },
+    {
+     "name": "节奏",
+     "w": 0.152
     },
     {
      "name": "人物",
-     "w": 0.165
-    },
-    {
-     "name": "文笔",
      "w": 0.152
     }
    ],
    "left": [
     {
-     "id": 3002,
-     "title": "Cress (The Lunar Chronicles, #3)",
+     "id": 13633,
+     "title": "Misconduct",
      "dislike": false,
-     "aspect": 0.8662
+     "aspect": 0.6211
     },
     {
-     "id": 5617,
-     "title": "Fangirl",
+     "id": 24936,
+     "title": "Never a Gentleman (Drake's Rakes, #2)",
      "dislike": false,
-     "aspect": 0.7741
+     "aspect": 0.1979
     },
     {
-     "id": 10973,
-     "title": "Yes Please",
+     "id": 7338,
+     "title": "Walk on Earth a Stranger  (The Gold Seer Trilogy, #1)",
      "dislike": false,
-     "aspect": 0.5556
+     "aspect": 0.7113
     },
     {
-     "id": 22681,
-     "title": "Dead in the Family (Sookie Stackhouse, #10)",
+     "id": 4227,
+     "title": "Arrow's Fall (Heralds of Valdemar, #3)",
      "dislike": false,
-     "aspect": 0.1719
+     "aspect": -0.0412
     },
     {
-     "id": 225,
-     "title": "A Million Suns (Across the Universe, #2)",
+     "id": 7348,
+     "title": "A Girl of the Limberlost (Limberlost, #2)",
      "dislike": false,
-     "aspect": 0.7436
+     "aspect": 0.0376
     },
     {
-     "id": 1934,
-     "title": "My Life Next Door",
+     "id": 21470,
+     "title": "Imago (Xenogenesis, #3)",
      "dislike": false,
-     "aspect": 0.6884
+     "aspect": 0.4048
     },
     {
-     "id": 9242,
-     "title": "Bird Box",
+     "id": 11478,
+     "title": "As Chimney Sweepers Come to Dust (Flavia de Luce, #7)",
      "dislike": false,
-     "aspect": 0.7135
+     "aspect": 0.3409
     },
     {
-     "id": 4215,
-     "title": "Dead to the World (Sookie Stackhouse, #4)",
+     "id": 13030,
+     "title": "The Trouble with Love  (Sex, Love & Stiletto, #4)",
      "dislike": false,
-     "aspect": 0.6917
+     "aspect": 0.6986
     },
     {
-     "id": 15217,
-     "title": "Salt to the Sea",
+     "id": 21464,
+     "title": "Dawn (Xenogenesis, #1)",
      "dislike": false,
-     "aspect": 0.8101
+     "aspect": 0.391
     },
     {
-     "id": 10896,
-     "title": "You (You, #1)",
-     "dislike": true,
-     "aspect": 0.5444
+     "id": 15856,
+     "title": "Furious Rush (Furious Rush, #1)",
+     "dislike": false,
+     "aspect": 0.2995
     }
    ],
    "right": [
     {
-     "id": 3002,
-     "title": "Cress (The Lunar Chronicles, #3)",
+     "id": 22872,
+     "title": "Harry Potter and the Philosopher's Stone (Harry Potter, #1)",
      "dislike": false,
-     "aspect": 0.8662
+     "aspect": 0.775
     },
     {
-     "id": 5617,
-     "title": "Fangirl",
+     "id": 16660,
+     "title": "An Ember in the Ashes (An Ember in the Ashes, #1)",
      "dislike": false,
-     "aspect": 0.7741
+     "aspect": 0.7667
     },
     {
-     "id": 10973,
-     "title": "Yes Please",
+     "id": 7338,
+     "title": "Walk on Earth a Stranger  (The Gold Seer Trilogy, #1)",
      "dislike": false,
-     "aspect": 0.5556
+     "aspect": 0.7113
     },
     {
-     "id": 15217,
-     "title": "Salt to the Sea",
+     "id": 15624,
+     "title": "Sebring (Unfinished Hero, #5)",
      "dislike": false,
-     "aspect": 0.8101
+     "aspect": 0.7001
     },
     {
-     "id": 4215,
-     "title": "Dead to the World (Sookie Stackhouse, #4)",
+     "id": 13030,
+     "title": "The Trouble with Love  (Sex, Love & Stiletto, #4)",
      "dislike": false,
-     "aspect": 0.6917
+     "aspect": 0.6986
     },
     {
-     "id": 9242,
-     "title": "Bird Box",
+     "id": 2257,
+     "title": "Me Before You (Me Before You, #1)",
      "dislike": false,
-     "aspect": 0.7135
+     "aspect": 0.6821
     },
     {
-     "id": 225,
-     "title": "A Million Suns (Across the Universe, #2)",
+     "id": 16197,
+     "title": "Fly With Me (Wild Aces, #1)",
      "dislike": false,
-     "aspect": 0.7436
+     "aspect": 0.6727
     },
     {
-     "id": 1934,
-     "title": "My Life Next Door",
+     "id": 13039,
+     "title": "Silver Bastard (Silver Valley, #1)",
      "dislike": false,
-     "aspect": 0.6884
+     "aspect": 0.6486
     },
     {
-     "id": 10287,
-     "title": "City of Thieves",
+     "id": 564,
+     "title": "Daughter of Smoke and Bone (Daughter of Smoke and Bone, #1)",
      "dislike": false,
-     "aspect": 0.7602
+     "aspect": 0.7438
     },
     {
-     "id": 8397,
-     "title": "The Transfer (Divergent, #0.1)",
+     "id": 5484,
+     "title": "The Crown Tower (The Riyria Chronicles, #1)",
      "dislike": false,
-     "aspect": 0.6754
+     "aspect": 0.645
     }
    ],
-   "left_low": 1,
+   "left_ndcg": 0.0,
+   "right_ndcg": 1.0,
+   "left_low": 0,
+   "right_low": 0,
+   "diff": 16,
+   "evidence": [
+    {
+     "title": "Harry Potter and the Philosopher's Stone (Harry Potter, #1)",
+     "text": "I liked it... :) Haven't read it in a long time..."
+    },
+    {
+     "title": "An Ember in the Ashes (An Ember in the Ashes, #1)",
+     "text": "Rating: 4.5 stars \n I'm so glad this has a sequel."
+    },
+    {
+     "title": "Walk on Earth a Stranger  (The Gold Seer Trilogy, #1)",
+     "text": "7th&up \n I love to read, but if someone asks me what my favorite genre is, historical fiction really doesn't make the list. As it happens, the last three books that I've read were YA historical fantasy, and each one blew me away. \n I opened this book with hesitation, almost certain that the setting (California Gold Rush) would be dull and a chore to get through. \n Up next on the menu: a full plate…"
+    }
+   ],
+   "kind": "改善"
+  },
+  {
+   "id": "案例 2（改善）",
+   "liked": [
+    "When Breath Becomes Air",
+    "Illuminae (The Illuminae Files, #1)",
+    "The Walls Around Us",
+    "Trigger Warning: Short Fictions and Disturbances",
+    "Nightbird"
+   ],
+   "disliked": [
+    "After Alice"
+   ],
+   "aspects": [
+    {
+     "name": "剧情",
+     "w": 0.22
+    },
+    {
+     "name": "人物",
+     "w": 0.167
+    },
+    {
+     "name": "世界观",
+     "w": 0.167
+    }
+   ],
+   "left": [
+    {
+     "id": 616,
+     "title": "Why We Broke Up",
+     "dislike": false,
+     "aspect": 0.1821
+    },
+    {
+     "id": 7150,
+     "title": "Snow Like Ashes (Snow Like Ashes, #1)",
+     "dislike": false,
+     "aspect": 0.5944
+    },
+    {
+     "id": 488,
+     "title": "11/22/63",
+     "dislike": false,
+     "aspect": 0.7423
+    },
+    {
+     "id": 10456,
+     "title": "Black Dove, White Raven",
+     "dislike": false,
+     "aspect": 0.4396
+    },
+    {
+     "id": 17906,
+     "title": "Chains (Seeds of America, #1)",
+     "dislike": false,
+     "aspect": 0.592
+    },
+    {
+     "id": 19,
+     "title": "Dearly, Departed (Gone With the Respiration, #1)",
+     "dislike": false,
+     "aspect": 0.4783
+    },
+    {
+     "id": 6115,
+     "title": "Lion Heart (Scarlet, #3)",
+     "dislike": false,
+     "aspect": 0.5702
+    },
+    {
+     "id": 9439,
+     "title": "Seconds",
+     "dislike": false,
+     "aspect": 0.7904
+    },
+    {
+     "id": 23157,
+     "title": "Watership Down (Watership Down, #1)",
+     "dislike": false,
+     "aspect": 0.6998
+    },
+    {
+     "id": 11323,
+     "title": "The Heart of Betrayal (The Remnant Chronicles, #2)",
+     "dislike": false,
+     "aspect": 0.7948
+    }
+   ],
+   "right": [
+    {
+     "id": 9439,
+     "title": "Seconds",
+     "dislike": false,
+     "aspect": 0.7904
+    },
+    {
+     "id": 11323,
+     "title": "The Heart of Betrayal (The Remnant Chronicles, #2)",
+     "dislike": false,
+     "aspect": 0.7948
+    },
+    {
+     "id": 23157,
+     "title": "Watership Down (Watership Down, #1)",
+     "dislike": false,
+     "aspect": 0.6998
+    },
+    {
+     "id": 7150,
+     "title": "Snow Like Ashes (Snow Like Ashes, #1)",
+     "dislike": false,
+     "aspect": 0.5944
+    },
+    {
+     "id": 10456,
+     "title": "Black Dove, White Raven",
+     "dislike": false,
+     "aspect": 0.4396
+    },
+    {
+     "id": 616,
+     "title": "Why We Broke Up",
+     "dislike": false,
+     "aspect": 0.1821
+    },
+    {
+     "id": 19,
+     "title": "Dearly, Departed (Gone With the Respiration, #1)",
+     "dislike": false,
+     "aspect": 0.4783
+    },
+    {
+     "id": 488,
+     "title": "11/22/63",
+     "dislike": false,
+     "aspect": 0.7423
+    },
+    {
+     "id": 4613,
+     "title": "Calamity (The Reckoners, #3)",
+     "dislike": false,
+     "aspect": 0.6694
+    },
+    {
+     "id": 15117,
+     "title": "End of Watch (Bill Hodges Trilogy, #3)",
+     "dislike": false,
+     "aspect": 0.7196
+    }
+   ],
+   "left_ndcg": 0.3155,
+   "right_ndcg": 1.0,
+   "left_low": 0,
    "right_low": 0,
    "diff": 4,
    "evidence": [
     {
-     "title": "Cress (The Lunar Chronicles, #3)",
-     "text": "My favorite installment so far! I'm so bad at writing reviews for later books in series but this book was amazing. It had me on the edge of my seat from start to finish and I've grown so attached to all of these characters. I'm so excited to read winter but at the same time I'm so not ready."
+     "title": "Seconds",
+     "text": "What a charming book! I really enjoyed it. Reminded me a lot of Neil Gaiman."
     },
     {
-     "title": "Fangirl",
-     "text": "This is a very sweet and perceptive coming of age novel. I really enjoyed it and it gave me the warm and fuzzies in a major way."
+     "title": "The Heart of Betrayal (The Remnant Chronicles, #2)",
+     "text": "WARNING: This review contains spoilers from the first book in the series. \n Lia has finally arrived at Venda, but now she's more at danger than ever. The Konomizar, the ruler of Venda, has decided that she may be of value and plans to use her as a pawn in his power games. Kaden just wants to keep her alive, but his loyalties still lay with his country. Rafe promised he's rescuing Lia, and that his…"
     },
     {
-     "title": "Yes Please",
-     "text": "I had a great time reading this! Her experiences on Parks & Rec and SNL were so interesting to read about, and I liked the stuff about her kids & childhood as well! The writing style was a little stilted at times, but it really didn't bother me too much. I would definitely recommend this if you are a fan of Parks and/or SNL!"
+     "title": "Watership Down (Watership Down, #1)",
+     "text": "I only read half of this before packing it in, it was dull as dishwater. I probably should have read it as a younger person or not at all. Characters are thin and the plot is dull. There are some short snatches of pretty writing but beyond that it's not worth reading. However, as I said I only read half of it so it might have picked up later."
     }
-   ]
+   ],
+   "kind": "改善"
   },
   {
-   "id": "案例 2",
+   "id": "案例 3（改善）",
    "liked": [
-    "Career of Evil (Cormoran Strike, #3)",
-    "The Slippery Slope (A Series of Unfortunate Events, #10)",
-    "The Carnivorous Carnival (A Series of Unfortunate Events, #9)",
-    "The Vile Village (A Series of Unfortunate Events, #7)",
-    "The Ersatz Elevator (A Series of Unfortunate Events, #6)"
+    "The Shadow of the Wind (The Cemetery of Forgotten Books,  #1)",
+    "Punk 57",
+    "Logan Kade (Fallen Crest High, #5.5)"
    ],
    "disliked": [
-    "Tarkin",
-    "Outlander (Outlander, #1)",
-    "Tampa",
-    "The Big Four (Hercule Poirot, #5)"
+    "Up in Flames (Rosemary Beach, #13)",
+    "Beautiful Bastard (Beautiful Bastard, #1)",
+    "Fighting Dirty (Ultimate, #4)"
+   ],
+   "aspects": [
+    {
+     "name": "剧情",
+     "w": 0.419
+    },
+    {
+     "name": "节奏",
+     "w": 0.257
+    },
+    {
+     "name": "结局",
+     "w": 0.162
+    }
+   ],
+   "left": [
+    {
+     "id": 7716,
+     "title": "Driven (Driven, #1)",
+     "dislike": false,
+     "aspect": 0.4357
+    },
+    {
+     "id": 15935,
+     "title": "Under the Lights (The Field Party, #2)",
+     "dislike": false,
+     "aspect": 0.2514
+    },
+    {
+     "id": 6527,
+     "title": "True Love Story",
+     "dislike": false,
+     "aspect": 0.5731
+    },
+    {
+     "id": 13070,
+     "title": "Vincent (Made Men, #2)",
+     "dislike": false,
+     "aspect": 0.091
+    },
+    {
+     "id": 9048,
+     "title": "Quintessentially Q (Monsters in the Dark, #2)",
+     "dislike": false,
+     "aspect": 0.6677
+    },
+    {
+     "id": 24,
+     "title": "Rules of Civility",
+     "dislike": false,
+     "aspect": 0.7167
+    },
+    {
+     "id": 15025,
+     "title": "Pia Does Hollywood (Elder Races, #8.6)",
+     "dislike": false,
+     "aspect": 0.5349
+    },
+    {
+     "id": 10365,
+     "title": "Destroyed",
+     "dislike": false,
+     "aspect": 0.7403
+    },
+    {
+     "id": 23243,
+     "title": "The Kite Runner",
+     "dislike": false,
+     "aspect": 0.5558
+    },
+    {
+     "id": 14222,
+     "title": "Dragos Goes to Washington (Elder Races, #8.5)",
+     "dislike": false,
+     "aspect": 0.5942
+    }
+   ],
+   "right": [
+    {
+     "id": 24,
+     "title": "Rules of Civility",
+     "dislike": false,
+     "aspect": 0.7167
+    },
+    {
+     "id": 7716,
+     "title": "Driven (Driven, #1)",
+     "dislike": false,
+     "aspect": 0.4357
+    },
+    {
+     "id": 6527,
+     "title": "True Love Story",
+     "dislike": false,
+     "aspect": 0.5731
+    },
+    {
+     "id": 15025,
+     "title": "Pia Does Hollywood (Elder Races, #8.6)",
+     "dislike": false,
+     "aspect": 0.5349
+    },
+    {
+     "id": 23243,
+     "title": "The Kite Runner",
+     "dislike": false,
+     "aspect": 0.5558
+    },
+    {
+     "id": 20620,
+     "title": "Oryx and Crake (MaddAddam, #1)",
+     "dislike": false,
+     "aspect": 0.5912
+    },
+    {
+     "id": 14222,
+     "title": "Dragos Goes to Washington (Elder Races, #8.5)",
+     "dislike": false,
+     "aspect": 0.5942
+    },
+    {
+     "id": 9048,
+     "title": "Quintessentially Q (Monsters in the Dark, #2)",
+     "dislike": false,
+     "aspect": 0.6677
+    },
+    {
+     "id": 10365,
+     "title": "Destroyed",
+     "dislike": false,
+     "aspect": 0.7403
+    },
+    {
+     "id": 5823,
+     "title": "Back to You",
+     "dislike": false,
+     "aspect": 0.7792
+    }
+   ],
+   "left_ndcg": 0.3562,
+   "right_ndcg": 1.0,
+   "left_low": 0,
+   "right_low": 0,
+   "diff": 4,
+   "evidence": [
+    {
+     "title": "Rules of Civility",
+     "text": "This book was recommended to me by a good friend a couple years ago. However, I never got around to reading it until now, most likely due to it being a book club read. Anyway, so glad it finally happened, so far my friend Donna has not steered me wrong with a good book yet. \n Katey Kontent, a young girl, just entering the work force, living in New York in the 30's, in a boardinghouse for young wom…"
+    },
+    {
+     "title": "Driven (Driven, #1)",
+     "text": "\"I bet he f**ks like he drives - a little reckless, pushing all the limits, and in it until the very last lap.\" Driven absolutely blew me away! Full review at \n http://www.thebookbella.com/2013/07/1... \n . DrivenK. Bromberg"
+    },
+    {
+     "title": "True Love Story",
+     "text": "4 1/2 stars, what an emotional roller coaster of a book! Not what I expected! Full review to follow."
+    }
+   ],
+   "kind": "改善"
+  },
+  {
+   "id": "案例 4（改善）",
+   "liked": [
+    "Commonwealth",
+    "The Last Days of Night",
+    "When Breath Becomes Air",
+    "Goodbye Stranger",
+    "Just One Day (Just One Day, #1)"
+   ],
+   "disliked": [
+    "Yes Please",
+    "The Woman in Cabin 10",
+    "Eligible (The Austen Project, #4)",
+    "P.S. I Still Love You (To All the Boys I've Loved Before, #2)"
+   ],
+   "aspects": [
+    {
+     "name": "剧情",
+     "w": 0.175
+    },
+    {
+     "name": "人物",
+     "w": 0.168
+    },
+    {
+     "name": "节奏",
+     "w": 0.146
+    }
+   ],
+   "left": [
+    {
+     "id": 23131,
+     "title": "The Scorch Trials (Maze Runner, #2)",
+     "dislike": false,
+     "aspect": 0.3103
+    },
+    {
+     "id": 1078,
+     "title": "The Mighty Miss Malone",
+     "dislike": false,
+     "aspect": 0.2153
+    },
+    {
+     "id": 615,
+     "title": "The Statistical Probability of Love at First Sight",
+     "dislike": true,
+     "aspect": 0.6993
+    },
+    {
+     "id": 11154,
+     "title": "As You Wish: Inconceivable Tales from the Making of The Princess Bride",
+     "dislike": false,
+     "aspect": 0.7295
+    },
+    {
+     "id": 23494,
+     "title": "The Death Cure (Maze Runner, #3)",
+     "dislike": false,
+     "aspect": 0.1519
+    },
+    {
+     "id": 2166,
+     "title": "The Luxe (Luxe, #1)",
+     "dislike": true,
+     "aspect": 0.109
+    },
+    {
+     "id": 7990,
+     "title": "Ophelia and the Marvelous Boy",
+     "dislike": false,
+     "aspect": 0.503
+    },
+    {
+     "id": 4894,
+     "title": "This Song Will Save Your Life",
+     "dislike": false,
+     "aspect": 0.7329
+    },
+    {
+     "id": 22185,
+     "title": "Saving CeeCee Honeycutt",
+     "dislike": false,
+     "aspect": 0.5845
+    },
+    {
+     "id": 14935,
+     "title": "All the Birds in the Sky",
+     "dislike": false,
+     "aspect": 0.3174
+    }
+   ],
+   "right": [
+    {
+     "id": 11154,
+     "title": "As You Wish: Inconceivable Tales from the Making of The Princess Bride",
+     "dislike": false,
+     "aspect": 0.7295
+    },
+    {
+     "id": 1078,
+     "title": "The Mighty Miss Malone",
+     "dislike": false,
+     "aspect": 0.2153
+    },
+    {
+     "id": 615,
+     "title": "The Statistical Probability of Love at First Sight",
+     "dislike": true,
+     "aspect": 0.6993
+    },
+    {
+     "id": 23131,
+     "title": "The Scorch Trials (Maze Runner, #2)",
+     "dislike": false,
+     "aspect": 0.3103
+    },
+    {
+     "id": 7990,
+     "title": "Ophelia and the Marvelous Boy",
+     "dislike": false,
+     "aspect": 0.503
+    },
+    {
+     "id": 4894,
+     "title": "This Song Will Save Your Life",
+     "dislike": false,
+     "aspect": 0.7329
+    },
+    {
+     "id": 22185,
+     "title": "Saving CeeCee Honeycutt",
+     "dislike": false,
+     "aspect": 0.5845
+    },
+    {
+     "id": 23128,
+     "title": "The Lost Hero (The Heroes of Olympus, #1)",
+     "dislike": false,
+     "aspect": 0.7139
+    },
+    {
+     "id": 10318,
+     "title": "Nest",
+     "dislike": false,
+     "aspect": 0.4413
+    },
+    {
+     "id": 6755,
+     "title": "MaddAddam (MaddAddam, #3)",
+     "dislike": false,
+     "aspect": 0.601
+    }
+   ],
+   "left_ndcg": 0.4307,
+   "right_ndcg": 1.0,
+   "left_low": 2,
+   "right_low": 1,
+   "diff": 6,
+   "evidence": [
+    {
+     "title": "As You Wish: Inconceivable Tales from the Making of The Princess Bride",
+     "text": "Wonderful upbeat memoir laden with all sorts of interesting stuff about the making of the movie. (*goes off to watch it yet again*)"
+    },
+    {
+     "title": "The Mighty Miss Malone",
+     "text": "This was an okay book, I found, not as good as Bud, not Buddy, of course, but I thought that it could have used an extra OOMPH."
+    },
+    {
+     "title": "The Statistical Probability of Love at First Sight",
+     "text": "That was seriously the shortest yet cutest book I have ever read."
+    }
+   ],
+   "kind": "改善"
+  },
+  {
+   "id": "案例 5（改善）",
+   "liked": [
+    "Girl Out of Water",
+    "Intuition (The Premonition, #2)",
+    "Flight (The Crescent Chronicles, #1)",
+    "The Wrath and the Dawn (The Wrath and the Dawn, #1)",
+    "Opposition (Lux, #5)"
+   ],
+   "disliked": [
+    "Mechanica (Mechanica, #1)",
+    "Seeker (Seeker, #1)",
+    "Panic (Panic, #1)",
+    "Halo (Halo, #1)"
+   ],
+   "aspects": [
+    {
+     "name": "剧情",
+     "w": 0.163
+    },
+    {
+     "name": "人物",
+     "w": 0.162
+    },
+    {
+     "name": "文笔",
+     "w": 0.15
+    }
+   ],
+   "left": [
+    {
+     "id": 2192,
+     "title": "The Chaos of Stars",
+     "dislike": false,
+     "aspect": 0.0382
+    },
+    {
+     "id": 2005,
+     "title": "Elusion (Elusion, #1)",
+     "dislike": false,
+     "aspect": 0.2856
+    },
+    {
+     "id": 14216,
+     "title": "Reign of Shadows (Reign of Shadows, #1)",
+     "dislike": false,
+     "aspect": 0.0763
+    },
+    {
+     "id": 5307,
+     "title": "Harry Potter and the Chamber of Secrets (Harry Potter, #2)",
+     "dislike": false,
+     "aspect": 0.7208
+    },
+    {
+     "id": 9585,
+     "title": "Burying Water (Burying Water, #1)",
+     "dislike": false,
+     "aspect": 0.6591
+    },
+    {
+     "id": 1780,
+     "title": "Unchained (Nephilim Rising, #1)",
+     "dislike": false,
+     "aspect": 0.4542
+    },
+    {
+     "id": 5156,
+     "title": "The Sea of Tranquility",
+     "dislike": false,
+     "aspect": 0.8233
+    },
+    {
+     "id": 6674,
+     "title": "The Girl with All the Gifts",
+     "dislike": false,
+     "aspect": 0.7776
+    },
+    {
+     "id": 3688,
+     "title": "The Farm (The Farm, #1)",
+     "dislike": false,
+     "aspect": 0.5158
+    },
+    {
+     "id": 4118,
+     "title": "Divided (Dualed, #2)",
+     "dislike": false,
+     "aspect": 0.3294
+    }
+   ],
+   "right": [
+    {
+     "id": 5307,
+     "title": "Harry Potter and the Chamber of Secrets (Harry Potter, #2)",
+     "dislike": false,
+     "aspect": 0.7208
+    },
+    {
+     "id": 5156,
+     "title": "The Sea of Tranquility",
+     "dislike": false,
+     "aspect": 0.8233
+    },
+    {
+     "id": 2005,
+     "title": "Elusion (Elusion, #1)",
+     "dislike": false,
+     "aspect": 0.2856
+    },
+    {
+     "id": 9585,
+     "title": "Burying Water (Burying Water, #1)",
+     "dislike": false,
+     "aspect": 0.6591
+    },
+    {
+     "id": 6674,
+     "title": "The Girl with All the Gifts",
+     "dislike": false,
+     "aspect": 0.7776
+    },
+    {
+     "id": 2192,
+     "title": "The Chaos of Stars",
+     "dislike": false,
+     "aspect": 0.0382
+    },
+    {
+     "id": 23986,
+     "title": "Heartless (Parasol Protectorate, #4)",
+     "dislike": false,
+     "aspect": 0.7903
+    },
+    {
+     "id": 14216,
+     "title": "Reign of Shadows (Reign of Shadows, #1)",
+     "dislike": false,
+     "aspect": 0.0763
+    },
+    {
+     "id": 1780,
+     "title": "Unchained (Nephilim Rising, #1)",
+     "dislike": false,
+     "aspect": 0.4542
+    },
+    {
+     "id": 3688,
+     "title": "The Farm (The Farm, #1)",
+     "dislike": false,
+     "aspect": 0.5158
+    }
+   ],
+   "left_ndcg": 0.4307,
+   "right_ndcg": 1.0,
+   "left_low": 0,
+   "right_low": 0,
+   "diff": 2,
+   "evidence": [
+    {
+     "title": "Harry Potter and the Chamber of Secrets (Harry Potter, #2)",
+     "text": "This was much better than the first one."
+    },
+    {
+     "title": "The Sea of Tranquility",
+     "text": "Oh my! What a beautiful story. OMG I just realized that I never posted this review. Yikes! So Sorry \n 5 Brilliant Stars!!!!! \n Source: eARC for Honest Review via NetGalley \n I did not know what to expect from this story but what I did get was everything. I think I went through every emotion with this book. It was so well done and the writing was brilliant. \n Let's start with Natasya (Sunshine) - A…"
+    },
+    {
+     "title": "Elusion (Elusion, #1)",
+     "text": "I was so gosh darn excited for this book. A new technology that could allow people to escape their lives and enter a new reality? Umm, can I have one too? And obviously, there would be something darker and sinister attached to said device. Science-fiction is really awesome sometimes, so I had my fingers crossed that this would be a success. \n But it wasn't. Not really. There was some interesting c…"
+    }
+   ],
+   "kind": "改善"
+  },
+  {
+   "id": "案例 6（变差）",
+   "liked": [
+    "Austenland (Austenland, #1)",
+    "The Innocence of Father Brown (Father Brown, #1)",
+    "The Princess and the Goblin  (Princess Irene and Curdie, #1)",
+    "The Scarlet Letter",
+    "The Mine (Northwest Passage, #1)"
+   ],
+   "disliked": [
+    "Scarlett",
+    "The Portrait of a Lady"
+   ],
+   "aspects": [
+    {
+     "name": "剧情",
+     "w": 0.229
+    },
+    {
+     "name": "人物",
+     "w": 0.213
+    },
+    {
+     "name": "文笔",
+     "w": 0.18
+    }
+   ],
+   "left": [
+    {
+     "id": 20622,
+     "title": "Uncle Tom's Cabin",
+     "dislike": false,
+     "aspect": 0.3705
+    },
+    {
+     "id": 25310,
+     "title": "The Name of the Star (Shades of London, #1)",
+     "dislike": false,
+     "aspect": 0.6209
+    },
+    {
+     "id": 9387,
+     "title": "Peeps (Peeps, #1)",
+     "dislike": false,
+     "aspect": 0.6174
+    },
+    {
+     "id": 13365,
+     "title": "Dune (Dune Chronicles #1)",
+     "dislike": false,
+     "aspect": 0.6298
+    },
+    {
+     "id": 20140,
+     "title": "Her Royal Spyness (Her Royal Spyness Mysteries, #1)",
+     "dislike": false,
+     "aspect": 0.2834
+    },
+    {
+     "id": 9618,
+     "title": "Everything I Never Told You",
+     "dislike": false,
+     "aspect": 0.5932
+    },
+    {
+     "id": 9097,
+     "title": "The Night Gardener",
+     "dislike": false,
+     "aspect": 0.5084
+    },
+    {
+     "id": 12967,
+     "title": "Ink Exchange (Wicked Lovely, #2)",
+     "dislike": false,
+     "aspect": 0.0602
+    },
+    {
+     "id": 22619,
+     "title": "Sizzling Sixteen (Stephanie Plum, #16)",
+     "dislike": false,
+     "aspect": 0.1894
+    },
+    {
+     "id": 2266,
+     "title": "Hana (Delirium, #1.5)",
+     "dislike": false,
+     "aspect": 0.4978
+    }
+   ],
+   "right": [
+    {
+     "id": 25310,
+     "title": "The Name of the Star (Shades of London, #1)",
+     "dislike": false,
+     "aspect": 0.6209
+    },
+    {
+     "id": 9387,
+     "title": "Peeps (Peeps, #1)",
+     "dislike": false,
+     "aspect": 0.6174
+    },
+    {
+     "id": 13365,
+     "title": "Dune (Dune Chronicles #1)",
+     "dislike": false,
+     "aspect": 0.6298
+    },
+    {
+     "id": 20140,
+     "title": "Her Royal Spyness (Her Royal Spyness Mysteries, #1)",
+     "dislike": false,
+     "aspect": 0.2834
+    },
+    {
+     "id": 9618,
+     "title": "Everything I Never Told You",
+     "dislike": false,
+     "aspect": 0.5932
+    },
+    {
+     "id": 2266,
+     "title": "Hana (Delirium, #1.5)",
+     "dislike": false,
+     "aspect": 0.4978
+    },
+    {
+     "id": 20622,
+     "title": "Uncle Tom's Cabin",
+     "dislike": false,
+     "aspect": 0.3705
+    },
+    {
+     "id": 20304,
+     "title": "Tarzan of the Apes (Tarzan, #1)",
+     "dislike": false,
+     "aspect": 0.3411
+    },
+    {
+     "id": 21651,
+     "title": "Once Was Lost",
+     "dislike": false,
+     "aspect": 0.4417
+    },
+    {
+     "id": 9097,
+     "title": "The Night Gardener",
+     "dislike": false,
+     "aspect": 0.5084
+    }
+   ],
+   "left_ndcg": 1.0,
+   "right_ndcg": 0.3333,
+   "left_low": 0,
+   "right_low": 0,
+   "diff": 4,
+   "evidence": [
+    {
+     "title": "The Name of the Star (Shades of London, #1)",
+     "text": "I really really enjoyed this book. It was so easy to read and by the end I found it vitually impossible to put down, I wanted to know the ending - and that for me is the mark of a really great book. \n This book will not be everyone's taste. Certainly some people will think it's terrifying and some will think it's far too tame for them! But there were definitely moments where I was feeling a little…"
+    },
+    {
+     "title": "Peeps (Peeps, #1)",
+     "text": "For more reviews see: George's Bookz and Bitz \n 3.5 stars \n Following the growing interest in Westerfeld's Uglies Quartet, I imagine there will be great interest in his other works. Coming from the UK the only series available for a long time was the leviathan series (or at least the only ones I could find) which didn't really appeal to me, but on holiday in the states I saw Peeps - and had to pic…"
+    },
+    {
+     "title": "Dune (Dune Chronicles #1)",
+     "text": "I really like the first two-thirds of the novel, but not sure about the parts after that. And that ending, hmm. I don't want to post any spoilers, but I feel like things are a bit rushed. Aaannndd I still don't know how to feel about Paul. I'm just gonna let this one sit for a bit, see how I feel in a couple of days. \n Although, I can say now that Dune has definitely earned its title of \"Supreme M…"
+    }
+   ],
+   "kind": "变差"
+  },
+  {
+   "id": "案例 7（变差）",
+   "liked": [
+    "Aurora",
+    "The Ocean at the End of the Lane",
+    "The Library at Mount Char",
+    "Ancillary Mercy (Imperial Radch #3)",
+    "Nemesis Games (The Expanse #5)"
+   ],
+   "disliked": [
+    "The Annihilation Score (Laundry Files, #6)"
+   ],
+   "aspects": [
+    {
+     "name": "人物",
+     "w": 0.333
+    },
+    {
+     "name": "结局",
+     "w": 0.167
+    },
+    {
+     "name": "文笔",
+     "w": 0.167
+    }
+   ],
+   "left": [
+    {
+     "id": 9105,
+     "title": "The Left Hand of Darkness",
+     "dislike": false,
+     "aspect": 0.4862
+    },
+    {
+     "id": 24997,
+     "title": "Hounded (The Iron Druid Chronicles, #1)",
+     "dislike": false,
+     "aspect": 0.595
+    },
+    {
+     "id": 3830,
+     "title": "Great North Road",
+     "dislike": false,
+     "aspect": 0.4128
+    },
+    {
+     "id": 21538,
+     "title": "The Maze Runner (Maze Runner, #1)",
+     "dislike": false,
+     "aspect": 0.2752
+    },
+    {
+     "id": 20855,
+     "title": "The Girl Who Played with Fire (Millennium, #2)",
+     "dislike": false,
+     "aspect": 0.714
+    },
+    {
+     "id": 8404,
+     "title": "Landline",
+     "dislike": false,
+     "aspect": 0.5621
+    },
+    {
+     "id": 93,
+     "title": "The Children of the Sky  (Zones of Thought, #3)",
+     "dislike": false,
+     "aspect": 0.0364
+    },
+    {
+     "id": 23528,
+     "title": "The Bards of Bone Plain",
+     "dislike": false,
+     "aspect": 0.4361
+    },
+    {
+     "id": 15322,
+     "title": "Borderline (The Arcadia Project, #1)",
+     "dislike": false,
+     "aspect": 0.351
+    },
+    {
+     "id": 24803,
+     "title": "Faceless Killers (Kurt Wallander, #1)",
+     "dislike": false,
+     "aspect": 0.069
+    }
+   ],
+   "right": [
+    {
+     "id": 20855,
+     "title": "The Girl Who Played with Fire (Millennium, #2)",
+     "dislike": false,
+     "aspect": 0.714
+    },
+    {
+     "id": 8404,
+     "title": "Landline",
+     "dislike": false,
+     "aspect": 0.5621
+    },
+    {
+     "id": 24997,
+     "title": "Hounded (The Iron Druid Chronicles, #1)",
+     "dislike": false,
+     "aspect": 0.595
+    },
+    {
+     "id": 21538,
+     "title": "The Maze Runner (Maze Runner, #1)",
+     "dislike": false,
+     "aspect": 0.2752
+    },
+    {
+     "id": 3830,
+     "title": "Great North Road",
+     "dislike": false,
+     "aspect": 0.4128
+    },
+    {
+     "id": 9105,
+     "title": "The Left Hand of Darkness",
+     "dislike": false,
+     "aspect": 0.4862
+    },
+    {
+     "id": 23528,
+     "title": "The Bards of Bone Plain",
+     "dislike": false,
+     "aspect": 0.4361
+    },
+    {
+     "id": 5334,
+     "title": "Doll Bones",
+     "dislike": false,
+     "aspect": 0.5035
+    },
+    {
+     "id": 7493,
+     "title": "Sparrow Hill Road (Ghost Stories, #1)",
+     "dislike": false,
+     "aspect": 0.5698
+    },
+    {
+     "id": 12417,
+     "title": "Echo",
+     "dislike": false,
+     "aspect": 0.6116
+    }
+   ],
+   "left_ndcg": 1.0,
+   "right_ndcg": 0.3562,
+   "left_low": 0,
+   "right_low": 0,
+   "diff": 6,
+   "evidence": [
+    {
+     "title": "The Girl Who Played with Fire (Millennium, #2)",
+     "text": "One of my favorite books. Ever. \n This book is even better than the first one. We get to learn more about Lisbeth's life, past and dark secrets. The whole story revolves around her being the main suspect at a murder investigation, and her friend trying to clear her name, while learning about her past and discovering a dark complot thats deeper than they ever imagined. \n I just love how this books …"
+    },
+    {
+     "title": "Landline",
+     "text": "Rowell is a great writer stylistically and she writes dialogue very well. I loved her voice as an author. I was so charmed by her writing I read this book over the course of an evening. \n Unfortunately for all the wit and stylistic skill Rowell demonstrates here I found the substance of this book incredibly frustrating. This portrait of a marriage didn't work for me for a few reasons. The initial …"
+    },
+    {
+     "title": "Hounded (The Iron Druid Chronicles, #1)",
+     "text": "A fun romp through a well balanced 'kitchen sink-style' Urban Fantasy world, it reminds me a lot of the early books in the Dresden Files series. The prose is rough, but there's a lot of potential. Bogged down with exposition and repetition, as well as distracting details about Tampe(there are paragraphs that read like they're from Google driving directions;) I do like how the story progresses, tho…"
+    }
+   ],
+   "kind": "变差"
+  },
+  {
+   "id": "案例 8（变差）",
+   "liked": [
+    "Chu's First Day of School (Chu, #2)",
+    "The Bear and the Nightingale",
+    "My Brown-Eyed Earl (The Wayward Wallflowers, #1)",
+    "Harry Potter and the Sorcerer's Stone (Harry Potter, #1)",
+    "Peter Pan"
+   ],
+   "disliked": [
+    "The 100 (The 100, #1)",
+    "The Archived (The Archived, #1)",
+    "Only Beloved (The Survivors' Club, #7)",
+    "You Know Me Well"
    ],
    "aspects": [
     {
@@ -195,1180 +1224,503 @@
     },
     {
      "name": "人物",
-     "w": 0.173
+     "w": 0.18
     },
     {
      "name": "节奏",
-     "w": 0.15
+     "w": 0.153
     }
    ],
    "left": [
     {
-     "id": 12116,
-     "title": "Uprooted",
+     "id": 12140,
+     "title": "The Girl on the Train",
      "dislike": false,
-     "aspect": 0.7063
+     "aspect": 0.3767
     },
     {
-     "id": 22724,
-     "title": "Abraham Lincoln: Vampire Hunter",
+     "id": 7338,
+     "title": "Walk on Earth a Stranger  (The Gold Seer Trilogy, #1)",
      "dislike": false,
-     "aspect": 0.3585
+     "aspect": 0.7359
     },
     {
-     "id": 722,
-     "title": "Etiquette & Espionage (Finishing School, #1)",
+     "id": 21083,
+     "title": "Beastly (Beastly, #1; Kendra Chronicles, #1)",
      "dislike": false,
-     "aspect": 0.6419
+     "aspect": 0.5816
     },
     {
-     "id": 5328,
-     "title": "Counting by 7s",
+     "id": 10256,
+     "title": "Simon vs. the Homo Sapiens Agenda",
      "dislike": false,
-     "aspect": 0.6607
+     "aspect": 0.7799
     },
     {
-     "id": 6280,
-     "title": "At Bertram's Hotel (Miss Marple, #11)",
-     "dislike": true,
-     "aspect": 0.1287
+     "id": 11323,
+     "title": "The Heart of Betrayal (The Remnant Chronicles, #2)",
+     "dislike": false,
+     "aspect": 0.7915
     },
     {
-     "id": 3078,
-     "title": "Liar & Spy",
+     "id": 19612,
+     "title": "The Forest of Hands and Teeth (The Forest of Hands and Teeth, #1)",
      "dislike": false,
-     "aspect": 0.7121
+     "aspect": 0.0885
     },
     {
-     "id": 9356,
-     "title": "Can't We Talk about Something More Pleasant?",
+     "id": 2266,
+     "title": "Hana (Delirium, #1.5)",
      "dislike": false,
-     "aspect": 0.5376
+     "aspect": 0.447
     },
     {
-     "id": 2312,
-     "title": "Buffy the Vampire Slayer: The Long Way Home (Season 8, #1)",
+     "id": 11825,
+     "title": "Crooked Kingdom (Six of Crows, #2)",
      "dislike": false,
-     "aspect": 0.2956
+     "aspect": 0.8733
     },
     {
-     "id": 2206,
-     "title": "Caliban's War (The Expanse, #2)",
+     "id": 11825,
+     "title": "Crooked Kingdom (Six of Crows, #2)",
      "dislike": false,
-     "aspect": 0.7996
+     "aspect": 0.8733
     },
     {
-     "id": 23043,
-     "title": "Unearthly (Unearthly, #1)",
+     "id": 14150,
+     "title": "This Is Where It Ends",
      "dislike": false,
-     "aspect": 0.7774
+     "aspect": 0.1904
     }
    ],
    "right": [
     {
-     "id": 12116,
-     "title": "Uprooted",
+     "id": 7338,
+     "title": "Walk on Earth a Stranger  (The Gold Seer Trilogy, #1)",
      "dislike": false,
-     "aspect": 0.7063
+     "aspect": 0.7359
     },
     {
-     "id": 722,
-     "title": "Etiquette & Espionage (Finishing School, #1)",
+     "id": 11323,
+     "title": "The Heart of Betrayal (The Remnant Chronicles, #2)",
      "dislike": false,
-     "aspect": 0.6419
+     "aspect": 0.7915
     },
     {
-     "id": 5328,
-     "title": "Counting by 7s",
+     "id": 10256,
+     "title": "Simon vs. the Homo Sapiens Agenda",
      "dislike": false,
-     "aspect": 0.6607
+     "aspect": 0.7799
     },
     {
-     "id": 3078,
-     "title": "Liar & Spy",
+     "id": 11825,
+     "title": "Crooked Kingdom (Six of Crows, #2)",
      "dislike": false,
-     "aspect": 0.7121
+     "aspect": 0.8733
     },
     {
-     "id": 2206,
-     "title": "Caliban's War (The Expanse, #2)",
+     "id": 11825,
+     "title": "Crooked Kingdom (Six of Crows, #2)",
      "dislike": false,
-     "aspect": 0.7996
+     "aspect": 0.8733
     },
     {
-     "id": 22724,
-     "title": "Abraham Lincoln: Vampire Hunter",
+     "id": 12140,
+     "title": "The Girl on the Train",
      "dislike": false,
-     "aspect": 0.3585
+     "aspect": 0.3767
     },
     {
-     "id": 9356,
-     "title": "Can't We Talk about Something More Pleasant?",
+     "id": 21083,
+     "title": "Beastly (Beastly, #1; Kendra Chronicles, #1)",
      "dislike": false,
-     "aspect": 0.5376
+     "aspect": 0.5816
     },
     {
-     "id": 23043,
-     "title": "Unearthly (Unearthly, #1)",
+     "id": 2266,
+     "title": "Hana (Delirium, #1.5)",
      "dislike": false,
-     "aspect": 0.7774
+     "aspect": 0.447
     },
     {
-     "id": 2874,
-     "title": "Not a Drop to Drink (Not a Drop to Drink, #1)",
+     "id": 13742,
+     "title": "In the Woods (Dublin Murder Squad, #1)",
      "dislike": false,
-     "aspect": 0.7644
+     "aspect": 0.6043
     },
     {
-     "id": 1912,
-     "title": "Angelmaker",
+     "id": 21700,
+     "title": "Friday Night Bites (Chicagoland Vampires, #2)",
      "dislike": false,
-     "aspect": 0.493
+     "aspect": 0.6577
     }
    ],
-   "left_low": 1,
+   "left_ndcg": 1.0,
+   "right_ndcg": 0.3562,
+   "left_low": 0,
    "right_low": 0,
    "diff": 4,
    "evidence": [
     {
-     "title": "Uprooted",
-     "text": "3.5 To be completely honest, this book was difficult to finish and I'm so happy to be done with this book. I sped through the first half of the book but the second half was really hard for me to really get into the book. Don't get me wrong, Uprooted was well written and intriguing, but the \"most adventurous\" part of the book was the slowest. I actually surprised myself that I didn't like this book…"
+     "title": "Walk on Earth a Stranger  (The Gold Seer Trilogy, #1)",
+     "text": "7th&up \n I love to read, but if someone asks me what my favorite genre is, historical fiction really doesn't make the list. As it happens, the last three books that I've read were YA historical fantasy, and each one blew me away. \n I opened this book with hesitation, almost certain that the setting (California Gold Rush) would be dull and a chore to get through. \n Up next on the menu: a full plate…"
     },
     {
-     "title": "Etiquette & Espionage (Finishing School, #1)",
-     "text": "3.5 stars. A fun read, but I felt it was lacking a little something. More thoughts later!"
+     "title": "The Heart of Betrayal (The Remnant Chronicles, #2)",
+     "text": "WARNING: This review contains spoilers from the first book in the series. \n Lia has finally arrived at Venda, but now she's more at danger than ever. The Konomizar, the ruler of Venda, has decided that she may be of value and plans to use her as a pawn in his power games. Kaden just wants to keep her alive, but his loyalties still lay with his country. Rafe promised he's rescuing Lia, and that his…"
     },
     {
-     "title": "Counting by 7s",
-     "text": "6th&up \n An utterly charming story about a unique girl trying to find a place to belong after her world falls apart. Readers will be enchanted as they watch Willow accept the sorrows in her life, find the strength to stay true to herself and still open up her heart to a new kind of family. \n I adored the way Willow positively affected the motley collection of characters that enter her life, and ho…"
+     "title": "Simon vs. the Homo Sapiens Agenda",
+     "text": "I just adored this YA contemporary coming out M/M romance. \n Simon is a 17 y/o junior growing up in a suburb of Atlanta. His school is mixed and he has friends of color, notably Abby his close friend. His longtime friends Leah and Nick are kind and fun, but a bit more sedate than Abby who is a cheerleader and the object of admiration of many males. Firstly, Nick, who is simultaneously the crush of…"
     }
-   ]
+   ],
+   "kind": "变差"
   },
   {
-   "id": "案例 3",
+   "id": "案例 9（持平）",
    "liked": [
-    "I Wrote This For You",
-    "The Outliers (The Outliers, #1)",
-    "The Leaving",
-    "P.S. I Like You",
-    "Girl Against the Universe"
+    "All the Bright Places",
+    "Last Sacrifice (Vampire Academy, #6)",
+    "Blood Promise (Vampire Academy, #4)",
+    "Clockwork Angel (The Infernal Devices, #1)",
+    "Crescendo (Hush, Hush, #2)"
    ],
    "disliked": [
-    "Open Road Summer",
-    "The Fox Inheritance (Jenna Fox Chronicles, #2)",
-    "Fifty Shades of Grey (Fifty Shades, #1)",
-    "After (After, #1)"
+    "Say What You Will",
+    "I'll Be There"
    ],
    "aspects": [
     {
-     "name": "剧情",
-     "w": 0.248
-    },
-    {
      "name": "人物",
-     "w": 0.229
+     "w": 0.333
     },
     {
-     "name": "世界观",
-     "w": 0.205
+     "name": "文笔",
+     "w": 0.167
+    },
+    {
+     "name": "剧情",
+     "w": 0.167
     }
    ],
    "left": [
     {
-     "id": 10617,
-     "title": "Heir of Fire (Throne of Glass, #3)",
+     "id": 24830,
+     "title": "Anna Dressed in Blood (Anna, #1)",
      "dislike": false,
-     "aspect": 0.8587
+     "aspect": 0.7077
     },
     {
-     "id": 12673,
-     "title": "The Heir (The Selection, #4)",
-     "dislike": true,
-     "aspect": 0.3082
-    },
-    {
-     "id": 12752,
-     "title": "Saint Anything",
+     "id": 10872,
+     "title": "I'll Give You the Sun",
      "dislike": false,
-     "aspect": 0.7027
+     "aspect": 0.8302
     },
     {
-     "id": 7160,
-     "title": "Ice Like Fire (Snow Like Ashes, #2)",
+     "id": 21403,
+     "title": "The Ask and the Answer (Chaos Walking, #2)",
      "dislike": false,
-     "aspect": 0.2779
+     "aspect": 0.7626
     },
     {
-     "id": 23043,
-     "title": "Unearthly (Unearthly, #1)",
+     "id": 703,
+     "title": "Level 2 (The Memory Chronicles, #1)",
      "dislike": false,
-     "aspect": 0.8632
+     "aspect": 0.1029
     },
     {
-     "id": 2653,
+     "id": 8333,
      "title": "World After (Penryn & the End of Days, #2)",
      "dislike": false,
-     "aspect": 0.8353
+     "aspect": 0.5957
     },
     {
-     "id": 15838,
-     "title": "Ruined (Ruined, #1)",
+     "id": 25403,
+     "title": "Perfect (Impulse, #2)",
      "dislike": false,
-     "aspect": 0.1627
+     "aspect": 0.665
     },
     {
-     "id": 6323,
-     "title": "The Host (The Host, #1)",
+     "id": 12921,
+     "title": "The Outsiders",
      "dislike": false,
-     "aspect": 0.6293
+     "aspect": 0.7537
     },
     {
-     "id": 2749,
-     "title": "Asunder (Newsoul, #2)",
+     "id": 6458,
+     "title": "Secret (Elemental, #4)",
      "dislike": false,
-     "aspect": 0.7852
+     "aspect": 0.616
     },
     {
-     "id": 5214,
-     "title": "Dirty Red (Love Me with Lies, #2)",
+     "id": 5979,
+     "title": "No Place to Fall",
      "dislike": false,
-     "aspect": 0.6415
+     "aspect": -0.0333
+    },
+    {
+     "id": 17788,
+     "title": "Eon: Dragoneye Reborn (Eon, #1)",
+     "dislike": false,
+     "aspect": 0.5844
     }
    ],
    "right": [
     {
-     "id": 10617,
-     "title": "Heir of Fire (Throne of Glass, #3)",
+     "id": 24830,
+     "title": "Anna Dressed in Blood (Anna, #1)",
      "dislike": false,
-     "aspect": 0.8587
+     "aspect": 0.7077
     },
     {
-     "id": 23043,
-     "title": "Unearthly (Unearthly, #1)",
+     "id": 10872,
+     "title": "I'll Give You the Sun",
      "dislike": false,
-     "aspect": 0.8632
+     "aspect": 0.8302
     },
     {
-     "id": 12752,
-     "title": "Saint Anything",
+     "id": 21403,
+     "title": "The Ask and the Answer (Chaos Walking, #2)",
      "dislike": false,
-     "aspect": 0.7027
+     "aspect": 0.7626
     },
     {
-     "id": 2653,
+     "id": 8333,
      "title": "World After (Penryn & the End of Days, #2)",
      "dislike": false,
-     "aspect": 0.8353
+     "aspect": 0.5957
     },
     {
-     "id": 7160,
-     "title": "Ice Like Fire (Snow Like Ashes, #2)",
+     "id": 25403,
+     "title": "Perfect (Impulse, #2)",
      "dislike": false,
-     "aspect": 0.2779
+     "aspect": 0.665
     },
     {
-     "id": 2749,
-     "title": "Asunder (Newsoul, #2)",
+     "id": 12921,
+     "title": "The Outsiders",
      "dislike": false,
-     "aspect": 0.7852
+     "aspect": 0.7537
     },
     {
-     "id": 14418,
-     "title": "Gemina (The Illuminae Files, #2)",
+     "id": 6458,
+     "title": "Secret (Elemental, #4)",
      "dislike": false,
-     "aspect": 0.6187
+     "aspect": 0.616
     },
     {
-     "id": 5214,
-     "title": "Dirty Red (Love Me with Lies, #2)",
+     "id": 17788,
+     "title": "Eon: Dragoneye Reborn (Eon, #1)",
      "dislike": false,
-     "aspect": 0.6415
+     "aspect": 0.5844
     },
     {
-     "id": 15838,
-     "title": "Ruined (Ruined, #1)",
+     "id": 13515,
+     "title": "Chasing River (Burying Water, #3)",
      "dislike": false,
-     "aspect": 0.1627
+     "aspect": 0.6488
     },
     {
-     "id": 6323,
-     "title": "The Host (The Host, #1)",
+     "id": 24054,
+     "title": "Deadline (Newsflesh Trilogy, #2)",
      "dislike": false,
-     "aspect": 0.6293
+     "aspect": 0.6261
     }
    ],
-   "left_low": 1,
+   "left_ndcg": 0.6309,
+   "right_ndcg": 0.6309,
+   "left_low": 0,
    "right_low": 0,
-   "diff": 2,
+   "diff": 4,
    "evidence": [
     {
-     "title": "Heir of Fire (Throne of Glass, #3)",
-     "text": "Okay so, shit didn't go down until the very end of the book. I did enjoy reading the book but I have to admit that not much happened. Honestly, the witch, Manon's, point of view felt boring and pointless to me. Seriously, I didn't care about her and no doubt she'll have a bigger role in the story but oh my god it was annoying to read about her pov and have practically nothing happen. Chaol still a…"
+     "title": "Anna Dressed in Blood (Anna, #1)",
+     "text": "I liked it. I especially liked the beginning, the sarcastic, humorous tone of the book, and the action. It got kind of slow in the beginning/middle and the romance was sweet but (view spoiler)[ kind of sickly because, you know, it was basically necrophilia (hide spoiler)]. What I didn't like was how the beginning high school stuff was cliche, the assumption that all a guy has to do is ignore a gir…"
     },
     {
-     "title": "Unearthly (Unearthly, #1)",
-     "text": "I actually already reviewed this series but decided to take it down because I don't think I really expressed how much I LOVED this book, to this day. It starts off with Clara, a (I'm pretty sure) 16-year-old girl. But not just a normal girl ohhh no! She's quarter angel. She gets this vision that all angels are supposed to have once in their life, a purpose her mother (half angel) calls it. In the …"
+     "title": "I'll Give You the Sun",
+     "text": "Reading this book was quite a struggle for me. It was very well written, and I did overall like the book, but it was incredibly hard for me to get into, so it took me much longer to read than usual, and I kept putting it down to read other books. \n This book is told in dual POV's between twins Noah and Jude, and also dual time lines--Noah's story taking place when they were 13 years old, and Jude'…"
     },
     {
-     "title": "Saint Anything",
-     "text": "I felt quite sorry for Sydney at points. Her mother forced her into something she didn't feel comfortable doing, and basically told her that her feelings weren't valid. Not very nice at all. \n This was an okay read, but I did find myself lacking motivation to pick it back up. There wasn't anything awfully wrong with it though, so I don't know why I had so much trouble getting through it. \n I will …"
+     "title": "The Ask and the Answer (Chaos Walking, #2)",
+     "text": "3.51 stars \n Shush the frick up Todd with your empty threats. Sigh. \n That ending tho. The fug."
     }
-   ]
+   ],
+   "kind": "持平"
   },
   {
-   "id": "案例 4",
+   "id": "案例 10（持平）",
    "liked": [
-    "The Catcher in the Rye",
-    "The Last Olympian (Percy Jackson and the Olympians, #5)",
-    "The Titan's Curse (Percy Jackson and the Olympians, #3)",
-    "The Sea of Monsters (Percy Jackson and the Olympians, #2)",
-    "1984"
+    "The Girl Before",
+    "The Girl from the Sea",
+    "The Crossing Places (Ruth Galloway, #1)",
+    "I'm Thinking of Ending Things",
+    "Predictably Irrational: The Hidden Forces That Shape Our Decisions"
    ],
    "disliked": [
-    "Is Everyone Hanging Out Without Me?",
-    "The Siren",
-    "Soundless",
-    "Maybe Someday (Maybe, #1)"
+    "The Man in the High Castle",
+    "Harry Potter and the Cursed Child - Parts One and Two (Harry Potter, #8)",
+    "Grey (Fifty Shades, #4)",
+    "The Three (The Three, #1)"
    ],
    "aspects": [
     {
      "name": "剧情",
-     "w": 0.214
+     "w": 0.193
     },
     {
      "name": "人物",
      "w": 0.185
     },
     {
-     "name": "情感",
-     "w": 0.157
-    }
-   ],
-   "left": [
-    {
-     "id": 22220,
-     "title": "The Iron King (The Iron Fey, #1)",
-     "dislike": false,
-     "aspect": 0.5662
-    },
-    {
-     "id": 5500,
-     "title": "Breathe, Annie, Breathe",
-     "dislike": false,
-     "aspect": 0.6071
-    },
-    {
-     "id": 6250,
-     "title": "The Disreputable History of Frankie Landau-Banks",
-     "dislike": false,
-     "aspect": 0.6953
-    },
-    {
-     "id": 12059,
-     "title": "Girl Online (Girl Online, #1)",
-     "dislike": false,
-     "aspect": 0.1663
-    },
-    {
-     "id": 2555,
-     "title": "Gathering Blue (The Giver, #2)",
-     "dislike": false,
-     "aspect": 0.3253
-    },
-    {
-     "id": 20524,
-     "title": "Fablehaven (Fablehaven, #1)",
-     "dislike": false,
-     "aspect": 0.3582
-    },
-    {
-     "id": 22936,
-     "title": "Shadowfever (Fever, #5)",
-     "dislike": false,
-     "aspect": 0.8169
-    },
-    {
-     "id": 7684,
-     "title": "The Stars Never Rise (The Stars Never Rise, #1)",
-     "dislike": false,
-     "aspect": 0.5002
-    },
-    {
-     "id": 7247,
-     "title": "Glory O'Brien's History of the Future",
-     "dislike": false,
-     "aspect": 0.3482
-    },
-    {
-     "id": 22394,
-     "title": "Spells (Wings, #2)",
-     "dislike": false,
-     "aspect": 0.4266
-    }
-   ],
-   "right": [
-    {
-     "id": 22220,
-     "title": "The Iron King (The Iron Fey, #1)",
-     "dislike": false,
-     "aspect": 0.5662
-    },
-    {
-     "id": 22936,
-     "title": "Shadowfever (Fever, #5)",
-     "dislike": false,
-     "aspect": 0.8169
-    },
-    {
-     "id": 5500,
-     "title": "Breathe, Annie, Breathe",
-     "dislike": false,
-     "aspect": 0.6071
-    },
-    {
-     "id": 6250,
-     "title": "The Disreputable History of Frankie Landau-Banks",
-     "dislike": false,
-     "aspect": 0.6953
-    },
-    {
-     "id": 3289,
-     "title": "Elemental (Elemental, #0.5)",
-     "dislike": false,
-     "aspect": 0.7356
-    },
-    {
-     "id": 6909,
-     "title": "Epilogue (The Dark Duet, #3)",
-     "dislike": false,
-     "aspect": 0.7928
-    },
-    {
-     "id": 9264,
-     "title": "The Return of the King (The Lord of the Rings, #3)",
-     "dislike": false,
-     "aspect": 0.7233
-    },
-    {
-     "id": 5384,
-     "title": "Charade (Games, #1)",
-     "dislike": false,
-     "aspect": 0.6323
-    },
-    {
-     "id": 20524,
-     "title": "Fablehaven (Fablehaven, #1)",
-     "dislike": false,
-     "aspect": 0.3582
-    },
-    {
-     "id": 1623,
-     "title": "The Boyfriend Thief (Stolen Kiss, #1)",
-     "dislike": false,
-     "aspect": 0.4512
-    }
-   ],
-   "left_low": 0,
-   "right_low": 0,
-   "diff": 10,
-   "evidence": [
-    {
-     "title": "The Iron King (The Iron Fey, #1)",
-     "text": "I loved this book so much. Puck's wit definitely was a high point, but I also liked the budding relationships. \n I adored this book so much more than I can really even verbalize. \n The fey world and the human world are so vivid and I love how much it is grounded in reality by the descriptions of normal, every day things. It really helps you to imagine that a world like this really could be hidden …"
-    },
-    {
-     "title": "Shadowfever (Fever, #5)",
-     "text": "This series just got better and better with each book! I can't believe all the pieces that came together. All the secrets that were revealed. I am amazed at how nothing made sense through all five books until the last one. You just couldn't figure out what was what until it was literally spelled out for you. \n The only thing that seems un-spelled was the vision Mac got from Barrons when he was in …"
-    },
-    {
-     "title": "Breathe, Annie, Breathe",
-     "text": "Miranda is such a talented storyteller! My favorite thing about her books, though, is the strength of her female protagonists. I love that Annie finds the ability to do what she really wants to do - love her growth throughout the course of the novel. My only complaint is the language and a few sexual situations (though infrequent, I'm sensitive to it in YA)."
-    }
-   ]
-  },
-  {
-   "id": "案例 5",
-   "liked": [
-    "The Vegetarian",
-    "His Bloody Project: Documents relating to the case of Roderick Macrae",
-    "Everyone Brave is Forgiven",
-    "My Name Is Lucy Barton",
-    "The Loney"
-   ],
-   "disliked": [
-    "Eileen",
-    "Your Heart Is a Muscle the Size of a Fist",
-    "After the Crash",
-    "The Buried Giant"
-   ],
-   "aspects": [
-    {
-     "name": "剧情",
-     "w": 0.204
-    },
-    {
-     "name": "人物",
-     "w": 0.195
-    },
-    {
-     "name": "文笔",
-     "w": 0.159
-    }
-   ],
-   "left": [
-    {
-     "id": 17699,
-     "title": "The Elegance of the Hedgehog",
-     "dislike": false,
-     "aspect": 0.2537
-    },
-    {
-     "id": 20648,
-     "title": "Watchmen",
-     "dislike": false,
-     "aspect": 0.5733
-    },
-    {
-     "id": 1733,
-     "title": "The Garden of Evening Mists",
-     "dislike": false,
-     "aspect": 0.6054
-    },
-    {
-     "id": 6376,
-     "title": "Stardust",
-     "dislike": false,
-     "aspect": 0.6911
-    },
-    {
-     "id": 18245,
-     "title": "The Underground Railroad",
-     "dislike": false,
-     "aspect": 0.229
-    },
-    {
-     "id": 12292,
-     "title": "Aquarium",
-     "dislike": false,
-     "aspect": 0.4367
-    },
-    {
-     "id": 25140,
-     "title": "Ashfall (Ashfall, #1)",
-     "dislike": false,
-     "aspect": 0.5684
-    },
-    {
-     "id": 21723,
-     "title": "The Weight of Silence",
-     "dislike": false,
-     "aspect": 0.3521
-    },
-    {
-     "id": 13793,
-     "title": "The Rest of Us Just Live Here",
-     "dislike": false,
-     "aspect": 0.6152
-    },
-    {
-     "id": 20627,
-     "title": "The Cider House Rules",
-     "dislike": false,
-     "aspect": 0.3126
-    }
-   ],
-   "right": [
-    {
-     "id": 20648,
-     "title": "Watchmen",
-     "dislike": false,
-     "aspect": 0.5733
-    },
-    {
-     "id": 6376,
-     "title": "Stardust",
-     "dislike": false,
-     "aspect": 0.6911
-    },
-    {
-     "id": 17699,
-     "title": "The Elegance of the Hedgehog",
-     "dislike": false,
-     "aspect": 0.2537
-    },
-    {
-     "id": 1733,
-     "title": "The Garden of Evening Mists",
-     "dislike": false,
-     "aspect": 0.6054
-    },
-    {
-     "id": 13793,
-     "title": "The Rest of Us Just Live Here",
-     "dislike": false,
-     "aspect": 0.6152
-    },
-    {
-     "id": 11107,
-     "title": "The Battle of the Labyrinth (Percy Jackson and the Olympians, #4)",
-     "dislike": false,
-     "aspect": 0.7933
-    },
-    {
-     "id": 13104,
-     "title": "Circus Mirandus",
-     "dislike": false,
-     "aspect": 0.6335
-    },
-    {
-     "id": 3547,
-     "title": "All Our Yesterdays",
-     "dislike": false,
-     "aspect": 0.7671
-    },
-    {
-     "id": 25140,
-     "title": "Ashfall (Ashfall, #1)",
-     "dislike": false,
-     "aspect": 0.5684
-    },
-    {
-     "id": 3921,
-     "title": "Daughter of Smoke & Bone (Daughter of Smoke & Bone, #1)",
-     "dislike": false,
-     "aspect": 0.7131
-    }
-   ],
-   "left_low": 0,
-   "right_low": 0,
-   "diff": 8,
-   "evidence": [
-    {
-     "title": "Watchmen",
-     "text": "Huh. I could've sworn that this was already on my shelves and reviewed...."
-    },
-    {
-     "title": "Stardust",
-     "text": "3.5 stars. I liked this book! It started off kind of slow for my taste but nonetheless, it was still enjoyable. There wasn't really any action but I did like the writing style. Things were too convenient for my taste but wow, there were SO MANY cute moments in this book. Like, I had to stop and just appreciate all the feels that I got from how cute it was. *sigh*/*swoon*. Also, some parts where I …"
-    },
-    {
-     "title": "The Elegance of the Hedgehog",
-     "text": "The book started out slowly for me. The author definitely takes her time developing the characters. The story is told through two voices, Renee, the concierge of the apartment building, and Paloma, a 12 year old girl who lives in the apartment. The story rarely leaves the apartment building. Both main characters are philosophers, not by occupation, but by personality. Renee is hiding her true self…"
-    }
-   ]
-  },
-  {
-   "id": "案例 6",
-   "liked": [
-    "Listen to Me (Fusion, #1)",
-    "Searching for Beautiful (Searching For, #3)",
-    "Six of Crows (Six of Crows, #1)",
-    "Hell Breaks Loose (Devil's Rock, #2)",
-    "All Chained Up (Devil's Rock, #1)"
-   ],
-   "disliked": [
-    "Cracked (Soul Eaters, #1)",
-    "Mine (Club Sin, #7)",
-    "The Cage (The Cage, #1)",
-    "Shiver (The Wolves of Mercy Falls, #1)"
-   ],
-   "aspects": [
-    {
-     "name": "剧情",
-     "w": 0.194
-    },
-    {
-     "name": "人物",
-     "w": 0.191
-    },
-    {
      "name": "世界观",
-     "w": 0.156
+     "w": 0.141
     }
    ],
    "left": [
     {
-     "id": 7005,
-     "title": "Perfect Ruin (The Internment Chronicles, #1)",
+     "id": 13508,
+     "title": "The Bazaar of Bad Dreams",
      "dislike": false,
-     "aspect": 0.5066
+     "aspect": 0.6059
     },
     {
-     "id": 12752,
-     "title": "Saint Anything",
+     "id": 3081,
+     "title": "Every Day (Every Day, #1)",
      "dislike": false,
-     "aspect": 0.6893
+     "aspect": 0.713
     },
     {
-     "id": 6446,
-     "title": "The Conspiracy of Us (The Conspiracy of Us, #1)",
-     "dislike": true,
-     "aspect": 0.2747
-    },
-    {
-     "id": 7949,
-     "title": "Gates of Thread and Stone (Gates of Thread and Stone #1)",
+     "id": 21265,
+     "title": "The Woman in White",
      "dislike": false,
-     "aspect": 0.3281
+     "aspect": 0.6235
     },
     {
-     "id": 15780,
-     "title": "The Earl Takes All (The Hellions of Havisham, #2)",
-     "dislike": true,
-     "aspect": 0.3407
-    },
-    {
-     "id": 10736,
-     "title": "Burn for Me (Hidden Legacy, #1)",
-     "dislike": true,
-     "aspect": 0.8316
-    },
-    {
-     "id": 6105,
-     "title": "Dear Killer",
+     "id": 1748,
+     "title": "This is Not a Test (This is Not a Test #1)",
      "dislike": false,
-     "aspect": -0.221
+     "aspect": 0.6909
     },
     {
-     "id": 1586,
-     "title": "Icons (Icons, #1)",
+     "id": 11135,
+     "title": "Magonia (Magonia, #1)",
      "dislike": false,
-     "aspect": -0.048
+     "aspect": 0.5079
     },
     {
-     "id": 10401,
-     "title": "Falls the Shadow (Falls the Shadow #1)",
+     "id": 21099,
+     "title": "1984",
      "dislike": false,
-     "aspect": 0.1135
+     "aspect": 0.4695
     },
     {
-     "id": 19469,
-     "title": "Jessica's Guide to Dating on the Dark Side (Jessica, #1)",
+     "id": 12425,
+     "title": "Funny Girl",
      "dislike": false,
-     "aspect": 0.5037
+     "aspect": 0.2064
+    },
+    {
+     "id": 2653,
+     "title": "World After (Penryn & the End of Days, #2)",
+     "dislike": false,
+     "aspect": 0.818
+    },
+    {
+     "id": 226,
+     "title": "Shades of Earth (Across the Universe, #3)",
+     "dislike": false,
+     "aspect": 0.7097
+    },
+    {
+     "id": 4481,
+     "title": "Pines (Wayward Pines, #1)",
+     "dislike": false,
+     "aspect": 0.4352
     }
    ],
    "right": [
     {
-     "id": 7005,
-     "title": "Perfect Ruin (The Internment Chronicles, #1)",
+     "id": 13508,
+     "title": "The Bazaar of Bad Dreams",
      "dislike": false,
-     "aspect": 0.5066
+     "aspect": 0.6059
     },
     {
-     "id": 10736,
-     "title": "Burn for Me (Hidden Legacy, #1)",
-     "dislike": true,
-     "aspect": 0.8316
-    },
-    {
-     "id": 12752,
-     "title": "Saint Anything",
+     "id": 3081,
+     "title": "Every Day (Every Day, #1)",
      "dislike": false,
-     "aspect": 0.6893
+     "aspect": 0.713
     },
     {
-     "id": 15780,
-     "title": "The Earl Takes All (The Hellions of Havisham, #2)",
-     "dislike": true,
-     "aspect": 0.3407
-    },
-    {
-     "id": 23491,
-     "title": "Graffiti Moon",
+     "id": 21265,
+     "title": "The Woman in White",
      "dislike": false,
-     "aspect": 0.7982
+     "aspect": 0.6235
     },
     {
-     "id": 21664,
-     "title": "To Wed a Wicked Earl (Devine & Friends, #2)",
+     "id": 1748,
+     "title": "This is Not a Test (This is Not a Test #1)",
      "dislike": false,
-     "aspect": 0.4746
+     "aspect": 0.6909
     },
     {
-     "id": 6446,
-     "title": "The Conspiracy of Us (The Conspiracy of Us, #1)",
-     "dislike": true,
-     "aspect": 0.2747
-    },
-    {
-     "id": 7949,
-     "title": "Gates of Thread and Stone (Gates of Thread and Stone #1)",
+     "id": 2653,
+     "title": "World After (Penryn & the End of Days, #2)",
      "dislike": false,
-     "aspect": 0.3281
+     "aspect": 0.818
     },
     {
-     "id": 7422,
-     "title": "Taste the Heat (Love and Games, #1)",
+     "id": 21099,
+     "title": "1984",
      "dislike": false,
-     "aspect": 0.5676
+     "aspect": 0.4695
     },
     {
-     "id": 9892,
-     "title": "Pride and Prejudice",
+     "id": 11135,
+     "title": "Magonia (Magonia, #1)",
      "dislike": false,
-     "aspect": 0.7512
+     "aspect": 0.5079
+    },
+    {
+     "id": 9981,
+     "title": "Mitosis (The Reckoners, #1.5)",
+     "dislike": false,
+     "aspect": 0.6503
+    },
+    {
+     "id": 4481,
+     "title": "Pines (Wayward Pines, #1)",
+     "dislike": false,
+     "aspect": 0.4352
+    },
+    {
+     "id": 1677,
+     "title": "Scarlet (Scarlet, #1)",
+     "dislike": false,
+     "aspect": 0.6914
     }
    ],
-   "left_low": 3,
-   "right_low": 3,
-   "diff": 8,
-   "evidence": [
-    {
-     "title": "Perfect Ruin (The Internment Chronicles, #1)",
-     "text": "(This review was also published at i solemnly swear \n 3.5 stars \n I received this book as part of my birthday haul a few weeks ago. I had been waiting for this book for months and was thrilled when I finally got it. The second I had a chance to read it, I made it happen. About 50 pages in and after realizing I wasn't captivated by the story quite yet, I set it down for a few days to finish up some…"
-    },
-    {
-     "title": "Burn for Me (Hidden Legacy, #1)",
-     "text": "I love discovering new series by authors that I like, but that doesn't make me any less frustrated when it's a pretty brand new series and I have to WAIT for the next one. I enjoyed the lead female immensely as well as her intimidating and loving family. This couple also knows how to write an anti-hero I can adore. Gray motivations? Heroic actions without heroic thoughts? Moral ambiguity? Yes, ple…"
-    },
-    {
-     "title": "Saint Anything",
-     "text": "I felt quite sorry for Sydney at points. Her mother forced her into something she didn't feel comfortable doing, and basically told her that her feelings weren't valid. Not very nice at all. \n This was an okay read, but I did find myself lacking motivation to pick it back up. There wasn't anything awfully wrong with it though, so I don't know why I had so much trouble getting through it. \n I will …"
-    }
-   ]
-  },
-  {
-   "id": "案例 7",
-   "liked": [
-    "Once Upon a Moonlit Night (Maiden Lane, #10.5)",
-    "Keepsake (True North, #3)",
-    "The Hating Game",
-    "Inferno (Blood for Blood, #2)",
-    "Out on Good Behavior (Radleigh University, #3)"
-   ],
-   "disliked": [
-    "Wild Cat (Leopard People, #8)",
-    "Sugar Free (Sugar Bowl, #3)",
-    "Sugar Daddy (Sugar Bowl, #1)",
-    "First Touch (First and Last, #1)"
-   ],
-   "aspects": [
-    {
-     "name": "人物",
-     "w": 0.181
-    },
-    {
-     "name": "剧情",
-     "w": 0.174
-    },
-    {
-     "name": "结局",
-     "w": 0.142
-    }
-   ],
-   "left": [
-    {
-     "id": 7888,
-     "title": "Red Queen (Red Queen, #1)",
-     "dislike": false,
-     "aspect": 0.5036
-    },
-    {
-     "id": 7254,
-     "title": "White Hot Kiss (The Dark Elements, #1)",
-     "dislike": false,
-     "aspect": 0.686
-    },
-    {
-     "id": 4879,
-     "title": "Rebel (Reboot, #2)",
-     "dislike": false,
-     "aspect": 0.7371
-    },
-    {
-     "id": 928,
-     "title": "Fever (The Chemical Garden, #2)",
-     "dislike": false,
-     "aspect": 0.4861
-    },
-    {
-     "id": 21690,
-     "title": "My Soul to Take (Soul Screamers, #1)",
-     "dislike": false,
-     "aspect": 0.6628
-    },
-    {
-     "id": 1801,
-     "title": "Firelight (Darkest London, #1)",
-     "dislike": false,
-     "aspect": 0.5673
-    },
-    {
-     "id": 4793,
-     "title": "My Favorite Mistake (My Favorite Mistake, #1)",
-     "dislike": false,
-     "aspect": 0.3953
-    },
-    {
-     "id": 7587,
-     "title": "Making It Last (Camelot, #4)",
-     "dislike": false,
-     "aspect": 0.6272
-    },
-    {
-     "id": 21797,
-     "title": "The Warlord Wants Forever (Immortals After Dark #1)",
-     "dislike": false,
-     "aspect": 0.5278
-    },
-    {
-     "id": 1014,
-     "title": "The Gamble (Colorado Mountain, #1)",
-     "dislike": false,
-     "aspect": 0.7603
-    }
-   ],
-   "right": [
-    {
-     "id": 7888,
-     "title": "Red Queen (Red Queen, #1)",
-     "dislike": false,
-     "aspect": 0.5036
-    },
-    {
-     "id": 4879,
-     "title": "Rebel (Reboot, #2)",
-     "dislike": false,
-     "aspect": 0.7371
-    },
-    {
-     "id": 7254,
-     "title": "White Hot Kiss (The Dark Elements, #1)",
-     "dislike": false,
-     "aspect": 0.686
-    },
-    {
-     "id": 928,
-     "title": "Fever (The Chemical Garden, #2)",
-     "dislike": false,
-     "aspect": 0.4861
-    },
-    {
-     "id": 21690,
-     "title": "My Soul to Take (Soul Screamers, #1)",
-     "dislike": false,
-     "aspect": 0.6628
-    },
-    {
-     "id": 1801,
-     "title": "Firelight (Darkest London, #1)",
-     "dislike": false,
-     "aspect": 0.5673
-    },
-    {
-     "id": 11050,
-     "title": "Waistcoats & Weaponry (Finishing School, #3)",
-     "dislike": false,
-     "aspect": 0.7488
-    },
-    {
-     "id": 3447,
-     "title": "The Heiress Effect (Brothers Sinister, #2)",
-     "dislike": false,
-     "aspect": 0.7318
-    },
-    {
-     "id": 20964,
-     "title": "Carpe Corpus (The Morganville Vampires, #6)",
-     "dislike": false,
-     "aspect": 0.6497
-    },
-    {
-     "id": 20284,
-     "title": "The King of Attolia (The Queen's Thief, #3)",
-     "dislike": false,
-     "aspect": 0.7581
-    }
-   ],
+   "left_ndcg": 0.0,
+   "right_ndcg": 0.0,
    "left_low": 0,
    "right_low": 0,
-   "diff": 8,
+   "diff": 4,
    "evidence": [
     {
-     "title": "Red Queen (Red Queen, #1)",
-     "text": "Mare Barrow does what she must to survive. If that includes stealing and lying, then no one can really blame her- for a Red (a second class citizen in the lands of Norta), little is expected and little is provided. While Mare gets by on her wits and sheer determination, she knows life is different for the privileged and gifted (in more ways than one) Silvers, the elite of society. In one shocking …"
+     "title": "The Bazaar of Bad Dreams",
+     "text": "A book with short stories which apparently not so many new ones because most seem to have been published in magazines and such. \n Well I do not read those so for me most are new. \n Let me get my kindle..... \n Mile 81 I'd already read this one. The following is taken from my review. Read on February 13, 2012: This short story was okay but not great., liked how it began, Liked how he made the charac…"
     },
     {
-     "title": "Rebel (Reboot, #2)",
-     "text": "No, didnt do it for me this time either. :/ 2.5 stars.."
+     "title": "Every Day (Every Day, #1)",
+     "text": "Absolutely amazing. Every Day is, in my opinion, one of the most captivating, well-written books of our generation. Anyone that enjoys reading should make it a priority to read this book. \n Every Day follows the story of A, a teenager who wakes up every day in a different body, a different life. A has no gender, no sexual preference, A just is. Following A's story allows you to experience so many …"
     },
     {
-     "title": "White Hot Kiss (The Dark Elements, #1)",
-     "text": "This was such a cool concept. I'v always had a burning interest in angel/demon books and just adding gargoyles made it even better! I was pretty into this book, I couldn't put it down and had finished it in one go. Poor Layla, can't be kissed because she literally has the kiss of death. It's pretty obvious the desire Zayne holds for her, which just made it 10x more frustrating at how blind Layla w…"
-    }
-   ]
-  },
-  {
-   "id": "案例 8",
-   "liked": [
-    "Gemina (The Illuminae Files, #2)",
-    "Pure (Covenant, #2)",
-    "The Silkworm (Cormoran Strike, #2)",
-    "Cryer's Cross",
-    "The Girl with the Dragon Tattoo (Millennium, #1)"
-   ],
-   "disliked": [
-    "The Giver (The Giver, #1)",
-    "Uprooted",
-    "Chew, Vol. 6: Space Cakes",
-    "The Story of a New Name (The Neapolitan Novels #2)"
-   ],
-   "aspects": [
-    {
-     "name": "剧情",
-     "w": 0.172
-    },
-    {
-     "name": "人物",
-     "w": 0.168
-    },
-    {
-     "name": "节奏",
-     "w": 0.144
+     "title": "The Woman in White",
+     "text": "Fabulous R4 dramatisation, now I must read it."
     }
    ],
-   "left": [
-    {
-     "id": 1592,
-     "title": "The Fault in Our Stars",
-     "dislike": false,
-     "aspect": 0.775
-    },
-    {
-     "id": 4498,
-     "title": "The Distance Between Us",
-     "dislike": false,
-     "aspect": 0.6697
-    },
-    {
-     "id": 131,
-     "title": "The Immortal Rules (Blood of Eden, #1)",
-     "dislike": false,
-     "aspect": 0.7817
-    },
-    {
-     "id": 24405,
-     "title": "The Ruby Circle (Bloodlines, #6)",
-     "dislike": true,
-     "aspect": 0.557
-    },
-    {
-     "id": 23001,
-     "title": "Nightshade (Nightshade #1; Nightshade World #4)",
-     "dislike": false,
-     "aspect": 0.3283
-    },
-    {
-     "id": 13455,
-     "title": "Nowhere But Here (Thunder Road, #1)",
-     "dislike": false,
-     "aspect": 0.6354
-    },
-    {
-     "id": 1583,
-     "title": "Fifty Shades Darker (Fifty Shades, #2)",
-     "dislike": false,
-     "aspect": 0.0127
-    },
-    {
-     "id": 18711,
-     "title": "Memoirs of a Teenage Amnesiac",
-     "dislike": false,
-     "aspect": 0.3867
-    },
-    {
-     "id": 3478,
-     "title": "A Feast for Crows (A Song of Ice and Fire, #4)",
-     "dislike": false,
-     "aspect": 0.4316
-    },
-    {
-     "id": 4033,
-     "title": "Evertrue (Everneath, #3)",
-     "dislike": false,
-     "aspect": 0.3436
-    }
-   ],
-   "right": [
-    {
-     "id": 1592,
-     "title": "The Fault in Our Stars",
-     "dislike": false,
-     "aspect": 0.775
-    },
-    {
-     "id": 131,
-     "title": "The Immortal Rules (Blood of Eden, #1)",
-     "dislike": false,
-     "aspect": 0.7817
-    },
-    {
-     "id": 4498,
-     "title": "The Distance Between Us",
-     "dislike": false,
-     "aspect": 0.6697
-    },
-    {
-     "id": 24405,
-     "title": "The Ruby Circle (Bloodlines, #6)",
-     "dislike": true,
-     "aspect": 0.557
-    },
-    {
-     "id": 13455,
-     "title": "Nowhere But Here (Thunder Road, #1)",
-     "dislike": false,
-     "aspect": 0.6354
-    },
-    {
-     "id": 23001,
-     "title": "Nightshade (Nightshade #1; Nightshade World #4)",
-     "dislike": false,
-     "aspect": 0.3283
-    },
-    {
-     "id": 20513,
-     "title": "Some Girls Bite (Chicagoland Vampires, #1)",
-     "dislike": false,
-     "aspect": 0.6778
-    },
-    {
-     "id": 25014,
-     "title": "Slide (Slide, #1)",
-     "dislike": false,
-     "aspect": 0.543
-    },
-    {
-     "id": 5416,
-     "title": "Hawkeye, Volume 1: My Life as a Weapon",
-     "dislike": false,
-     "aspect": 0.6466
-    },
-    {
-     "id": 11939,
-     "title": "Flat-Out Celeste (Flat-Out Love, #2)",
-     "dislike": false,
-     "aspect": 0.6394
-    }
-   ],
-   "left_low": 1,
-   "right_low": 1,
-   "diff": 8,
-   "evidence": [
-    {
-     "title": "The Fault in Our Stars",
-     "text": "Beautiful and painful. And funny. A must-read. You won't be sorry."
-    },
-    {
-     "title": "The Immortal Rules (Blood of Eden, #1)",
-     "text": "This is a post-apocalyptic vampire series. I have no idea what enticed me to read this book but damn am I glad that I did. The beginning is a little slow but that's just us getting introduced to the characters and the world that this story is set in. I mean, there are so many vampire books out there, I think the collective thought that everyone had when this came out was, \"Another one!?\" You can't…"
-    },
-    {
-     "title": "The Distance Between Us",
-     "text": "Reading that synopsis, I pretty much knew what I was getting into with The Distance Between Us. A fluffy contemporary. And that was exactly what the doctor ordered when I picked this up. \n This was a very cute read. Caymen was a believable character, even if the situations she was put into pushed the boundary of believability from time to time. Xander was also a nice guy overall. I wasn't in the m…"
-    }
-   ]
+   "kind": "持平"
   }
  ]
 }
