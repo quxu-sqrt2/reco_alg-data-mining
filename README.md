@@ -1,69 +1,62 @@
-# 融合负反馈与评论属性的图书推荐
+# 图协同推荐中的负反馈与评论属性研究
 
-AI3602 数据挖掘 2026 秋期末小组项目。
+AI3602 数据挖掘课程项目，Goodreads 剧透研究子集。研究显式低评分与评论属性对推荐准确性、已知低分命中和目录覆盖的影响。
 
-在协同推荐的基础上，研究"用户不喜欢什么"和"用户在意什么"能否提供额外价值。数据用 Goodreads 剧透研究子集（1.24M 条有效评分、18.9k 用户、25.5k 本书），方法为共享协同表示打底、负反馈与评论属性参与重排：
+当前流程包含真正训练的 BPR-MF、两层 LightGCN、带显式低分 pairwise loss 的 LightGCN，以及验证集选择的图模型 / ItemCF / 属性融合。图模型与低分版本各跑三个随机种子。
 
-```text
-S(u,i) = normalize(B) − α·normalize(D) + β·A
-```
+## 当前实验口径
 
-B 是全部训练交互的 ItemCF 分数，D 是候选与用户低分书籍的平均相似度，A 是用户属性关注度与图书属性口碑的匹配。
+- 原始时间切分：train / valid / test，所有模型和属性特征只使用 train。
+- 验证集选检查点与融合权重，保存冻结文件后才评价 test。
+- 对 23,551 本训练期图书做全库排序，先屏蔽已读；统计每个用户全部测试高分正例，不强行塞入正例。
+- 6,000 个测试用户，40,421 个高分正例；报告 NDCG、Recall、已观察低分命中、覆盖率及配对 bootstrap 区间。
+- 同时保留去属性消融、显式低分损失对照、三个种子波动和改善 / 变差 / 持平案例。
 
-## 当前状态
+测试 NDCG@10：ItemCF 0.03072 → 图融合 0.03353（相对 +9.13%）；Recall@200：21.67% → 24.18%。置信区间与消融见正式报告。
 
-Goodreads 数据、时间切分、基线与融合实验已跑通，参数在验证集上选、在测试集上报告。
+正式数字、公式与限制见 [当前实验报告](docs/05-图推荐与严格评测.md)，本地模型与产物位置见 [README_LOCAL](README_LOCAL.md)。
 
-- 评论属性：NDCG@10 +0.56 个点（配对 t=4.17）
-- 负反馈：NDCG 基本不变，踩雷率 2.76% → 2.63%
-- 两者叠加：**0.3039 / 踩雷 2.40%**，同时超过最好的基线（ItemCF 仅高评分 0.3021 / 2.51%）
+旧版随机候选的 0.3039 等数字存在验证 / 测试隔离错误，不再作为正式提升结论。历史方案保留在 `docs/02-选题与实验方案.md`，Amazon 实验在 `docs/04-amazon归档.md`。
 
-补充：候选 Recall@200 只有 24.5%，重排增益受召回上限约束；LLM 属性在同一批评论上没有优于词典；短历史用户用负反馈会掉点，低分历史 ≥3 条的用户收益最大。
+## 复现
 
-完整数字与协议见 `docs/02-选题与实验方案.md`。Amazon 版实验已归档到 `docs/04-amazon归档.md`。
-
-## 目录
-
-```
-docs/                    要求整理、方案与结果、AI 使用记录、Amazon 归档
-src/recommender/         goodreads（数据与评估集）、aspects（属性词表）、
-                         baselines、models、metrics、llm（LLM 抽取客户端）
-scripts/                 prepare_goodreads、extract_goodreads_text、
-                         run_goodreads_main、run_goodreads_fusion
-data/processed_goodreads/ 切分后的 npz、编号表、训练期评论文本（不进版本库）
-demo/                    Amazon 版对比页面（旧）
-demo_goodreads/          图书版对比页面（当前版本）
-```
-
-## 快速开始
+训练需要自备 `data/raw/goodreads/reviews_spoiler_raw.json.gz`；本地已有处理结果时无需重新下载。图书元数据 `books.json.gz` 仅用于生成标题等 Demo 缓存，模型训练不依赖它。
 
 ```bash
-pip install -r requirements.txt
-
-# 1. 下载并切分（需要 data/raw/goodreads/reviews_spoiler_raw.json.gz）
+pip install -r requirements-train.txt
 python scripts/prepare_goodreads.py
-# 2. 抽出训练期评论文本（属性抽取用）
 python scripts/extract_goodreads_text.py
-# 3. 基线与负反馈惩罚
-python scripts/run_goodreads_main.py --users 6000
-# 4. 属性与融合，验证集选参、测试集报告
-python scripts/run_goodreads_fusion.py --valid-users 3000 --test-users 6000
-
-# 5. 生成 Demo（需要书名）
-python scripts/build_goodreads_demo.py --users 8 --scan 4000
-python scripts/build_goodreads_demo_html.py
-# 打开 demo_goodreads/index.html
-
+python scripts/prepare_goodreads_features.py
+# Linux / 已分配的单卡环境；依次训练七个模型并做验证、测试。
+CUDA_VISIBLE_DEVICES=0 bash scripts/run_goodreads_gpu_suite.sh
 pytest
 ```
 
-数据下载：
+已准备好 npz 和训练评论时，可以从特征准备开始。仅重新评测已有模型：
 
 ```bash
-curl -sL -C - "https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads/goodreads_reviews_spoiler_raw.json.gz" \
-  -o data/raw/goodreads/reviews_spoiler_raw.json.gz
+python scripts/run_goodreads_benchmark.py --runs outputs/graph_runs \
+  --selection docs/benchmark_v2_selection.json
 ```
 
-## 协作约定
+Demo 使用正式评测保存的推荐结果，需要 `book_titles.json` 和 `books.txt` 标题缓存（可通过 `scripts/extract_goodreads_book_text.py` 生成）：
 
-分支用 `feat/`、`fix/` 前缀，合并前保证 `pytest` 通过。数据、中间结果和模型缓存不进库，只提交能复现的脚本。
+```bash
+python scripts/build_goodreads_graph_demo.py
+python scripts/build_goodreads_demo_html.py
+# 浏览器打开 demo_goodreads/index.html
+pip install matplotlib
+python scripts/plot_goodreads_benchmark.py
+```
+
+## 目录
+
+- `src/recommender/ranking.py`：全库、多正例评估与统计。
+- `scripts/train_goodreads_graph.py`：MF / LightGCN / 显式低分损失训练。
+- `scripts/run_goodreads_benchmark.py`：冻结验证选择、测试、消融与分组。
+- `outputs/graph_runs/`：模型表示、检查点、配置和训练日志，不进版本库。
+- `outputs/benchmark_v2/`：完整结果、逐用户指标和 top-200，不进版本库。
+- `docs/`：正式报告、冻结参数、环境信息、图表和 AI 使用记录。
+- `demo_goodreads/`：由真实推荐结果生成的单文件 Demo。
+
+数据与模型不进版本库；分支使用 `feat/`、`fix/`，合并前运行 pytest。

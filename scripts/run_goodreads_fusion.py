@@ -113,7 +113,7 @@ def main() -> None:
         print(f"[{time.time()-t0:.0f}s] {label} 预计算完成，{len(store)} 用户", flush=True)
         return store
 
-    ev_valid = build_eval(data, n_users_cap=args.valid_users, seed=7, min_item_count=20)
+    ev_valid = build_eval(data, n_users_cap=args.valid_users, seed=7, min_item_count=20, split="valid")
     ev_test = build_eval(data, n_users_cap=args.test_users, seed=0, min_item_count=20)
     if args.user_list:
         import json as _json

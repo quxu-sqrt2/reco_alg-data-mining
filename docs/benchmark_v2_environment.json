@@ -1,0 +1,13 @@
+{
+  "python": "3.8.18",
+  "torch": "2.1.0+cu121",
+  "cuda_runtime": "12.1",
+  "numpy": "1.24.4",
+  "scipy": "1.9.3",
+  "scikit_learn": "1.3.0",
+  "pytest": "8.3.5",
+  "gpu": "NVIDIA RTX A6000",
+  "gpu_index": 3,
+  "remote_workspace": "/tmp/goodreads-pqx-20261128",
+  "tests_passed": 31
+}

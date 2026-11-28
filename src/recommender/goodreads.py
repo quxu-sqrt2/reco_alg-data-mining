@@ -36,12 +36,14 @@ def n_users(data) -> int:
 
 
 def build_eval(data, n_neg: int = 99, seed: int = 0, n_users_cap: int | None = None,
-               min_item_count: int = 20, max_low_per_user: int = 3):
-    """候选 = 99 个随机未读书 + 测试期正例 + 至多 max_low_per_user 个测试期负例。
+               min_item_count: int = 20, max_low_per_user: int = 3, split: str = "test"):
+    """辅助抽样协议：随机未读书 + 指定 split 正例 + 至多三个同期低分项。
 
-    测试期负例从未进入训练，因此既不是"照着答案改卷"，也能量化踩雷。
+    候选去重、只保留训练书池内目标；主结果请用 ranking.catalog_eval 的全库协议。
     """
-    tr, va, te = data["train"], data["valid"], data["test"]
+    if split not in ("valid", "test"):
+        raise ValueError("split must be valid or test")
+    tr, va, te = data["train"], data["valid"], data[split]
     nu, ni = n_users(data), n_items(data)
     counts = np.bincount(tr["item"], minlength=ni)
     pool = np.flatnonzero(counts >= min_item_count).astype(np.int32)
@@ -50,8 +52,8 @@ def build_eval(data, n_neg: int = 99, seed: int = 0, n_users_cap: int | None = N
 
     # 每用户：训练+验证见过的书（用于排除）
     seen = {}
-    for split in (tr, va):
-        for u, i in zip(split["user"], split["item"]):
+    for history in ((tr,) if split == "valid" else (tr, va)):
+        for u, i in zip(history["user"], history["item"]):
             seen.setdefault(int(u), set()).add(int(i))
 
     # 测试期：正例（4–5 星）与负例（1–2 星）
@@ -74,14 +76,16 @@ def build_eval(data, n_neg: int = 99, seed: int = 0, n_users_cap: int | None = N
     kept_users = []
     for u in users:
         seen_u = seen.get(u, set())
-        test_item = pos[u][rng.integers(0, len(pos[u]))]
-        draw = pool[rng.integers(0, len(pool), size=n_neg + 8)]
-        bad = np.isin(draw, list(seen_u)) | (draw == test_item)
-        while bad.any():
-            draw[bad] = pool[rng.integers(0, len(pool), size=int(bad.sum()))]
-            bad = np.isin(draw, list(seen_u)) | (draw == test_item)
-        lows = [x for x in neg.get(u, []) if x not in seen_u][:max_low_per_user]
-        arr = np.concatenate([draw[:n_neg], lows, [test_item]]).astype(np.int32)
+        eligible = [x for x in pos[u] if in_pool[x] and x not in seen_u]
+        if not eligible:
+            continue
+        test_item = eligible[rng.integers(0, len(eligible))]
+        lows = list(dict.fromkeys(x for x in neg.get(u, [])
+                                 if in_pool[x] and x not in seen_u))[:max_low_per_user]
+        excluded = seen_u | set(pos[u]) | set(lows)
+        available = pool[~np.isin(pool, list(excluded))]
+        draw = rng.choice(available, size=min(n_neg, len(available)), replace=False)
+        arr = np.concatenate([draw, lows, [test_item]]).astype(np.int32)
         items_out.append(arr)
         neg_len.append(len(lows))
         pos_count.append(len(pos[u]))
@@ -91,7 +95,7 @@ def build_eval(data, n_neg: int = 99, seed: int = 0, n_users_cap: int | None = N
     return {
         "users": np.asarray(kept_users, dtype=np.int32),
         "indptr": np.asarray(indptr, dtype=np.int64),
-        "items": np.concatenate(items_out).astype(np.int32),
+        "items": np.concatenate(items_out).astype(np.int32) if items_out else np.empty(0, np.int32),
         "test_items": np.asarray([a[-1] for a in items_out], dtype=np.int32),
         "neg_len": np.asarray(neg_len, dtype=np.int32),
         "pool": pool,

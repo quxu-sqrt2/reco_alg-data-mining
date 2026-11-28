@@ -1,0 +1,640 @@
+{
+  "protocol": {
+    "split": "test",
+    "users": 6000,
+    "catalog": 23551,
+    "relevant_items": 40421,
+    "relevant_in_catalog_fraction": 1.0,
+    "evaluation": "all held-out 4-5-star items; train+valid seen masked before top-K; no positive injection",
+    "training": "train only; valid selects checkpoints and fusion; no train+valid refit",
+    "low_hit": "observed test 1-2-star hits / recommendation slots; unobserved items are not known safe",
+    "data_sha256": "a3a85805c264e9f271ba5943872adacddeabe96a5db1337174fa12b2159c8c1e",
+    "features_sha256": "a064e6d8661f4e3d7853f8caded554911001da9af31ec342f7ae60b28aa3893d",
+    "selection_sha256": "5bf9d59d36d5b1e91366c6e60bb6de456eb2214e3bb215d06bff37277007f2b9"
+  },
+  "selection": {
+    "Shared-fusion": {
+      "alpha": 0.2,
+      "beta": 0.6
+    },
+    "graph_run": "lightgcn-s2028",
+    "run_valid_scores": {
+      "lightgcn-neg-s2026": 0.03605832477640467,
+      "lightgcn-neg-s2027": 0.0382526715241801,
+      "lightgcn-neg-s2028": 0.03674503740147253,
+      "lightgcn-s2026": 0.03750140000564647,
+      "lightgcn-s2027": 0.0374458422309571,
+      "lightgcn-s2028": 0.038562214602162484,
+      "mf-s2026": 0.030050825803587717
+    },
+    "Graph-hybrid": {
+      "cf_weight": 1,
+      "beta": 0.6
+    },
+    "Graph-aspect": {
+      "beta": 0
+    }
+  },
+  "results": {
+    "Popularity": {
+      "recall@10": 0.010772396645726863,
+      "ndcg@10": 0.01085968384324693,
+      "recall@20": 0.021226172382019598,
+      "ndcg@20": 0.013994947670140062,
+      "recall@200": 0.13957865208269227,
+      "observed-low-hit@10": 0.00085,
+      "coverage@10": 0.0017409027217527918,
+      "users": 6000
+    },
+    "ItemCF-positive": {
+      "recall@10": 0.03188813952261701,
+      "ndcg@10": 0.030720482127680308,
+      "recall@20": 0.05382113152821247,
+      "ndcg@20": 0.03655747442569131,
+      "recall@200": 0.21666301226053702,
+      "observed-low-hit@10": 0.0015333333333333332,
+      "coverage@10": 0.2660608891342194,
+      "users": 6000
+    },
+    "Shared-B": {
+      "recall@10": 0.03016771562773415,
+      "ndcg@10": 0.030164167689399248,
+      "recall@20": 0.05187483645698767,
+      "ndcg@20": 0.0360133572645233,
+      "recall@200": 0.21608588370081028,
+      "observed-low-hit@10": 0.0017833333333333336,
+      "coverage@10": 0.22691180841577852,
+      "users": 6000
+    },
+    "Shared-fusion": {
+      "recall@10": 0.031078693072704985,
+      "ndcg@10": 0.030833352384785333,
+      "recall@20": 0.05332268826908694,
+      "ndcg@20": 0.03686040097721307,
+      "recall@200": 0.22031644996129918,
+      "observed-low-hit@10": 0.0016333333333333334,
+      "coverage@10": 0.22869517217952529,
+      "users": 6000
+    },
+    "lightgcn-neg-s2026": {
+      "recall@10": 0.034653221243991755,
+      "ndcg@10": 0.03169658374812361,
+      "recall@20": 0.0573370530273689,
+      "ndcg@20": 0.03831801889484696,
+      "recall@200": 0.238514557338912,
+      "observed-low-hit@10": 0.00075,
+      "coverage@10": 0.15914398539340155,
+      "users": 6000
+    },
+    "lightgcn-neg-s2027": {
+      "recall@10": 0.03437461757564626,
+      "ndcg@10": 0.03139223211539967,
+      "recall@20": 0.05853479696197349,
+      "ndcg@20": 0.03815420660294784,
+      "recall@200": 0.2370709888695517,
+      "observed-low-hit@10": 0.00075,
+      "coverage@10": 0.1302704768375016,
+      "users": 6000
+    },
+    "lightgcn-neg-s2028": {
+      "recall@10": 0.03412261719473428,
+      "ndcg@10": 0.03143339920365499,
+      "recall@20": 0.05718168808845957,
+      "ndcg@20": 0.03765888972670242,
+      "recall@200": 0.2344405007601528,
+      "observed-low-hit@10": 0.001,
+      "coverage@10": 0.190225468132988,
+      "users": 6000
+    },
+    "lightgcn-s2026": {
+      "recall@10": 0.035239880104122864,
+      "ndcg@10": 0.03352905354574053,
+      "recall@20": 0.06166678482950361,
+      "ndcg@20": 0.04094652957132725,
+      "recall@200": 0.259699197499559,
+      "observed-low-hit@10": 0.0014833333333333335,
+      "coverage@10": 0.15787015413358244,
+      "users": 6000
+    },
+    "lightgcn-s2027": {
+      "recall@10": 0.0350450132256985,
+      "ndcg@10": 0.03325134726271112,
+      "recall@20": 0.060385282509778884,
+      "ndcg@20": 0.04022306270547482,
+      "recall@200": 0.25983313799262336,
+      "observed-low-hit@10": 0.0016333333333333334,
+      "coverage@10": 0.14457984798946966,
+      "users": 6000
+    },
+    "lightgcn-s2028": {
+      "recall@10": 0.034141286896373704,
+      "ndcg@10": 0.03197142342617199,
+      "recall@20": 0.05962506770450046,
+      "ndcg@20": 0.03939552209210268,
+      "recall@200": 0.2569332714240637,
+      "observed-low-hit@10": 0.0014333333333333336,
+      "coverage@10": 0.14763704301303554,
+      "users": 6000
+    },
+    "mf-s2026": {
+      "recall@10": 0.025110214372540667,
+      "ndcg@10": 0.024231374471602625,
+      "recall@20": 0.043938500735049575,
+      "ndcg@20": 0.02923300272143754,
+      "recall@200": 0.2171410347902663,
+      "observed-low-hit@10": 0.0014666666666666667,
+      "coverage@10": 0.17166999278162287,
+      "users": 6000
+    },
+    "Graph-aspect": {
+      "recall@10": 0.034141286896373704,
+      "ndcg@10": 0.03197142342617199,
+      "recall@20": 0.05962506770450046,
+      "ndcg@20": 0.03939552209210268,
+      "recall@200": 0.2569332714240637,
+      "observed-low-hit@10": 0.0014333333333333336,
+      "coverage@10": 0.14763704301303554,
+      "users": 6000
+    },
+    "Graph-hybrid-no-aspect": {
+      "recall@10": 0.034869420209897355,
+      "ndcg@10": 0.03329537116038261,
+      "recall@20": 0.05826438986156885,
+      "ndcg@20": 0.039458490982989515,
+      "recall@200": 0.2414064954068631,
+      "observed-low-hit@10": 0.0016166666666666666,
+      "coverage@10": 0.2328563542949344,
+      "users": 6000
+    },
+    "Graph-hybrid": {
+      "recall@10": 0.03469939998537487,
+      "ndcg@10": 0.03352532859612168,
+      "recall@20": 0.058843421171867326,
+      "ndcg@20": 0.03991742079236409,
+      "recall@200": 0.2418285936105771,
+      "observed-low-hit@10": 0.0015999999999999999,
+      "coverage@10": 0.22614750965988706,
+      "users": 6000
+    }
+  },
+  "paired_bootstrap": {
+    "Popularity vs ItemCF-positive": {
+      "delta": -0.019860798284433375,
+      "ci95": [
+        -0.022321011475431328,
+        -0.017318301021356487
+      ]
+    },
+    "Shared-B vs ItemCF-positive": {
+      "delta": -0.0005563144382810547,
+      "ci95": [
+        -0.0017602365664112396,
+        0.0006163157922456449
+      ]
+    },
+    "Shared-fusion vs ItemCF-positive": {
+      "delta": 0.0001128702571050236,
+      "ci95": [
+        -0.0010408603401315297,
+        0.0012290778036712267
+      ]
+    },
+    "lightgcn-neg-s2026 vs ItemCF-positive": {
+      "delta": 0.000976101620443299,
+      "ci95": [
+        -0.0015807355388255655,
+        0.0036366890444963842
+      ]
+    },
+    "lightgcn-neg-s2027 vs ItemCF-positive": {
+      "delta": 0.0006717499877193532,
+      "ci95": [
+        -0.0017473439085385941,
+        0.0032096592341277824
+      ]
+    },
+    "lightgcn-neg-s2028 vs ItemCF-positive": {
+      "delta": 0.000712917075974685,
+      "ci95": [
+        -0.0019378104145541715,
+        0.0032192803789189033
+      ]
+    },
+    "lightgcn-s2026 vs ItemCF-positive": {
+      "delta": 0.00280857141806022,
+      "ci95": [
+        0.00026627306320468766,
+        0.005275295533454842
+      ]
+    },
+    "lightgcn-s2027 vs ItemCF-positive": {
+      "delta": 0.002530865135030804,
+      "ci95": [
+        2.1012326469479988e-05,
+        0.0049869883484537575
+      ]
+    },
+    "lightgcn-s2028 vs ItemCF-positive": {
+      "delta": 0.0012509412984916778,
+      "ci95": [
+        -0.0011291656794896116,
+        0.003695129750288131
+      ]
+    },
+    "mf-s2026 vs ItemCF-positive": {
+      "delta": -0.006489107656077686,
+      "ci95": [
+        -0.00877980163596782,
+        -0.0041522675031754885
+      ]
+    },
+    "Graph-aspect vs ItemCF-positive": {
+      "delta": 0.0012509412984916778,
+      "ci95": [
+        -0.0011291656794896116,
+        0.003695129750288131
+      ]
+    },
+    "Graph-hybrid-no-aspect vs ItemCF-positive": {
+      "delta": 0.0025748890327022935,
+      "ci95": [
+        0.0015999679997358602,
+        0.0035027346055015946
+      ]
+    },
+    "Graph-hybrid vs ItemCF-positive": {
+      "delta": 0.0028048464684413644,
+      "ci95": [
+        0.0018132860940110892,
+        0.00377961535544793
+      ]
+    },
+    "Graph-aspect vs selected graph": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "Graph-hybrid vs selected graph": {
+      "delta": 0.0015539051699496867,
+      "ci95": [
+        -0.0006140201023862333,
+        0.0036718235299414083
+      ]
+    },
+    "Graph-hybrid vs no-aspect": {
+      "delta": 0.00022995743573907048,
+      "ci95": [
+        -5.5672672576231476e-05,
+        0.0005315819917691549
+      ]
+    }
+  },
+  "groups": {
+    "history<=20": {
+      "ItemCF-positive": {
+        "users": 1505,
+        "ndcg@10": 0.02364710681462769
+      },
+      "lightgcn-s2028": {
+        "users": 1505,
+        "ndcg@10": 0.026868605156771863
+      },
+      "Graph-hybrid": {
+        "users": 1505,
+        "ndcg@10": 0.026347850460140793
+      }
+    },
+    "history>20": {
+      "ItemCF-positive": {
+        "users": 4495,
+        "ndcg@10": 0.033088764629603376
+      },
+      "lightgcn-s2028": {
+        "users": 4495,
+        "ndcg@10": 0.03367993098911908
+      },
+      "Graph-hybrid": {
+        "users": 4495,
+        "ndcg@10": 0.03592846643697846
+      }
+    },
+    "train-lows=0": {
+      "ItemCF-positive": {
+        "users": 971,
+        "ndcg@10": 0.030512811553029325
+      },
+      "lightgcn-s2028": {
+        "users": 971,
+        "ndcg@10": 0.03028652205540083
+      },
+      "Graph-hybrid": {
+        "users": 971,
+        "ndcg@10": 0.03352033935465456
+      }
+    },
+    "train-lows>=3": {
+      "ItemCF-positive": {
+        "users": 3708,
+        "ndcg@10": 0.03064397346181366
+      },
+      "lightgcn-s2028": {
+        "users": 3708,
+        "ndcg@10": 0.030944448230948548
+      },
+      "Graph-hybrid": {
+        "users": 3708,
+        "ndcg@10": 0.03332018152091758
+      }
+    },
+    "no-train-positive": {
+      "ItemCF-positive": {
+        "users": 25,
+        "ndcg@10": 0.0
+      },
+      "lightgcn-s2028": {
+        "users": 25,
+        "ndcg@10": 0.004401835325961603
+      },
+      "Graph-hybrid": {
+        "users": 25,
+        "ndcg@10": 0.008099329282900249
+      }
+    }
+  },
+  "negative_loss_seed_comparison": {
+    "2026": {
+      "ndcg@10": {
+        "delta": -0.0018324697976169208,
+        "ci95": [
+          -0.0036558600956915687,
+          -7.789568554062259e-05
+        ]
+      },
+      "observed-low-hit@10": {
+        "delta": -0.0007333333333333333,
+        "ci95": [
+          -0.0010500000000000002,
+          -0.00045000000000000004
+        ]
+      }
+    },
+    "2027": {
+      "ndcg@10": {
+        "delta": -0.0018591151473114505,
+        "ci95": [
+          -0.0037325003301711943,
+          1.0021330532875866e-06
+        ]
+      },
+      "observed-low-hit@10": {
+        "delta": -0.0008833333333333333,
+        "ci95": [
+          -0.0012000000000000001,
+          -0.00055
+        ]
+      }
+    },
+    "2028": {
+      "ndcg@10": {
+        "delta": -0.0005380242225169925,
+        "ci95": [
+          -0.0024688366614369385,
+          0.0014649171673097828
+        ]
+      },
+      "observed-low-hit@10": {
+        "delta": -0.00043333333333333337,
+        "ci95": [
+          -0.00073375,
+          -0.00013333333333333337
+        ]
+      }
+    }
+  },
+  "training": {
+    "lightgcn-neg-s2026": {
+      "args": {
+        "data": "data/goodreads.npz",
+        "out": "outputs/graph_runs/lightgcn-neg-s2026",
+        "layers": 2,
+        "dim": 64,
+        "negative_weight": 0.2,
+        "seed": 2026,
+        "epochs": 300,
+        "batch_size": 65536,
+        "lr": 0.003,
+        "reg": 0.0001,
+        "valid_users": 2000,
+        "eval_every": 5,
+        "patience": 8,
+        "device": "cuda"
+      },
+      "best_epoch": 115,
+      "best_valid_ndcg10": 0.03605832477640467,
+      "data_sha256": "a3a85805c264e9f271ba5943872adacddeabe96a5db1337174fa12b2159c8c1e",
+      "versions": {
+        "torch": "2.1.0+cu121",
+        "numpy": "1.24.4"
+      },
+      "device": "NVIDIA RTX A6000",
+      "positive_interactions": 702387,
+      "graph_edges": 1404774,
+      "last_epoch": 155,
+      "training_and_validation_seconds": 96.3
+    },
+    "lightgcn-neg-s2027": {
+      "args": {
+        "data": "data/goodreads.npz",
+        "out": "outputs/graph_runs/lightgcn-neg-s2027",
+        "layers": 2,
+        "dim": 64,
+        "negative_weight": 0.2,
+        "seed": 2027,
+        "epochs": 300,
+        "batch_size": 65536,
+        "lr": 0.003,
+        "reg": 0.0001,
+        "valid_users": 2000,
+        "eval_every": 5,
+        "patience": 8,
+        "device": "cuda"
+      },
+      "best_epoch": 90,
+      "best_valid_ndcg10": 0.0382526715241801,
+      "data_sha256": "a3a85805c264e9f271ba5943872adacddeabe96a5db1337174fa12b2159c8c1e",
+      "versions": {
+        "torch": "2.1.0+cu121",
+        "numpy": "1.24.4"
+      },
+      "device": "NVIDIA RTX A6000",
+      "positive_interactions": 702387,
+      "graph_edges": 1404774,
+      "last_epoch": 130,
+      "training_and_validation_seconds": 79.6
+    },
+    "lightgcn-neg-s2028": {
+      "args": {
+        "data": "data/goodreads.npz",
+        "out": "outputs/graph_runs/lightgcn-neg-s2028",
+        "layers": 2,
+        "dim": 64,
+        "negative_weight": 0.2,
+        "seed": 2028,
+        "epochs": 300,
+        "batch_size": 65536,
+        "lr": 0.003,
+        "reg": 0.0001,
+        "valid_users": 2000,
+        "eval_every": 5,
+        "patience": 8,
+        "device": "cuda"
+      },
+      "best_epoch": 150,
+      "best_valid_ndcg10": 0.03674503740147253,
+      "data_sha256": "a3a85805c264e9f271ba5943872adacddeabe96a5db1337174fa12b2159c8c1e",
+      "versions": {
+        "torch": "2.1.0+cu121",
+        "numpy": "1.24.4"
+      },
+      "device": "NVIDIA RTX A6000",
+      "positive_interactions": 702387,
+      "graph_edges": 1404774,
+      "last_epoch": 190,
+      "training_and_validation_seconds": 117.0
+    },
+    "lightgcn-s2026": {
+      "args": {
+        "data": "data/goodreads.npz",
+        "out": "outputs/graph_runs/lightgcn-s2026",
+        "layers": 2,
+        "dim": 64,
+        "negative_weight": 0.0,
+        "seed": 2026,
+        "epochs": 300,
+        "batch_size": 65536,
+        "lr": 0.003,
+        "reg": 0.0001,
+        "valid_users": 2000,
+        "eval_every": 5,
+        "patience": 8,
+        "device": "cuda"
+      },
+      "best_epoch": 165,
+      "best_valid_ndcg10": 0.03750140000564647,
+      "data_sha256": "a3a85805c264e9f271ba5943872adacddeabe96a5db1337174fa12b2159c8c1e",
+      "versions": {
+        "torch": "2.1.0+cu121",
+        "numpy": "1.24.4"
+      },
+      "device": "NVIDIA RTX A6000",
+      "positive_interactions": 702387,
+      "graph_edges": 1404774,
+      "last_epoch": 205,
+      "training_and_validation_seconds": 121.5
+    },
+    "lightgcn-s2027": {
+      "args": {
+        "data": "data/goodreads.npz",
+        "out": "outputs/graph_runs/lightgcn-s2027",
+        "layers": 2,
+        "dim": 64,
+        "negative_weight": 0.0,
+        "seed": 2027,
+        "epochs": 300,
+        "batch_size": 65536,
+        "lr": 0.003,
+        "reg": 0.0001,
+        "valid_users": 2000,
+        "eval_every": 5,
+        "patience": 8,
+        "device": "cuda"
+      },
+      "best_epoch": 145,
+      "best_valid_ndcg10": 0.0374458422309571,
+      "data_sha256": "a3a85805c264e9f271ba5943872adacddeabe96a5db1337174fa12b2159c8c1e",
+      "versions": {
+        "torch": "2.1.0+cu121",
+        "numpy": "1.24.4"
+      },
+      "device": "NVIDIA RTX A6000",
+      "positive_interactions": 702387,
+      "graph_edges": 1404774,
+      "last_epoch": 185,
+      "training_and_validation_seconds": 113.5
+    },
+    "lightgcn-s2028": {
+      "args": {
+        "data": "data/goodreads.npz",
+        "out": "outputs/graph_runs/lightgcn-s2028",
+        "layers": 2,
+        "dim": 64,
+        "negative_weight": 0.0,
+        "seed": 2028,
+        "epochs": 300,
+        "batch_size": 65536,
+        "lr": 0.003,
+        "reg": 0.0001,
+        "valid_users": 2000,
+        "eval_every": 5,
+        "patience": 8,
+        "device": "cuda"
+      },
+      "best_epoch": 150,
+      "best_valid_ndcg10": 0.038562214602162484,
+      "data_sha256": "a3a85805c264e9f271ba5943872adacddeabe96a5db1337174fa12b2159c8c1e",
+      "versions": {
+        "torch": "2.1.0+cu121",
+        "numpy": "1.24.4"
+      },
+      "device": "NVIDIA RTX A6000",
+      "positive_interactions": 702387,
+      "graph_edges": 1404774,
+      "last_epoch": 190,
+      "training_and_validation_seconds": 118.3
+    },
+    "mf-s2026": {
+      "args": {
+        "data": "data/goodreads.npz",
+        "out": "outputs/graph_runs/mf-s2026",
+        "layers": 0,
+        "dim": 64,
+        "negative_weight": 0,
+        "seed": 2026,
+        "epochs": 300,
+        "batch_size": 65536,
+        "lr": 0.003,
+        "reg": 0.0001,
+        "valid_users": 2000,
+        "eval_every": 5,
+        "patience": 8,
+        "device": "cuda"
+      },
+      "best_epoch": 50,
+      "best_valid_ndcg10": 0.030050825803587717,
+      "data_sha256": "a3a85805c264e9f271ba5943872adacddeabe96a5db1337174fa12b2159c8c1e",
+      "versions": {
+        "torch": "2.1.0+cu121",
+        "numpy": "1.24.4"
+      },
+      "device": "NVIDIA RTX A6000",
+      "positive_interactions": 702387,
+      "graph_edges": 1404774,
+      "last_epoch": 90,
+      "training_and_validation_seconds": 40.3
+    }
+  },
+  "seed_statistics": {
+    "lightgcn": {
+      "ndcg_mean": 0.03291727474487455,
+      "ndcg_sd": 0.0008308166059528571,
+      "low_mean": 0.0015166666666666668
+    },
+    "lightgcn-neg": {
+      "ndcg_mean": 0.03150740502239275,
+      "ndcg_sd": 0.00016512154611291057,
+      "low_mean": 0.0008333333333333334
+    }
+  }
+}

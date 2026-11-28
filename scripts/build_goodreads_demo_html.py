@@ -65,8 +65,9 @@ li.hit .name { color: #8d3626 }
 </head>
 <body>
 <header>
-  <h1>基础协同 vs 负反馈 + 属性重排 <span class="badge" id="kind"></span></h1>
+  <h1><span id="headline">基础协同 vs 负反馈 + 属性重排</span> <span class="badge" id="kind"></span></h1>
   <div class="sub" id="proto"></div>
+  <div class="sub" id="global"></div>
 </header>
 <div class="wrap">
   <aside><div class="label">选择用户</div><div id="cases"></div></aside>
@@ -78,10 +79,10 @@ li.hit .name { color: #8d3626 }
     </div>
     <div class="metrics" id="metrics"></div>
     <div class="cols">
-      <div class="col"><div class="col-head"><b>基础协同</b><span>只用相似度</span></div><ol id="left"></ol></div>
-      <div class="col"><div class="col-head"><b>负反馈 + 属性</b><span>减去讨厌的，按在意的方面排序</span></div><ol id="right"></ol></div>
+      <div class="col"><div class="col-head"><b id="left-label">基础协同</b><span id="left-caption">只用相似度</span></div><ol id="left"></ol></div>
+      <div class="col"><div class="col-head"><b id="right-label">负反馈 + 属性</b><span id="right-caption">减去讨厌的，按在意的方面排序</span></div><ol id="right"></ol></div>
     </div>
-    <div class="evidence"><h3>右栏推荐用到的评论依据</h3><div id="ev"></div></div>
+    <div class="evidence"><h3>推荐图书的训练期评论参考</h3><div id="ev"></div></div>
     <div class="note" id="note"></div>
     <div class="foot" id="foot"></div>
   </main>
@@ -99,7 +100,7 @@ function render(i) {
   const list = (el, items) => {
     document.getElementById(el).innerHTML = items.map((x, k) =>
       `<li class="${x.dislike ? 'hit' : ''}"><span class="no">${k+1}</span>` +
-      `<span class="name">${esc(x.title)}${x.dislike ? ' <span class="tag">你评过 1–2 星</span>' : ''}</span>` +
+      `<span class="name">${esc(x.title)}${x.dislike ? ' <span class="tag">测试期 1–2 星</span>' : ''}${x.relevant ? ' <span class="chip w">测试期 4–5 星</span>' : ''}</span>` +
       `<span class="sc">${x.aspect > 0 ? '+' : ''}${x.aspect.toFixed(3)}</span></li>`).join('');
   };
   list('left', c.left);
@@ -110,15 +111,19 @@ function render(i) {
   document.getElementById('metrics').innerHTML =
     `NDCG@10 <b>${c.left_ndcg.toFixed(3)} → ${c.right_ndcg.toFixed(3)}</b>` +
     `<span>前十里的踩雷书 <b>${c.left_low} → ${c.right_low}</b></span>` +
-    `<span>两栏位置差异 <b>${c.diff}</b></span>`;
+    `<span>两栏不同书目数 <b>${c.diff}</b></span>`;
   document.getElementById('ev').innerHTML = c.evidence.map(e =>
     `<div class="ev"><b>${esc(e.title)}</b><br>${esc(e.text)}</div>`).join('');
   document.getElementById('note').innerHTML = c.left_low > 0
-    ? `基础协同的前十里有 <b>${c.left_low}</b> 本该用户评过 1–2 星的书，右栏剩 <b>${c.right_low}</b> 本；两栏共 <b>${c.diff}</b> 个位置不同。`
-    : `这个用户在两栏里都没有出现踩雷，但排序有 <b>${c.diff}</b> 个位置不同。`;
+    ? `基础协同的前十里有 <b>${c.left_low}</b> 本测试期低分书，右栏剩 <b>${c.right_low}</b> 本；两栏共 <b>${c.diff}</b> 本书仅出现在其中一栏。`
+    : `基础协同命中 ${c.left_low} 本测试低分书，右栏命中 ${c.right_low} 本。未观察到评分的书不能据此判为安全。`;
   document.querySelectorAll('.case-btn').forEach((b, k) => b.classList.toggle('on', k === i));
 }
 document.getElementById('proto').textContent = DATA.protocol;
+document.getElementById('global').textContent = DATA.global_summary || '';
+for (const [id, key] of [['headline','headline'], ['left-label','left_label'], ['right-label','right_label'], ['left-caption','left_caption'], ['right-caption','right_caption']]) {
+  if (DATA[key]) document.getElementById(id).textContent = DATA[key];
+}
 document.getElementById('cases').innerHTML = DATA.cases.map((c, i) =>
   `<button class="case-btn" onclick="render(${i})">${esc(c.id)}</button>`).join('');
 document.getElementById('foot').textContent = DATA.sampling + '  ' + DATA.settling;
@@ -135,7 +140,7 @@ def main() -> None:
     ap.add_argument("--out", default="demo_goodreads/index.html")
     args = ap.parse_args()
     payload = json.loads(Path(args.data).read_text(encoding="utf-8"))
-    html = TEMPLATE.replace("__DATA__", json.dumps(payload, ensure_ascii=False))
+    html = TEMPLATE.replace("__DATA__", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"))
     Path(args.out).write_text(html, encoding="utf-8")
     print(f"written: {args.out}")
 

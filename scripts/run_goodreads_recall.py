@@ -76,6 +76,8 @@ def main() -> None:
     user_item_text = defaultdict(list)
     for u, b in zip(tr["user"], tr["item"]):
         user_item_text[int(u)].append(int(b))
+    for u, b in zip(data["valid"]["user"], data["valid"]["item"]):
+        user_item_text[int(u)].append(int(b))
 
     def text_profile(u):
         items = liked.get(u) or []
@@ -125,7 +127,10 @@ def main() -> None:
             scores_b = (R @ w.T).toarray().ravel()
         else:
             scores_b = np.zeros(len(pool))
-        order_b = np.argpartition(-scores_b, args.recall_k)[: args.recall_k]
+        blocked = np.isin(pool, list(seen))
+        scores_b[blocked] = -np.inf
+        k = min(args.recall_k, int((~blocked).sum()))
+        order_b = np.argsort(-scores_b, kind="stable")[:k]
         cand_b = pool[order_b]
 
         # 文本 top-K
@@ -134,7 +139,8 @@ def main() -> None:
             cand_t = np.empty(0, dtype=np.int32)
         else:
             scores_t = (pool_text @ prof.T).toarray().ravel()
-            order_t = np.argpartition(-scores_t, args.recall_k)[: args.recall_k]
+            scores_t[blocked] = -np.inf
+            order_t = np.argsort(-scores_t, kind="stable")[:k]
             cand_t = pool[order_t]
 
         union = np.unique(np.concatenate([cand_b, cand_t]))
