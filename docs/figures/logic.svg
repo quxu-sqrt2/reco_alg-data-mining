@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+<defs>
+<marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#6d6558"/>
+</marker>
+</defs>
+<rect width="1600" height="980" fill="#f7f4ee"/>
+<text x="60" y="62" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="30" fill="#1c1a18" font-weight="600" text-anchor="start" letter-spacing="1" opacity="1.0">方法流程</text>
+<text x="60" y="88" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">三类信号先各自成向量，再落进同一次重排</text>
+<rect x="60" y="120" width="300" height="300" rx="6" fill="#fffdf8" stroke="#d5cbb8" stroke-width="1.2"/>
+<text x="84" y="152" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" fill="#b3432f" font-weight="600" text-anchor="start" letter-spacing="0" opacity="1.0">数据</text>
+<text x="84" y="184" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" fill="#1c1a18" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">Goodreads 子集</text>
+<text x="84" y="212" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">124 万条评分</text>
+<text x="84" y="236" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">18,868 用户 · 25,469 本书</text>
+<line x1="84" y1="258" x2="336" y2="258" stroke="#d5cbb8"/>
+<text x="84" y="284" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" fill="#1c1a18" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">按时间切分</text>
+<text x="84" y="308" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">训练 80% · 验证 10% · 测试 10%</text>
+<text x="84" y="334" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">候选池 12,399 本</text>
+<line x1="84" y1="356" x2="336" y2="356" stroke="#d5cbb8"/>
+<text x="84" y="382" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" fill="#1c1a18" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">评分语义</text>
+<text x="84" y="406" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">4–5 星 喜欢 · 1–2 星 讨厌</text>
+<rect x="400" y="120" width="480" height="140" rx="6" fill="#fffdf8" stroke="#d5cbb8" stroke-width="1.2"/>
+<text x="424" y="154" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" fill="#1c1a18" font-weight="600" text-anchor="start" letter-spacing="0" opacity="1.0">交互记录</text>
+<text x="424" y="178" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">读过哪些书</text>
+<text x="424" y="212" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" fill="#1c1a18" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">B(u,i) = Σ 相似度(i, j)，j ∈ 喜欢的书</text>
+<text x="424" y="238" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">所有方法的基础分</text>
+<rect x="400" y="300" width="480" height="140" rx="6" fill="#fffdf8" stroke="#d5cbb8" stroke-width="1.2"/>
+<text x="424" y="334" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" fill="#1c1a18" font-weight="600" text-anchor="start" letter-spacing="0" opacity="1.0">低分历史</text>
+<text x="424" y="358" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">明确不喜欢哪些书</text>
+<text x="424" y="392" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" fill="#1c1a18" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">D(u,i) = 平均相似度(i, j)，j ∈ 讨厌的书</text>
+<text x="424" y="418" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">只往下压，不往上抬</text>
+<rect x="400" y="480" width="480" height="140" rx="6" fill="#fffdf8" stroke="#d5cbb8" stroke-width="1.2"/>
+<text x="424" y="514" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" fill="#1c1a18" font-weight="600" text-anchor="start" letter-spacing="0" opacity="1.0">历史评论</text>
+<text x="424" y="538" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">在意哪些方面</text>
+<text x="424" y="572" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" fill="#1c1a18" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">A(u,i) = Σ w(u,a) · q(i,a)，七类属性</text>
+<text x="424" y="598" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">评论抽取 + 图书口碑</text>
+<line x1="360" y1="190" x2="392" y2="190" stroke="#6d6558" stroke-width="1.4" marker-end="url(#head)"/>
+<line x1="360" y1="370" x2="392" y2="370" stroke="#6d6558" stroke-width="1.4" marker-end="url(#head)"/>
+<line x1="360" y1="550" x2="392" y2="550" stroke="#6d6558" stroke-width="1.4" marker-end="url(#head)"/>
+<rect x="940" y="250" width="250" height="240" rx="6" fill="#fbf7ef" stroke="#b3432f" stroke-width="1.2"/>
+<text x="1065" y="288" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="16" fill="#b3432f" font-weight="600" text-anchor="middle" letter-spacing="0" opacity="1.0">融合打分</text>
+<text x="1065" y="330" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="18" fill="#1c1a18" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">S(u,i) =</text>
+<text x="1065" y="362" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" fill="#3f5a2a" font-weight="600" text-anchor="middle" letter-spacing="0" opacity="1.0">norm(B)</text>
+<text x="1065" y="392" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" fill="#b3432f" font-weight="600" text-anchor="middle" letter-spacing="0" opacity="1.0">− α · norm(D)</text>
+<text x="1065" y="422" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" fill="#1c1a18" font-weight="600" text-anchor="middle" letter-spacing="0" opacity="1.0">+ β · A</text>
+<line x1="970" y1="440" x2="1160" y2="440" stroke="#d5cbb8"/>
+<text x="1065" y="464" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" fill="#6d6558" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">α、β 在验证集选</text>
+<line x1="884" y1="190" x2="932" y2="300" stroke="#6d6558" stroke-width="1.4" marker-end="url(#head)"/>
+<line x1="884" y1="370" x2="932" y2="370" stroke="#6d6558" stroke-width="1.4" marker-end="url(#head)"/>
+<line x1="884" y1="550" x2="932" y2="440" stroke="#6d6558" stroke-width="1.4" marker-end="url(#head)"/>
+<rect x="1240" y="120" width="300" height="180" rx="6" fill="#fffdf8" stroke="#d5cbb8" stroke-width="1.2"/>
+<text x="1264" y="152" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" fill="#b3432f" font-weight="600" text-anchor="start" letter-spacing="0" opacity="1.0">输出</text>
+<text x="1264" y="184" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" fill="#1c1a18" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">重排后的 Top-10</text>
+<text x="1264" y="210" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">每本附属性匹配分与评论依据</text>
+<text x="1264" y="246" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">Demo：10 个案例，改善 5 / 变差 3 / 持平 2</text>
+<line x1="1198" y1="300" x2="1232" y2="240" stroke="#6d6558" stroke-width="1.4" marker-end="url(#head)"/>
+<rect x="1240" y="330" width="300" height="330" rx="6" fill="#fffdf8" stroke="#d5cbb8" stroke-width="1.2"/>
+<text x="1264" y="362" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" fill="#b3432f" font-weight="600" text-anchor="start" letter-spacing="0" opacity="1.0">两种评测协议</text>
+<text x="1264" y="396" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" fill="#1c1a18" font-weight="600" text-anchor="start" letter-spacing="0" opacity="1.0">① 99 个随机候选</text>
+<text x="1264" y="420" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">协同 0.2975 → 完整 0.3039</text>
+<text x="1264" y="442" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">踩雷 2.76% → 2.40%</text>
+<text x="1264" y="464" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#3f5a2a" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">属性 +0.56，t = 4.17</text>
+<line x1="1264" y1="484" x2="1516" y2="484" stroke="#d5cbb8"/>
+<text x="1264" y="514" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" fill="#1c1a18" font-weight="600" text-anchor="start" letter-spacing="0" opacity="1.0">② 真实召回候选</text>
+<text x="1264" y="538" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">协同 0.0130 → 完整 0.0127</text>
+<text x="1264" y="560" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#b3432f" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">增益消失，t = −0.66</text>
+<text x="1264" y="592" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="11" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">候选 = 协同 top-500 ∪ 文本 top-500</text>
+<text x="1264" y="612" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="11" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">平均每用户 830 本</text>
+<line x1="1198" y1="370" x2="1232" y2="360" stroke="#6d6558" stroke-width="1.4" marker-end="url(#head)"/>
+<rect x="60" y="660" width="1480" height="150" rx="6" fill="#fbf7ef" stroke="#b3432f" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="84" y="696" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" fill="#b3432f" font-weight="600" text-anchor="start" letter-spacing="0" opacity="1.0">结论</text>
+<text x="84" y="730" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="17" fill="#1c1a18" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">两类信号改善的是「从大量无关候选里挑出相关的」，不是「在强候选之间排序」。</text>
+<text x="84" y="762" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="15" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">因此结论必须带候选集条件：召回差时有用，召回好时无效。</text>
+<line x1="985" y1="690" x2="985" y2="786" stroke="#d5cbb8"/>
+<text x="1012" y="706" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">4,000 个测试用户，按右栏相对左栏的变化</text>
+<text x="1012" y="744" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="30" fill="#3f5a2a" font-weight="600" text-anchor="start" letter-spacing="0" opacity="1.0">622</text>
+<text x="1012" y="768" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">改善</text>
+<text x="1122" y="744" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="30" fill="#6d6558" font-weight="600" text-anchor="start" letter-spacing="0" opacity="1.0">1,732</text>
+<text x="1122" y="768" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">持平</text>
+<text x="1246" y="744" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="30" fill="#b3432f" font-weight="600" text-anchor="start" letter-spacing="0" opacity="1.0">398</text>
+<text x="1246" y="768" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="12" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">变差</text>
+<text x="60" y="866" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="14" fill="#6d6558" font-weight="600" text-anchor="start" letter-spacing="0" opacity="1.0">过程中被证伪的五种「提升」</text>
+<rect x="60" y="884" width="82" height="38" rx="19" fill="#fffdf8" stroke="#d5cbb8" stroke-width="1.2"/>
+<text x="101.0" y="909" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">并列排序</text>
+<rect x="154" y="884" width="157" height="38" rx="19" fill="#fffdf8" stroke="#d5cbb8" stroke-width="1.2"/>
+<text x="232.5" y="909" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">候选集含训练负反馈</text>
+<rect x="323" y="884" width="82" height="38" rx="19" fill="#fffdf8" stroke="#d5cbb8" stroke-width="1.2"/>
+<text x="364.0" y="909" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">评论泄漏</text>
+<rect x="417" y="884" width="112" height="38" rx="19" fill="#fffdf8" stroke="#d5cbb8" stroke-width="1.2"/>
+<text x="473.0" y="909" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">全量排序口径</text>
+<rect x="541" y="884" width="97" height="38" rx="19" fill="#fffdf8" stroke="#d5cbb8" stroke-width="1.2"/>
+<text x="589.5" y="909" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="middle" letter-spacing="0" opacity="1.0">候选集构造</text>
+<text x="60" y="952" font-family="Noto Sans CJK SC, Source Han Sans SC, sans-serif" font-size="13" fill="#6d6558" font-weight="normal" text-anchor="start" letter-spacing="0" opacity="1.0">每种都用对照组复核过：换协议后增益消失，或随机对照得到同样幅度。</text>
+</svg>
