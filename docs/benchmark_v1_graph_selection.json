@@ -1,0 +1,582 @@
+{
+  "selection": {
+    "graph_run": "lightgcn-s2027",
+    "run_valid_scores": {
+      "lightgcn-neg-s2026": 0.40811826519108363,
+      "lightgcn-neg-s2027": 0.40502612299252305,
+      "lightgcn-neg-s2028": 0.39685955748129453,
+      "lightgcn-s2026": 0.428701524605484,
+      "lightgcn-s2027": 0.4297100346773661,
+      "lightgcn-s2028": 0.4240998067776886
+    },
+    "ensemble_runs": [
+      "lightgcn-s2026",
+      "lightgcn-s2027",
+      "lightgcn-s2028"
+    ],
+    "Shared-fusion": {
+      "alpha": 0.2,
+      "beta": 0.6
+    },
+    "Graph-hybrid": {
+      "cf_weight": 0.25,
+      "beta": 0.3
+    },
+    "Graph-aspect": {
+      "beta": 0.6
+    },
+    "GraphEns-hybrid": {
+      "cf_weight": 0.25,
+      "beta": 0.6
+    },
+    "GraphEns-lowpen": {
+      "alpha": 0.1,
+      "max_valid_ndcg_drop": 0.02
+    }
+  },
+  "grid": {
+    "Shared-fusion": [
+      {
+        "config": {
+          "alpha": 0,
+          "beta": 0
+        },
+        "ndcg@10": 0.3699785043854505,
+        "observed-low-hit@10": 0.03604088219472835
+      },
+      {
+        "config": {
+          "alpha": 0,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.37066567769527653,
+        "observed-low-hit@10": 0.03604088219472835
+      },
+      {
+        "config": {
+          "alpha": 0,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.37175484321666324,
+        "observed-low-hit@10": 0.03582571274878967
+      },
+      {
+        "config": {
+          "alpha": 0,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.3714707444379229,
+        "observed-low-hit@10": 0.03566433566433566
+      },
+      {
+        "config": {
+          "alpha": 0.05,
+          "beta": 0
+        },
+        "ndcg@10": 0.36913664653220174,
+        "observed-low-hit@10": 0.035771920387305
+      },
+      {
+        "config": {
+          "alpha": 0.05,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.3688834907921164,
+        "observed-low-hit@10": 0.03582571274878967
+      },
+      {
+        "config": {
+          "alpha": 0.05,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.3710257273196505,
+        "observed-low-hit@10": 0.035610543302850996
+      },
+      {
+        "config": {
+          "alpha": 0.05,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.3715110804873143,
+        "observed-low-hit@10": 0.03544916621839699
+      },
+      {
+        "config": {
+          "alpha": 0.1,
+          "beta": 0
+        },
+        "ndcg@10": 0.3688264651826634,
+        "observed-low-hit@10": 0.03550295857988166
+      },
+      {
+        "config": {
+          "alpha": 0.1,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.36884994461999737,
+        "observed-low-hit@10": 0.03550295857988166
+      },
+      {
+        "config": {
+          "alpha": 0.1,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.37037927841547963,
+        "observed-low-hit@10": 0.035341581495427654
+      },
+      {
+        "config": {
+          "alpha": 0.1,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.37207795661542464,
+        "observed-low-hit@10": 0.035180204410973644
+      },
+      {
+        "config": {
+          "alpha": 0.2,
+          "beta": 0
+        },
+        "ndcg@10": 0.36950235331679926,
+        "observed-low-hit@10": 0.035287789133942975
+      },
+      {
+        "config": {
+          "alpha": 0.2,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.3693822700646651,
+        "observed-low-hit@10": 0.035341581495427654
+      },
+      {
+        "config": {
+          "alpha": 0.2,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.37108286875147756,
+        "observed-low-hit@10": 0.035180204410973644
+      },
+      {
+        "config": {
+          "alpha": 0.2,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.37279925844996453,
+        "observed-low-hit@10": 0.03550295857988166
+      }
+    ],
+    "Graph-hybrid": [
+      {
+        "config": {
+          "cf_weight": 0,
+          "beta": 0
+        },
+        "ndcg@10": 0.4297100346773661,
+        "observed-low-hit@10": 0.03803119956966111
+      },
+      {
+        "config": {
+          "cf_weight": 0,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.43012841740164204,
+        "observed-low-hit@10": 0.03803119956966111
+      },
+      {
+        "config": {
+          "cf_weight": 0,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.4298254239817534,
+        "observed-low-hit@10": 0.037493275954814415
+      },
+      {
+        "config": {
+          "cf_weight": 0,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.4303117065621952,
+        "observed-low-hit@10": 0.03668639053254438
+      },
+      {
+        "config": {
+          "cf_weight": 0.25,
+          "beta": 0
+        },
+        "ndcg@10": 0.4309194121960869,
+        "observed-low-hit@10": 0.038730500268961805
+      },
+      {
+        "config": {
+          "cf_weight": 0.25,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.43163390735927804,
+        "observed-low-hit@10": 0.0385691231845078
+      },
+      {
+        "config": {
+          "cf_weight": 0.25,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.431761216316414,
+        "observed-low-hit@10": 0.038192576654115115
+      },
+      {
+        "config": {
+          "cf_weight": 0.25,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.4302066573637842,
+        "observed-low-hit@10": 0.03754706831629909
+      },
+      {
+        "config": {
+          "cf_weight": 0.5,
+          "beta": 0
+        },
+        "ndcg@10": 0.4201543432816489,
+        "observed-low-hit@10": 0.03749327595481441
+      },
+      {
+        "config": {
+          "cf_weight": 0.5,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.42109944077498734,
+        "observed-low-hit@10": 0.03749327595481441
+      },
+      {
+        "config": {
+          "cf_weight": 0.5,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.42145583540556875,
+        "observed-low-hit@10": 0.037493275954814415
+      },
+      {
+        "config": {
+          "cf_weight": 0.5,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.421708083284397,
+        "observed-low-hit@10": 0.037116729424421735
+      },
+      {
+        "config": {
+          "cf_weight": 1,
+          "beta": 0
+        },
+        "ndcg@10": 0.4083920352404536,
+        "observed-low-hit@10": 0.03636363636363637
+      },
+      {
+        "config": {
+          "cf_weight": 1,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.40921763037485176,
+        "observed-low-hit@10": 0.036202259279182365
+      },
+      {
+        "config": {
+          "cf_weight": 1,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.4096759582977528,
+        "observed-low-hit@10": 0.036309844002151696
+      },
+      {
+        "config": {
+          "cf_weight": 1,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.40948635222313284,
+        "observed-low-hit@10": 0.035879505110274344
+      },
+      {
+        "config": {
+          "cf_weight": 2,
+          "beta": 0
+        },
+        "ndcg@10": 0.3942391773741969,
+        "observed-low-hit@10": 0.035341581495427654
+      },
+      {
+        "config": {
+          "cf_weight": 2,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.3945152551823094,
+        "observed-low-hit@10": 0.03539537385691232
+      },
+      {
+        "config": {
+          "cf_weight": 2,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.39509783289651673,
+        "observed-low-hit@10": 0.035180204410973644
+      },
+      {
+        "config": {
+          "cf_weight": 2,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.39623977540784994,
+        "observed-low-hit@10": 0.03512641204948898
+      }
+    ],
+    "Graph-aspect": [
+      {
+        "config": {
+          "beta": 0
+        },
+        "ndcg@10": 0.4297100346773661,
+        "observed-low-hit@10": 0.03803119956966111
+      },
+      {
+        "config": {
+          "beta": 0.1
+        },
+        "ndcg@10": 0.43012841740164204,
+        "observed-low-hit@10": 0.03803119956966111
+      },
+      {
+        "config": {
+          "beta": 0.3
+        },
+        "ndcg@10": 0.4298254239817534,
+        "observed-low-hit@10": 0.037493275954814415
+      },
+      {
+        "config": {
+          "beta": 0.6
+        },
+        "ndcg@10": 0.4303117065621952,
+        "observed-low-hit@10": 0.03668639053254438
+      }
+    ],
+    "GraphEns-hybrid": [
+      {
+        "config": {
+          "cf_weight": 0,
+          "beta": 0
+        },
+        "ndcg@10": 0.4304047391617505,
+        "observed-low-hit@10": 0.038569123184507795
+      },
+      {
+        "config": {
+          "cf_weight": 0,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.4315531776281101,
+        "observed-low-hit@10": 0.03797740720817644
+      },
+      {
+        "config": {
+          "cf_weight": 0,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.43065997338196527,
+        "observed-low-hit@10": 0.03776223776223777
+      },
+      {
+        "config": {
+          "cf_weight": 0,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.43151585321613695,
+        "observed-low-hit@10": 0.03722431414739107
+      },
+      {
+        "config": {
+          "cf_weight": 0.25,
+          "beta": 0
+        },
+        "ndcg@10": 0.43041897551107106,
+        "observed-low-hit@10": 0.038192576654115115
+      },
+      {
+        "config": {
+          "cf_weight": 0.25,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.43139417559000365,
+        "observed-low-hit@10": 0.03830016137708445
+      },
+      {
+        "config": {
+          "cf_weight": 0.25,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.4313078219315043,
+        "observed-low-hit@10": 0.03803119956966111
+      },
+      {
+        "config": {
+          "cf_weight": 0.25,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.43178207254437506,
+        "observed-low-hit@10": 0.03781603012372243
+      },
+      {
+        "config": {
+          "cf_weight": 0.5,
+          "beta": 0
+        },
+        "ndcg@10": 0.4208164370378377,
+        "observed-low-hit@10": 0.037762237762237756
+      },
+      {
+        "config": {
+          "cf_weight": 0.5,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.4203494996287139,
+        "observed-low-hit@10": 0.037654653039268425
+      },
+      {
+        "config": {
+          "cf_weight": 0.5,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.4218226150123727,
+        "observed-low-hit@10": 0.037547068316299094
+      },
+      {
+        "config": {
+          "cf_weight": 0.5,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.422381295108015,
+        "observed-low-hit@10": 0.037278106508875745
+      },
+      {
+        "config": {
+          "cf_weight": 1,
+          "beta": 0
+        },
+        "ndcg@10": 0.4069990914193453,
+        "observed-low-hit@10": 0.03636363636363636
+      },
+      {
+        "config": {
+          "cf_weight": 1,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.4072938291164191,
+        "observed-low-hit@10": 0.03620225927918235
+      },
+      {
+        "config": {
+          "cf_weight": 1,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.4082938835943993,
+        "observed-low-hit@10": 0.036309844002151696
+      },
+      {
+        "config": {
+          "cf_weight": 1,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.41044500061768946,
+        "observed-low-hit@10": 0.03593329747175902
+      },
+      {
+        "config": {
+          "cf_weight": 2,
+          "beta": 0
+        },
+        "ndcg@10": 0.39430921935688606,
+        "observed-low-hit@10": 0.035180204410973644
+      },
+      {
+        "config": {
+          "cf_weight": 2,
+          "beta": 0.1
+        },
+        "ndcg@10": 0.39470502880560426,
+        "observed-low-hit@10": 0.03523399677245831
+      },
+      {
+        "config": {
+          "cf_weight": 2,
+          "beta": 0.3
+        },
+        "ndcg@10": 0.39478430585502394,
+        "observed-low-hit@10": 0.03528778913394298
+      },
+      {
+        "config": {
+          "cf_weight": 2,
+          "beta": 0.6
+        },
+        "ndcg@10": 0.39477701734173876,
+        "observed-low-hit@10": 0.035341581495427654
+      }
+    ],
+    "GraphEns-lowpen": [
+      {
+        "alpha": 0,
+        "ndcg@10": 0.4304047391617505,
+        "observed-low-hit@10": 0.038569123184507795
+      },
+      {
+        "alpha": 0.1,
+        "ndcg@10": 0.428428640285335,
+        "observed-low-hit@10": 0.03636363636363637
+      },
+      {
+        "alpha": 0.2,
+        "ndcg@10": 0.41631367701756766,
+        "observed-low-hit@10": 0.03340505648197956
+      },
+      {
+        "alpha": 0.3,
+        "ndcg@10": 0.3946618794386252,
+        "observed-low-hit@10": 0.02953200645508338
+      },
+      {
+        "alpha": 0.5,
+        "ndcg@10": 0.3264328658033684,
+        "observed-low-hit@10": 0.0228617536309844
+      },
+      {
+        "alpha": 0.8,
+        "ndcg@10": 0.24869036387564777,
+        "observed-low-hit@10": 0.01565357719203873
+      }
+    ]
+  },
+  "provenance": {
+    "data_sha256": "a3a85805c264e9f271ba5943872adacddeabe96a5db1337174fa12b2159c8c1e",
+    "features_sha256": "a064e6d8661f4e3d7853f8caded554911001da9af31ec342f7ae60b28aa3893d",
+    "factor_sha256": {
+      "lightgcn-neg-s2026": "c1b19432457fabeb09147b3d816c68ff01498a426c05593993012bb3d0c53795",
+      "lightgcn-neg-s2027": "ac92cb3f8f980751276c49af26f9a2f683309713f9076b90adff38505f252c24",
+      "lightgcn-neg-s2028": "82673371695a118a592b8aa6ad08aa13a97dbac8ab9a9f0e64f16e6d44885f49",
+      "lightgcn-s2026": "406cc5e1a4cf33e6911254e215a9acd40b7ddcf0dc8a846bf05026c7a35a4a74",
+      "lightgcn-s2027": "30d1a9043a7b80177e54fc8bc86a169be5b5cadf853334057c346e1c8703b9ff",
+      "lightgcn-s2028": "826395f541b02dbc99206b87a952e4b7d6f78eafcd75291c6e55ea35010bb5d2",
+      "mf-s2026": "ed91e2d4c0ed39d81af5b33c6774b616dbe9d30490eca38b71bc4b747c4802b9"
+    },
+    "sampling": {
+      "seed": 0,
+      "min_item_count": 20,
+      "n_neg": 99,
+      "max_low_per_user": 3
+    },
+    "ensemble_runs": [
+      "lightgcn-s2026",
+      "lightgcn-s2027",
+      "lightgcn-s2028"
+    ],
+    "calibration": "v2 full train catalog minus known read history; population z-score"
+  },
+  "valid_users": 1859,
+  "valid_users_sha256": "d9a19e649c8c979c2d6b2e2789b1dcfa74931974c8b1655ee43a54528171b9cf"
+}

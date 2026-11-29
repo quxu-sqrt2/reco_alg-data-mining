@@ -49,6 +49,48 @@ pip install matplotlib
 python scripts/plot_goodreads_benchmark.py
 ```
 
+## 一代抽样评测：迁移图模型
+
+GCN / Graph-hybrid 可以复用已训练权重，在一代抽样候选上评价。统一入口：
+
+```bash
+python scripts/run_goodreads_sampled_benchmark.py --device cpu
+```
+
+包含 Popularity、两种 ItemCF、Shared-fusion、已有 MF / LightGCN / 低分版本、
+Graph-aspect、Graph-hybrid 及其去属性消融、GraphEns 和低分后验惩罚。
+各方法共用候选，打分沿用二代完整目录标准化；仅 valid 选参数，冻结后评价 test。
+没有把测试目标传给打分器，也没有使用 test 标签构造训练样本。
+
+默认 GraphEns 使用本地已有的三个 64 维 LightGCN 种子，**不同于 l2lab 的六模型集成**。
+六模型权重齐备时，显式指定成员即可；不会静默替换缺失的权重：
+
+```bash
+python scripts/run_goodreads_sampled_benchmark.py --device cuda \
+  --ensemble-runs lgcn-d256x2 lgcn-d128x3 lgcn-d128x3-s2027 \
+  lgcn-d128x3-s2028 lgcn-d128x3-s2029 lgcn-d128x3-s2030
+```
+
+输出与复现说明见 [一代图模型迁移实验](docs/06-一代图模型迁移.md)。
+
+## 下载权重与离线 Demo
+
+```bash
+python scripts/download_goodreads_weights.py
+python scripts/run_goodreads_sampled_benchmark.py --device cpu \
+  --ensemble-runs lgcn-d256x2 lgcn-d128x3 lgcn-d128x3-s2027 \
+  lgcn-d128x3-s2028 lgcn-d128x3-s2029 lgcn-d128x3-s2030 \
+  --out outputs/benchmark_v1_graph_six
+python scripts/build_goodreads_weights_demo.py
+python scripts/build_goodreads_weights_demo.py --protocol 2
+```
+
+双击 [一代 Demo](demo_goodreads/weights.html) 或 [二代 Demo](demo_goodreads/catalog.html) 即可离线打开。
+两页独立展示各自结果，顶部突出 NDCG 相对提升，并可互相切换；一代默认展示六模型融合的 18.11%。
+图权重下载到 `outputs/graph_runs/`，文本 adapter 下载到 `outputs/pairwise_l2/`，均不进 Git。
+下载会核验发布方提供的大小和 SHA256。adapter 需要另行准备基座模型，本 Demo 不启用文本 L2。
+图模型与文本 L2 的负采样范围区别见 [权重与 Demo 说明](docs/07-下载权重与Demo.md)。
+
 ## 目录
 
 - `src/recommender/ranking.py`：全库、多正例评估与统计。

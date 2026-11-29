@@ -1,0 +1,41 @@
+{
+  "raw_npz_sha_differs": true,
+  "validation_reproduction": [
+    {
+      "run": "lgcn-d128x3",
+      "local_valid_ndcg10": 0.04075642786637995,
+      "published_valid_ndcg10": 0.04075642786637995,
+      "match": true
+    },
+    {
+      "run": "lgcn-d128x3-s2027",
+      "local_valid_ndcg10": 0.03910590413239527,
+      "published_valid_ndcg10": 0.03910590413239527,
+      "match": true
+    },
+    {
+      "run": "lgcn-d128x3-s2028",
+      "local_valid_ndcg10": 0.03715615155229207,
+      "published_valid_ndcg10": 0.03715615155229207,
+      "match": true
+    },
+    {
+      "run": "lgcn-d128x3-s2029",
+      "local_valid_ndcg10": 0.03932793842351331,
+      "published_valid_ndcg10": 0.03932793842351331,
+      "match": true
+    },
+    {
+      "run": "lgcn-d128x3-s2030",
+      "local_valid_ndcg10": 0.03903683365591117,
+      "published_valid_ndcg10": 0.03903683365591117,
+      "match": true
+    },
+    {
+      "run": "lgcn-d256x2",
+      "local_valid_ndcg10": 0.041740881332001954,
+      "published_valid_ndcg10": 0.041740881332001954,
+      "match": true
+    }
+  ]
+}
