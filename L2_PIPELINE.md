@@ -15,7 +15,11 @@
   5. 两阶段 LoRA 微调（stage-1 随机负例 → stage-3 清洗硬负例）
 
 在线阶段：
-  6. L1 打分取 top-30 → L2 排序网络重排（Batcher 网络，107 对/用户，10 轮）
+  6. L1 图模型打分取 top-30 → L2 排序网络重排（Batcher 网络，107 对/用户，10 轮）
+
+服务化（本机部署 + 局域网 demo）：
+  7. merge_l2_adapter.py 合并 LoRA → serve_l2_engine.py 起鉴权推理服务
+     → demo_goodreads/catalog.html 在线选档实时重排（详见 docs/L2_SERVICE.md）
 ```
 
 ## 复现步骤
@@ -131,5 +135,9 @@ python scripts/run_graph_ensemble_eval.py --device cuda
 | `scripts/gateway_llm.py` | LLM 客户端（vLLM/网关） |
 | `scripts/jev_train.py` | LoRA 训练器（ reco-recall/scripts/） |
 | `scripts/jev_pairwise.py` | 两两决策推理（ reco-recall/scripts/） |
+| `scripts/merge_l2_adapter.py` | LoRA 合并为可部署检查点（含逐元素核对） |
+| `scripts/serve_l2_engine.py` | 本机推理服务（API key + CORS + micro-batch） |
+| `scripts/bench_l2_engine.py` | 引擎压测（真实/合成画像，高并发） |
+| `scripts/build_demo_l2_live.py` | demo 在线 L2 数据注入（含 ItemCF 对拍） |
 
 实验性代码（v3 增强、探针、旧构造器等）在 `l2lab/scripts/`。

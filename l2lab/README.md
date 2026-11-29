@@ -331,3 +331,43 @@ Demo 多档设计：L1-only / L2-lite(3轮) / L2-standard(4轮) / L2-full(10轮)
 融合 Δ+0.0013 预期 CI 约 [+0.0001,+0.0025]，边缘显著。
 
 **GraphEns + stage-3 = 0.03704，比上游最优（0.03353）高 10.5%，比 ItemCF 高 20.6%。**
+
+## 12. 在线服务化与 Demo 直连（2026-11-29）
+
+**目的**：L2 从离线评测脚本变成局域网内可调用的推理服务，demo 网页直连实时重排。
+
+### 部署形态
+- 合并权重：`merge_l2_adapter.py` 把 stage-3 LoRA 并回完整检查点（移植式：文本塔
+  merge 后整体保存，键结构与基座一致）。教训：直接 `AutoModelForCausalLM` + peft 会
+  静默合不上（adapter 键 `base_model.model.layers.*` vs 检查点 `model.language_model.*`），
+  且多模态检查点会丢视觉塔——必须按服务同款加载路径合并，并用
+  `W + B@A·(alpha/r)` 逐元素核对（bf16 舍入容差 1e-2）。
+- 服务：`serve_l2_engine.py` 复用 startlux_decision 的 micro-batching 引擎，
+  外加 API key（固定 `sk-mamba-out`）+ CORS + listen backlog 256
+  （默认 5 在高并发新连接下直接 RST，c64 必现）。
+- 网络拓扑：初版走 SSH 反向隧道 + 网关转发暴露局域网（手工运维，未入库），
+  后按决策拆除，引擎只绑 127.0.0.1 供本机 demo 直连；要局域网开放自行加代理。
+  demo 的 base url 不写入仓库，默认自动填 http://<主机名>:18090，可改并存 localStorage。
+
+### 实测吞吐（5070 Ti，16 问/请求）
+| 场景 | 吞吐 | p50 |
+| --- | --- | --- |
+| 本机 c8×11问（demo 形态） | 123 对/s | 630ms |
+| 本机 c64 饱和 | 116 对/s（微批 31/32） | 8.5s |
+| ~~LAN 客户端经隧道 c16~~（隧道已拆，留作容量参考） | 151 对/s | 1.6s |
+
+注意：本机 clash 代理会拦截 urllib/curl 的局域网请求（高并发 502），压测脚本内置
+`ProxyHandler({})` 直连。
+
+### Demo 在线 L2
+- `catalog.html` 右侧新增 GraphEns 列与三档「GraphEns + L2 在线」（3/4/10 轮），
+  浏览器逐轮请求引擎、实时重绘；案例内 NDCG@10 与离线 `ranking_metrics` 同公式。
+- `build_demo_l2_live.py` 注入案例数据：12 案例经训练历史书名精确匹配回 user_id，
+  GraphEns top-30 用本地因子重算，**ItemCF-positive top-10 与既有案例 12/12 逐位一致**
+  （管线一致性对拍）。
+- 诚实性说明：12 案例中 6 个 L1 top-30 内无足够正例（NDCG 0 起步），L2 只能重排
+  候选内书目——demo 如实呈现，不做案例挑选。
+- 验证：JS `node --check` 通过；Python 无头复演（同构 batcherRounds + 真实 API
+  4 轮）跑通；JS 语法与调度（10 轮 107 对）与离线评测一致。
+- 数据分发：demo 所需 12 案例候选+画像+用户画像全部嵌入 catalog.json 随仓库走，
+  fresh clone 起引擎即可跑 L2；全量画像池（outputs/profiles_pool）不入 git。
