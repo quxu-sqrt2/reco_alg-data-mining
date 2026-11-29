@@ -263,3 +263,9 @@ modelscope download DAN666/goodreads-pairwise-l2 --local_dir weights/pairwise-l2
 - stage-3 文本 L2 on Graph-hybrid：0.03543（Δ+0.0025，CI 不含零）
 
 注意：模型权重不进 git（.gitignore 已排除 outputs/），只通过 ModelScope 分发。
+
+### stage-4（v3 画像）终值
+L1 0.03294 → L2 0.03500，Δ+0.0021，CI [+0.0007, +0.0033] ✅ 显著。
+与 stage-3（+0.0025）CI 大幅重叠——**v3 画像增强对 NDCG 无额外增益**。
+结论：构造清洗是突破关键，画像内容（系列/作者）是次要的——
+协同 L1 已捕获这些信号，文本侧加不加不影响排序结果。
