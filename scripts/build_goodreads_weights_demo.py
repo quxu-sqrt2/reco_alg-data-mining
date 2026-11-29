@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -60,7 +61,7 @@ def build_payload(root, processed, protocol="1"):
                             "relevant": int(book) in high[u], "low": int(book) in low[u],
                             "evidence": evidence.get(int(book), "")} for book in recommendations[name][i, :10] if book >= 0]
             personal[name] = {key: float(metrics[name + "__" + key][i]) for key in ("ndcg@10", "recall@10", "observed-low-hit@10")}
-        cases.append({"name": f"案例 {len(cases) + 1}", "kind": kind, "history": histories[u],
+        cases.append({"name": f"案例 {len(cases) + 1}", "kind": kind, "user_id": u, "source_index": i, "history": histories[u],
                       "books": books, "metrics": personal})
     info = report["protocol"] if protocol == "2" else report
     return {"models": names, "results": report["results"], "users": info["users"],
@@ -126,7 +127,15 @@ def main():
     target = Path(args.out or ("demo_goodreads/weights.html" if args.protocol == "1" else "demo_goodreads/catalog.html"))
     target.parent.mkdir(parents=True, exist_ok=True)
     target.with_suffix(".json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    target.write_text(TEMPLATE.replace("__DATA__", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")), encoding="utf-8")
+    encoded = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    if target.exists():
+        html, count = re.subn(r"const DATA=.*?;\s*(?=const \$)", lambda _: "const DATA=" + encoded + ";\n",
+                             target.read_text(encoding="utf-8"), flags=re.S)
+        if count != 1:
+            raise ValueError("Existing demo has no unique DATA block")
+    else:
+        html = TEMPLATE.replace("__DATA__", encoded)
+    target.write_text(html, encoding="utf-8")
     print(f"Built {target}: {len(payload['cases'])} cases, {len(payload['models'])} methods", flush=True)
 
 

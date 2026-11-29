@@ -13,7 +13,8 @@
     "mf-s2026",
     "Graph-aspect",
     "Graph-hybrid-no-aspect",
-    "Graph-hybrid"
+    "Graph-hybrid",
+    "Graph+Text-L2"
   ],
   "results": {
     "Popularity": {
@@ -155,6 +156,13 @@
       "observed-low-hit@10": 0.0015999999999999999,
       "coverage@10": 0.22614750965988706,
       "users": 6000
+    },
+    "Graph+Text-L2": {
+      "ndcg@10": 0.10318777469387823,
+      "recall@10": 0.17535650623885915,
+      "observed-low-hit@10": 0.0,
+      "users": 12,
+      "scope": "demo cases"
     }
   },
   "users": 6000,
@@ -166,6 +174,8 @@
     {
       "name": "案例 1",
       "kind": "改善",
+      "user_id": 602,
+      "source_index": 190,
       "history": {
         "liked": [
           "Crosstalk",
@@ -1189,6 +1199,78 @@
             "low": false,
             "evidence": "This is a very sweet and perceptive coming of age novel. I really enjoyed it and it gave me the warm and fuzzies in a major way."
           }
+        ],
+        "Graph+Text-L2": [
+          {
+            "id": 8202,
+            "title": "The Martian",
+            "relevant": false,
+            "low": false,
+            "evidence": "A bunch of science and math jargon that I didn't comprehend but I enjoyed this book. It was slow at first then picked up. The humor is sarcastic and dry, so it's great and funny. My favorite parts were all then povs other than Mark's (what can I say? His are t"
+          },
+          {
+            "id": 23581,
+            "title": "Room",
+            "relevant": false,
+            "low": false,
+            "evidence": "Absolute unforgettable story of the power of a mother's love. The book has an uplifting and positive message even though the story itself is very grim. A must-read."
+          },
+          {
+            "id": 20025,
+            "title": "The Giver (The Giver, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Eh, I just wasn't feeling this one. Maybe I took too long reading it or I couldn't connect with Jonas, but either way it was just ok to me. There was a heartbreaking scene late on that reminded me of the book Unwind, but overall I was underwhelmed. The themes "
+          },
+          {
+            "id": 4537,
+            "title": "Me Before You (Me Before You, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "** spoiler alert ** \n The book totally held my attention, and it avoided overly romanticized developments and endings. Most of the characters were likable, some took a while and a revelation or two to achieve that status. Only one, Patrick, never became likabl"
+          },
+          {
+            "id": 5617,
+            "title": "Fangirl",
+            "relevant": false,
+            "low": false,
+            "evidence": "This is a very sweet and perceptive coming of age novel. I really enjoyed it and it gave me the warm and fuzzies in a major way."
+          },
+          {
+            "id": 1023,
+            "title": "Cinder (The Lunar Chronicles, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I'm giving this 4 stars when it could be 5 only because I figured out the major plot reveal VERY early on. But I loved this book and I can't wait to get the next one!"
+          },
+          {
+            "id": 3475,
+            "title": "A Game of Thrones (A Song of Ice and Fire, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Excellent plot, shit writing. Geore R. R. Martin's metaphors are factually painful and he's so damned pleased with every outfit he's ever created he just can't WAIT to tell you all about it (in detail, frequently, and at inappropriate moments). Also, strangely"
+          },
+          {
+            "id": 24912,
+            "title": "Miss Peregrine’s Home for Peculiar Children (Miss Peregrine’s Peculiar Children, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "So I'm getting this review from my wordpress. This review was created on March 13, 2012: \n Miss Peregrine's Home for Peculiar was published last year and written by Ransom Riggs. I just finished it minutes ago and I want to review about what I thought about th"
+          },
+          {
+            "id": 16118,
+            "title": "To Kill a Mockingbird",
+            "relevant": false,
+            "low": false,
+            "evidence": "R.I.P. Ms. Harper Lee, Feb. 19, 2016. Thank you for writing one of the great American novels."
+          },
+          {
+            "id": 4924,
+            "title": "The Ocean at the End of the Lane",
+            "relevant": false,
+            "low": false,
+            "evidence": "This short novel evokes a sense of melancholy, nostalgia and reflectiveness in its reader, punctuated with some moments of horror. The success of this book is in its vivid imagery and successful creation of mood and atmosphere. This really is like a fairy tale"
+          }
         ]
       },
       "metrics": {
@@ -1261,12 +1343,19 @@
           "ndcg@10": 0.16812753627111746,
           "recall@10": 0.25,
           "observed-low-hit@10": 0.0
+        },
+        "Graph+Text-L2": {
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "observed-low-hit@10": 0.0
         }
       }
     },
     {
       "name": "案例 2",
       "kind": "改善",
+      "user_id": 3139,
+      "source_index": 975,
       "history": {
         "liked": [
           "My Sister's Keeper",
@@ -2288,6 +2377,78 @@
             "low": false,
             "evidence": "Okay so, shit didn't go down until the very end of the book. I did enjoy reading the book but I have to admit that not much happened. Honestly, the witch, Manon's, point of view felt boring and pointless to me. Seriously, I didn't care about her and no doubt s"
           }
+        ],
+        "Graph+Text-L2": [
+          {
+            "id": 5782,
+            "title": "The 5th Wave (The 5th Wave, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "3.5 stars Wow! That ending! Makes it want to smack someone with the book! Talk about a cliff-hanger...This book was good. At first I was a bit confused about the changing povs but you get used to it pretty soon. This book made me so confused and then made me h"
+          },
+          {
+            "id": 4244,
+            "title": "Siege and Storm (The Grisha, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "3.5 Stars. I did enjoy this one slightly more than the first one. I thought it introduced a lot of great new characters and did a much better just showing instead of telling (which was my biggest problem with the first one). While I really enjoyed the first 10"
+          },
+          {
+            "id": 3002,
+            "title": "Cress (The Lunar Chronicles, #3)",
+            "relevant": false,
+            "low": false,
+            "evidence": "My favorite installment so far! I'm so bad at writing reviews for later books in series but this book was amazing. It had me on the edge of my seat from start to finish and I've grown so attached to all of these characters. I'm so excited to read winter but at"
+          },
+          {
+            "id": 1023,
+            "title": "Cinder (The Lunar Chronicles, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I'm giving this 4 stars when it could be 5 only because I figured out the major plot reveal VERY early on. But I loved this book and I can't wait to get the next one!"
+          },
+          {
+            "id": 10617,
+            "title": "Heir of Fire (Throne of Glass, #3)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Okay so, shit didn't go down until the very end of the book. I did enjoy reading the book but I have to admit that not much happened. Honestly, the witch, Manon's, point of view felt boring and pointless to me. Seriously, I didn't care about her and no doubt s"
+          },
+          {
+            "id": 4245,
+            "title": "Ruin and Rising (The Grisha, #3)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Rating: 3.5 stars \n I liked this book but there are things that took away from it, in my opinion. It's a good book, but it had several issues. \n First off, I wasn't annoyed by Mal as many people were. He wanted Alina to reach her potential and did everything h"
+          },
+          {
+            "id": 12034,
+            "title": "Fairest (The Lunar Chronicles, #3.5)",
+            "relevant": false,
+            "low": false,
+            "evidence": "This book didn't disappoint me at all. It was honestly really interesting to read from Levanna's point of view. Some \"in between books\" aren't necessarily \"required\" to read to understand things in the next book but this book explains and fills in parts from p"
+          },
+          {
+            "id": 2857,
+            "title": "Unravel Me (Shatter Me, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "After being a little apprehensive after being disappointed with Shatter Me, this book really turned everything around for me. I was pleasantly surprised. \n WHAT I LIKED: \n -The writing continued to be beautiful. \n -Juliette. We get to see more of her character"
+          },
+          {
+            "id": 3003,
+            "title": "Winter (The Lunar Chronicles, #4)",
+            "relevant": true,
+            "low": false,
+            "evidence": "This was the perfect ending to an amazing series. Not much else I can say but that."
+          },
+          {
+            "id": 3001,
+            "title": "Scarlet (The Lunar Chronicles, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Loved this book. I'm just enjoying this whole world and these stories so much. There were so many brilliant and creative bits in this book that just really really made me appreciate Meyer as an author and a genius. I'm so excited to start Cress soon (and for m"
+          }
         ]
       },
       "metrics": {
@@ -2360,12 +2521,19 @@
           "ndcg@10": 0.07839826897867533,
           "recall@10": 0.045454545454545456,
           "observed-low-hit@10": 0.0
+        },
+        "Graph+Text-L2": {
+          "ndcg@10": 0.06625422345438904,
+          "recall@10": 0.045454545454545456,
+          "observed-low-hit@10": 0.0
         }
       }
     },
     {
       "name": "案例 3",
       "kind": "改善",
+      "user_id": 11752,
+      "source_index": 3716,
       "history": {
         "liked": [
           "Not If I See You First",
@@ -3389,6 +3557,78 @@
             "low": false,
             "evidence": "Loved this book. I'm just enjoying this whole world and these stories so much. There were so many brilliant and creative bits in this book that just really really made me appreciate Meyer as an author and a genius. I'm so excited to start Cress soon (and for m"
           }
+        ],
+        "Graph+Text-L2": [
+          {
+            "id": 1683,
+            "title": "Pivot Point (Pivot Point, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "4 - 4.5 stars...um wow. This book went from light-hearted to heavy/actionactionactionaction and the main character's life went from pretty awesome to complete SHIT in like 2 short chapters....The book was kind of slow at first and it didn't really go anywhere "
+          },
+          {
+            "id": 4244,
+            "title": "Siege and Storm (The Grisha, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "3.5 Stars. I did enjoy this one slightly more than the first one. I thought it introduced a lot of great new characters and did a much better just showing instead of telling (which was my biggest problem with the first one). While I really enjoyed the first 10"
+          },
+          {
+            "id": 8644,
+            "title": "Since You've Been Gone",
+            "relevant": true,
+            "low": false,
+            "evidence": "4.5 stars. This book was so close to being five stars for me but I really didn't like the ending. I thought it was way too rushed and we didn't get closure with as many characters as I would have liked without there being a sequel. But I really did love this b"
+          },
+          {
+            "id": 2915,
+            "title": "These Broken Stars (Starbound, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Wow. I am speechless. This story was so unique and such a breath of fresh air. From the description you think this is going to be like Titanic in space, but it is the farthest thing from that. Lilac LaRoux, the daughter of the richest man in the galaxy and Tar"
+          },
+          {
+            "id": 5750,
+            "title": "A Court of Thorns and Roses (A Court of Thorns and Roses, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "This was a mix between Throne of Glass and Game of Thrones. This book was a huge hit! I couldn't not read it, it was a really cool concept on this whole fae fantasy genre. So in this world, the humans and fae share the land, but there's a magical wall dividing"
+          },
+          {
+            "id": 3001,
+            "title": "Scarlet (The Lunar Chronicles, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Loved this book. I'm just enjoying this whole world and these stories so much. There were so many brilliant and creative bits in this book that just really really made me appreciate Meyer as an author and a genius. I'm so excited to start Cress soon (and for m"
+          },
+          {
+            "id": 6531,
+            "title": "Crown of Midnight (Throne of Glass, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Whew, what a ride. I really enjoyed this book much more than the first. It's very reminiscent of the novellas (which I absolutely LOVED) so that's a plus. Honestly, Chaol annoyed the shit out of me, especially at the end. (view spoiler)[ I seriously can't tell"
+          },
+          {
+            "id": 112,
+            "title": "Shadow and Bone (The Grisha, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I think I went into this book with too high of expectations, from recommendations and from reading the incredible Six of Crows. And I did enjoy this book and I think this series is going promising places, but there are definitely some obvious ways that Bardugo"
+          },
+          {
+            "id": 4279,
+            "title": "Into the Still Blue (Under the Never Sky, #3)",
+            "relevant": false,
+            "low": false,
+            "evidence": "A great finish to a great series! Definitely a series to have a hard copy of and read over and over again."
+          },
+          {
+            "id": 1023,
+            "title": "Cinder (The Lunar Chronicles, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I'm giving this 4 stars when it could be 5 only because I figured out the major plot reveal VERY early on. But I loved this book and I can't wait to get the next one!"
+          }
         ]
       },
       "metrics": {
@@ -3461,12 +3701,19 @@
           "ndcg@10": 0.18457569677956817,
           "recall@10": 0.5,
           "observed-low-hit@10": 0.0
+        },
+        "Graph+Text-L2": {
+          "ndcg@10": 0.3065735963827292,
+          "recall@10": 0.5,
+          "observed-low-hit@10": 0.0
         }
       }
     },
     {
       "name": "案例 4",
       "kind": "改善",
+      "user_id": 16212,
+      "source_index": 5102,
       "history": {
         "liked": [
           "Aunt Dimity's Death (An Aunt Dimity Mystery, #1)",
@@ -4490,6 +4737,78 @@
             "low": false,
             "evidence": "I liked this one a bit less than the previous volume. I think it might have been the journalists bit, it felt slightly out of place and unnecessary. Volume 4 here I come!"
           }
+        ],
+        "Graph+Text-L2": [
+          {
+            "id": 12764,
+            "title": "Rat Queens, Vol. 2: The Far Reaching Tentacles of N'rygoth",
+            "relevant": false,
+            "low": false,
+            "evidence": "At first I wasn't as interested as I was with the first volume, but then the horror and gore started, as well as the reality distorting insanity and I was totally engrossed."
+          },
+          {
+            "id": 4718,
+            "title": "NOS4A2",
+            "relevant": false,
+            "low": false,
+            "evidence": "Man did I love this book. Super creative, creepy, emotionally powerful, full of rich characters and awesome plot twists."
+          },
+          {
+            "id": 20306,
+            "title": "The Thirteenth Tale",
+            "relevant": false,
+            "low": false,
+            "evidence": "I just re-read this book for book group. It was just as intriguing as the first time, and it grabbed me just as quickly. \n This is the kind of mystery that I like. It's not law-enforcement, or blood and guts. It's just mysterious. \n There is a flavor of Bronte"
+          },
+          {
+            "id": 6674,
+            "title": "The Girl with All the Gifts",
+            "relevant": false,
+            "low": false,
+            "evidence": "The first act of this is really good and the very end packs a wallop. Unfortunately the other 2/3 is a dull, generic chore that totally squanders the potential of the strong beginning. A book that teases you with greatness only to feed you 200+ pages of bland,"
+          },
+          {
+            "id": 4609,
+            "title": "Saga, Vol. 1 (Saga, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I was excited about this to begin with, but a bit unsure about the married couple with baby as main characters. Disregard all your very natural bias against the heterosexual marriage institution for this! For one thing, these two are having an interspecies rom"
+          },
+          {
+            "id": 7369,
+            "title": "Hyperbole and a Half: Unfortunate Situations, Flawed Coping Mechanisms, Mayhem, and Other Things That Happened",
+            "relevant": false,
+            "low": false,
+            "evidence": "Only one other book has made me laugh as loudly or as hard as this one. That was Bucket of Face, and though I've read other comedic works since then, none had the power to make me cry laughing. What about this collection of revised blog entries (as in hyperbol"
+          },
+          {
+            "id": 16627,
+            "title": "The Hunger Games (The Hunger Games, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "A page turner. Since I hate reality TV I valued the parody of it. Some good character development."
+          },
+          {
+            "id": 11180,
+            "title": "Lock In (Lock In, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Audiobook read by Wil Wheaton. \n Lock In is a solid book that has some good action, a bit of mystery, and a solid dose of politics thrown in. The story moves at a rapid pace and Scalzi clearly put some thought into the implications of the world he created. Som"
+          },
+          {
+            "id": 10968,
+            "title": "Ms. Marvel, Vol. 1: No Normal",
+            "relevant": false,
+            "low": false,
+            "evidence": "This was a fun start to the reboot and I'm looking forward to upcoming volumes. \n WHAT I LOVED: \n - Pakistani American Muslim heroine! Can we get a hell yes for diversity? \n - plethora of side characters that I'm looking forward to getting developed more in th"
+          },
+          {
+            "id": 8202,
+            "title": "The Martian",
+            "relevant": false,
+            "low": false,
+            "evidence": "A bunch of science and math jargon that I didn't comprehend but I enjoyed this book. It was slow at first then picked up. The humor is sarcastic and dry, so it's great and funny. My favorite parts were all then povs other than Mark's (what can I say? His are t"
+          }
         ]
       },
       "metrics": {
@@ -4562,12 +4881,19 @@
           "ndcg@10": 0.18154179253735267,
           "recall@10": 0.3333333333333333,
           "observed-low-hit@10": 0.0
+        },
+        "Graph+Text-L2": {
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "observed-low-hit@10": 0.0
         }
       }
     },
     {
       "name": "案例 5",
       "kind": "变差",
+      "user_id": 6553,
+      "source_index": 2068,
       "history": {
         "liked": [
           "The Winner's Kiss (The Winner's Trilogy, #3)",
@@ -5591,6 +5917,78 @@
             "low": false,
             "evidence": "Jeeze, this book was one heck of a ride. 4 stars because there were parts that just seemed to drag along."
           }
+        ],
+        "Graph+Text-L2": [
+          {
+            "id": 5782,
+            "title": "The 5th Wave (The 5th Wave, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "3.5 stars Wow! That ending! Makes it want to smack someone with the book! Talk about a cliff-hanger...This book was good. At first I was a bit confused about the changing povs but you get used to it pretty soon. This book made me so confused and then made me h"
+          },
+          {
+            "id": 308,
+            "title": "Shatter Me (Shatter Me, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "This first book in the sci fi/dystopian series was not all that I was expecting, and I left it feeling a little disappointed. \n Also, although I wasn't \"spoiled\" for anything in the book, it is a well known fact that the fandom hates Adam and loves Warner. So,"
+          },
+          {
+            "id": 3001,
+            "title": "Scarlet (The Lunar Chronicles, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Loved this book. I'm just enjoying this whole world and these stories so much. There were so many brilliant and creative bits in this book that just really really made me appreciate Meyer as an author and a genius. I'm so excited to start Cress soon (and for m"
+          },
+          {
+            "id": 3003,
+            "title": "Winter (The Lunar Chronicles, #4)",
+            "relevant": false,
+            "low": false,
+            "evidence": "This was the perfect ending to an amazing series. Not much else I can say but that."
+          },
+          {
+            "id": 5617,
+            "title": "Fangirl",
+            "relevant": false,
+            "low": false,
+            "evidence": "This is a very sweet and perceptive coming of age novel. I really enjoyed it and it gave me the warm and fuzzies in a major way."
+          },
+          {
+            "id": 25036,
+            "title": "Grave Mercy (His Fair Assassin, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "So this was awesome. Great characters, delightfully twisty plot full of court intrigue and scandal and assassinations aplenty, beautiful writing, excellent atmosphere and world building. The romance was even good. A+ all around, so glad I read this."
+          },
+          {
+            "id": 21489,
+            "title": "Clockwork Princess (The Infernal Devices, #3)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I'm currently reading Clockwork Angel and I'm liking it it is very different from the Mortal Instruments and Clockwork Princess is almost coming so I better finish the first two books (probably might borrow the second book from my friend I am also borrowing th"
+          },
+          {
+            "id": 4285,
+            "title": "Champion (Legend, #3)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Another end of a great series. A great way to end the series, too. ;_______; Everything was properly sequenced and I never get tired of Marie's alternate POVs unlike other books where it feels like there's only one narrator speaking even if there is two. \n ((A"
+          },
+          {
+            "id": 3002,
+            "title": "Cress (The Lunar Chronicles, #3)",
+            "relevant": false,
+            "low": false,
+            "evidence": "My favorite installment so far! I'm so bad at writing reviews for later books in series but this book was amazing. It had me on the edge of my seat from start to finish and I've grown so attached to all of these characters. I'm so excited to read winter but at"
+          },
+          {
+            "id": 2401,
+            "title": "Days of Blood & Starlight (Daughter of Smoke & Bone, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Jeeze, this book was one heck of a ride. 4 stars because there were parts that just seemed to drag along."
+          }
         ]
       },
       "metrics": {
@@ -5663,12 +6061,19 @@
           "ndcg@10": 0.1480409554829326,
           "recall@10": 0.3333333333333333,
           "observed-low-hit@10": 0.0
+        },
+        "Graph+Text-L2": {
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "observed-low-hit@10": 0.0
         }
       }
     },
     {
       "name": "案例 6",
       "kind": "变差",
+      "user_id": 6836,
+      "source_index": 2160,
       "history": {
         "liked": [
           "The Girl on the Train",
@@ -6692,6 +7097,78 @@
             "low": false,
             "evidence": "This book didn't disappoint me at all. It was honestly really interesting to read from Levanna's point of view. Some \"in between books\" aren't necessarily \"required\" to read to understand things in the next book but this book explains and fills in parts from p"
           }
+        ],
+        "Graph+Text-L2": [
+          {
+            "id": 16892,
+            "title": "The Lightning Thief (Percy Jackson and the Olympians, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "4/5th&up. I really love this book; action, humor, prophecies and Greek mythology come to life- what more could you ask for? It's a fast read that's a sure fire recommendation for even reluctant reading boys. It's also the first in a series of five, so there's "
+          },
+          {
+            "id": 4030,
+            "title": "Harry Potter and the Deathly Hallows (Harry Potter, #7)",
+            "relevant": true,
+            "low": false,
+            "evidence": "First of all, Im in love with these books since I was 12 years old, and I got my first book for Christmas. I was hooked then, and I am still now, several years, books, movies and theme parks later. Once piece of me will always dream about this magical world, a"
+          },
+          {
+            "id": 20823,
+            "title": "Harry Potter and the Prisoner of Azkaban (Harry Potter, #3)",
+            "relevant": false,
+            "low": false,
+            "evidence": "This one definitely wasn't as good as the second one. Not much happened, really."
+          },
+          {
+            "id": 12034,
+            "title": "Fairest (The Lunar Chronicles, #3.5)",
+            "relevant": true,
+            "low": false,
+            "evidence": "This book didn't disappoint me at all. It was honestly really interesting to read from Levanna's point of view. Some \"in between books\" aren't necessarily \"required\" to read to understand things in the next book but this book explains and fills in parts from p"
+          },
+          {
+            "id": 21506,
+            "title": "Catching Fire (The Hunger Games, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I had read that it was merely a repeat of The Hunger Games, but decided to read it anyway. And I am glad I did. The revolutionary potential of Katniss' actions has been noted and promoted a new level of oversight and punishment. It read equally as well as the "
+          },
+          {
+            "id": 4924,
+            "title": "The Ocean at the End of the Lane",
+            "relevant": false,
+            "low": false,
+            "evidence": "This short novel evokes a sense of melancholy, nostalgia and reflectiveness in its reader, punctuated with some moments of horror. The success of this book is in its vivid imagery and successful creation of mood and atmosphere. This really is like a fairy tale"
+          },
+          {
+            "id": 20614,
+            "title": "The Help",
+            "relevant": false,
+            "low": false,
+            "evidence": "The plot a page turner. The maids reflect the Mammy stereotype. I would like to see the story written by one of the maids. I recommend Maid in the USA by Mary Romano as a corrective. It is an ethnography about real live maids along with research about labor la"
+          },
+          {
+            "id": 24807,
+            "title": "The Night Circus",
+            "relevant": false,
+            "low": false,
+            "evidence": "I seem to be giving a lot of books 5 stars these days. I must be getting good at picking them out. \n Or perhaps the same magic that ran the circus in this book is transcending dimensions, and I too am enchanted. \n Regardless of if I am spellbound or not, this "
+          },
+          {
+            "id": 5307,
+            "title": "Harry Potter and the Chamber of Secrets (Harry Potter, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "This was much better than the first one."
+          },
+          {
+            "id": 1592,
+            "title": "The Fault in Our Stars",
+            "relevant": false,
+            "low": false,
+            "evidence": "Beautiful and painful. And funny. A must-read. You won't be sorry."
+          }
         ]
       },
       "metrics": {
@@ -6764,12 +7241,19 @@
           "ndcg@10": 0.25190132085971084,
           "recall@10": 0.5,
           "observed-low-hit@10": 0.0
+        },
+        "Graph+Text-L2": {
+          "ndcg@10": 0.4144299250118475,
+          "recall@10": 0.5,
+          "observed-low-hit@10": 0.0
         }
       }
     },
     {
       "name": "案例 7",
       "kind": "变差",
+      "user_id": 11802,
+      "source_index": 3725,
       "history": {
         "liked": [
           "Onyx (Lux, #2)",
@@ -7793,6 +8277,78 @@
             "low": false,
             "evidence": "8th&up \n Yes, this book is basically a point-by-point copy of Twilight's formula (with a dash of Roswell High thrown in for variety), but what can I say? It's a formula that really works. The author still manages to create a fresh, funny, sweet and spicy story"
           }
+        ],
+        "Graph+Text-L2": [
+          {
+            "id": 1683,
+            "title": "Pivot Point (Pivot Point, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "4 - 4.5 stars...um wow. This book went from light-hearted to heavy/actionactionactionaction and the main character's life went from pretty awesome to complete SHIT in like 2 short chapters....The book was kind of slow at first and it didn't really go anywhere "
+          },
+          {
+            "id": 367,
+            "title": "The Selection (The Selection, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I have a lot of mixed feelings about this series! At times I really like it, and it completely sucks you in when you are reading it, and then other times when I sit back and think about it there's a lot that I would change or write differently. I have a love-h"
+          },
+          {
+            "id": 2915,
+            "title": "These Broken Stars (Starbound, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Wow. I am speechless. This story was so unique and such a breath of fresh air. From the description you think this is going to be like Titanic in space, but it is the farthest thing from that. Lilac LaRoux, the daughter of the richest man in the galaxy and Tar"
+          },
+          {
+            "id": 308,
+            "title": "Shatter Me (Shatter Me, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "This first book in the sci fi/dystopian series was not all that I was expecting, and I left it feeling a little disappointed. \n Also, although I wasn't \"spoiled\" for anything in the book, it is a well known fact that the fandom hates Adam and loves Warner. So,"
+          },
+          {
+            "id": 25190,
+            "title": "Half-Blood (Covenant, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Really liked this book and while I see the similarities to Vampire Academy I feel like VA had more charm. Still, this book was kind of predictable but I really liked it."
+          },
+          {
+            "id": 2857,
+            "title": "Unravel Me (Shatter Me, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "After being a little apprehensive after being disappointed with Shatter Me, this book really turned everything around for me. I was pleasantly surprised. \n WHAT I LIKED: \n -The writing continued to be beautiful. \n -Juliette. We get to see more of her character"
+          },
+          {
+            "id": 3197,
+            "title": "Slammed (Slammed, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Broke my heart once when I first read Slammed. \n Broke my heart again when I read it a second time. \n Broke my heart a third time reading through its pages knowing what's coming. \n Broke my heart a fourth times knowing I couldn't stop the trainwreck that was a"
+          },
+          {
+            "id": 23532,
+            "title": "Throne of Glass (Throne of Glass, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Was disappointed in this book. Like many others have already said, the way Maas describes Celeana it seems like she's ass kicking, kinda-cold heartedish BAMF. But the Celeana we read isn't that, sure she has her moments but for the most part it's HUGE telling-"
+          },
+          {
+            "id": 1553,
+            "title": "Sweet Evil (Sweet, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "The first 30% of this book is awful. I wondered if it was the character showing naivety at one point but it was poor writing. There's lots of stuff that doesn't make sense - for example, the bizarre relationship between Anna and her adopted mother which border"
+          },
+          {
+            "id": 3054,
+            "title": "Through the Ever Night (Under the Never Sky, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I was wondering how, after the first book's perfect blend of romance and sci-fi adventure, this book would measure up. I pictured the same song and dance; Aria and Peregrine longing for one another as they travelled about the land, all the while trying to find"
+          }
         ]
       },
       "metrics": {
@@ -7865,12 +8421,19 @@
           "ndcg@10": 0.0,
           "recall@10": 0.0,
           "observed-low-hit@10": 0.0
+        },
+        "Graph+Text-L2": {
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "observed-low-hit@10": 0.0
         }
       }
     },
     {
       "name": "案例 8",
       "kind": "变差",
+      "user_id": 16077,
+      "source_index": 5056,
       "history": {
         "liked": [
           "All the Rage",
@@ -8892,6 +9455,78 @@
             "low": false,
             "evidence": "I think I went into this book with too high of expectations, from recommendations and from reading the incredible Six of Crows. And I did enjoy this book and I think this series is going promising places, but there are definitely some obvious ways that Bardugo"
           }
+        ],
+        "Graph+Text-L2": [
+          {
+            "id": 5617,
+            "title": "Fangirl",
+            "relevant": false,
+            "low": false,
+            "evidence": "This is a very sweet and perceptive coming of age novel. I really enjoyed it and it gave me the warm and fuzzies in a major way."
+          },
+          {
+            "id": 22521,
+            "title": "Anna and the French Kiss (Anna and the French Kiss, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "It was cute, fun to read. This book just proves that you just can't wait and stand by. You have to climb the stairs (lol) and make the first move. If not, nothing is ever going to happen."
+          },
+          {
+            "id": 891,
+            "title": "Second Chance Summer",
+            "relevant": false,
+            "low": false,
+            "evidence": "All of Morgan Matson's books have a special place in my heart, and this one is no exception. SYBG and TUE were both fairly lighthearted, but this one and A&R were a little heavier while still fun summer reads. The sad parts of this book were balanced with fun,"
+          },
+          {
+            "id": 24128,
+            "title": "Where She Went (If I Stay, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I was expecting this to be a nice little contemporary to hold me over while I was in between books but it was so much more than that. I've read If I Stay, Just One Day, and Just One Year, and this was completely my favorite Gale Foreman book. It just felt so r"
+          },
+          {
+            "id": 2915,
+            "title": "These Broken Stars (Starbound, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Wow. I am speechless. This story was so unique and such a breath of fresh air. From the description you think this is going to be like Titanic in space, but it is the farthest thing from that. Lilac LaRoux, the daughter of the richest man in the galaxy and Tar"
+          },
+          {
+            "id": 8873,
+            "title": "On the Fence",
+            "relevant": true,
+            "low": false,
+            "evidence": "On the Fence is an easy to read and cute book. I couldn't relate to the main character as much as I did to Gia or even Caymen a bit, but because she was so different from me, she intriguing I really liked Charlie. At first I wasn't sure but then as the book we"
+          },
+          {
+            "id": 112,
+            "title": "Shadow and Bone (The Grisha, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I think I went into this book with too high of expectations, from recommendations and from reading the incredible Six of Crows. And I did enjoy this book and I think this series is going promising places, but there are definitely some obvious ways that Bardugo"
+          },
+          {
+            "id": 2857,
+            "title": "Unravel Me (Shatter Me, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "After being a little apprehensive after being disappointed with Shatter Me, this book really turned everything around for me. I was pleasantly surprised. \n WHAT I LIKED: \n -The writing continued to be beautiful. \n -Juliette. We get to see more of her character"
+          },
+          {
+            "id": 9812,
+            "title": "The Wrath and the Dawn (The Wrath and the Dawn, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I think I might have enjoyed this book even more the second time around. I'm even more excited for The Rose and the Dagger to come out on Tuesday now, and I didn't think that was possible."
+          },
+          {
+            "id": 1023,
+            "title": "Cinder (The Lunar Chronicles, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I'm giving this 4 stars when it could be 5 only because I figured out the major plot reveal VERY early on. But I loved this book and I can't wait to get the next one!"
+          }
         ]
       },
       "metrics": {
@@ -8964,12 +9599,19 @@
           "ndcg@10": 0.3562071871080222,
           "recall@10": 1.0,
           "observed-low-hit@10": 0.0
+        },
+        "Graph+Text-L2": {
+          "ndcg@10": 0.3562071871080222,
+          "recall@10": 1.0,
+          "observed-low-hit@10": 0.0
         }
       }
     },
     {
       "name": "案例 9",
       "kind": "持平",
+      "user_id": 3407,
+      "source_index": 1070,
       "history": {
         "liked": [
           "Trouble Is a Friend of Mine (Trouble, #1)",
@@ -9991,6 +10633,78 @@
             "low": false,
             "evidence": "This series continues to just make me smile. the characters feel like old friends every time I pick up a book in this series. This time the book touched on some darker topics, but even then, they were done well and dealt with Precious' deft touch. I look forwa"
           }
+        ],
+        "Graph+Text-L2": [
+          {
+            "id": 24807,
+            "title": "The Night Circus",
+            "relevant": false,
+            "low": false,
+            "evidence": "I seem to be giving a lot of books 5 stars these days. I must be getting good at picking them out. \n Or perhaps the same magic that ran the circus in this book is transcending dimensions, and I too am enchanted. \n Regardless of if I am spellbound or not, this "
+          },
+          {
+            "id": 8558,
+            "title": "All the Light We Cannot See",
+            "relevant": false,
+            "low": false,
+            "evidence": "Haunting, beautifully written. I did not mind the time jump aspect to the story, and I enjoyed the depth of the characters. I will say it took me a little while to really feel invested in the story, and I was wary of my ability to sink into another holocaust s"
+          },
+          {
+            "id": 8387,
+            "title": "The Invention of Wings",
+            "relevant": false,
+            "low": false,
+            "evidence": "Beautiful and important book. Recommend anyone to read. Touches on so many important battles we take for granted. Drags a bit in the middle, but otherwise pretty perfect."
+          },
+          {
+            "id": 10794,
+            "title": "The Handsome Man's Deluxe Café (No. 1 Ladies' Detective Agency, #15)",
+            "relevant": false,
+            "low": false,
+            "evidence": "This series continues to just make me smile. the characters feel like old friends every time I pick up a book in this series. This time the book touched on some darker topics, but even then, they were done well and dealt with Precious' deft touch. I look forwa"
+          },
+          {
+            "id": 15580,
+            "title": "Eligible (The Austen Project, #4)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I really liked this book for the first three quarters of it. The writing is smart, the characters are interesting and the revised P & P story is fun. But I was disappointed at the end. Liz Bennett was just too helpful (ie) liked to tell her family what to do. "
+          },
+          {
+            "id": 4956,
+            "title": "Life After Life",
+            "relevant": false,
+            "low": false,
+            "evidence": "This book was a delight for me from cover to cover, so I'm surprised to see so many negative reviews of it here. I guess, like Jonathan Strange and Mr Norrell before it, it's too speculative for the literary set and too literary for the fantasy and science fic"
+          },
+          {
+            "id": 6057,
+            "title": "The Cuckoo's Calling (Cormoran Strike, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "This pseudonymous mystery from J.K. Rowling is written in a hard-boiled style, with the seemingly unemotional private eye Cormoran Strike who takes life as it comes and doesn't seem to be surprised at anything. His assistant Robin is the perfect foil for his s"
+          },
+          {
+            "id": 4924,
+            "title": "The Ocean at the End of the Lane",
+            "relevant": false,
+            "low": false,
+            "evidence": "This short novel evokes a sense of melancholy, nostalgia and reflectiveness in its reader, punctuated with some moments of horror. The success of this book is in its vivid imagery and successful creation of mood and atmosphere. This really is like a fairy tale"
+          },
+          {
+            "id": 16057,
+            "title": "Die Like an Eagle (Meg Langslow, #20)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I love this series! It makes me laugh, but also think, too. It also makes me want to visit Caerphilly and meet these fun characters!"
+          },
+          {
+            "id": 20306,
+            "title": "The Thirteenth Tale",
+            "relevant": false,
+            "low": false,
+            "evidence": "I just re-read this book for book group. It was just as intriguing as the first time, and it grabbed me just as quickly. \n This is the kind of mystery that I like. It's not law-enforcement, or blood and guts. It's just mysterious. \n There is a flavor of Bronte"
+          }
         ]
       },
       "metrics": {
@@ -10063,12 +10777,19 @@
           "ndcg@10": 0.0,
           "recall@10": 0.0,
           "observed-low-hit@10": 0.0
+        },
+        "Graph+Text-L2": {
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "observed-low-hit@10": 0.0
         }
       }
     },
     {
       "name": "案例 10",
       "kind": "持平",
+      "user_id": 12432,
+      "source_index": 3935,
       "history": {
         "liked": [
           "Wake (Wake, #1)",
@@ -11087,6 +11808,78 @@
             "low": false,
             "evidence": "Beautiful and painful. And funny. A must-read. You won't be sorry."
           }
+        ],
+        "Graph+Text-L2": [
+          {
+            "id": 21489,
+            "title": "Clockwork Princess (The Infernal Devices, #3)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I'm currently reading Clockwork Angel and I'm liking it it is very different from the Mortal Instruments and Clockwork Princess is almost coming so I better finish the first two books (probably might borrow the second book from my friend I am also borrowing th"
+          },
+          {
+            "id": 367,
+            "title": "The Selection (The Selection, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I have a lot of mixed feelings about this series! At times I really like it, and it completely sucks you in when you are reading it, and then other times when I sit back and think about it there's a lot that I would change or write differently. I have a love-h"
+          },
+          {
+            "id": 24451,
+            "title": "City of Lost Souls (The Mortal Instruments, #5)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I would probably rate this book 3 stars. Okay, so let's start this review; first off, I loved how the author was able to have several different sub-plots going on at once with all the different characters and not have it all end up in confusion. She pulled it "
+          },
+          {
+            "id": 308,
+            "title": "Shatter Me (Shatter Me, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "This first book in the sci fi/dystopian series was not all that I was expecting, and I left it feeling a little disappointed. \n Also, although I wasn't \"spoiled\" for anything in the book, it is a well known fact that the fandom hates Adam and loves Warner. So,"
+          },
+          {
+            "id": 2996,
+            "title": "Ignite Me (Shatter Me, #3)",
+            "relevant": false,
+            "low": false,
+            "evidence": "** spoiler alert ** \n I was SO pleased with this book. I read it almost all in one sitting, and stayed up until 4am to finish it. \n WHAT I LIKED: \n -The good writing continued. \n -Juliette. FINALLY! She finally became the character that I craved for in the fir"
+          },
+          {
+            "id": 10,
+            "title": "Clockwork Prince (The Infernal Devices, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "And then all of a sudden im for team will. \n 4.5/5 bc. I wanted more fight scenes :O jem djjqjjujnfhe but will is so s weet omg"
+          },
+          {
+            "id": 15292,
+            "title": "City of Bones (The Mortal Instruments, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "This is a good YA series in my opinion. It has its faults, but I really enjoyed it (specially the other books in the saga) and I liked the characters. They can be annoying at sometimes, and there where definitively times when I tough about burning the book, bu"
+          },
+          {
+            "id": 22348,
+            "title": "City of Fallen Angels (The Mortal Instruments, #4)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Okay. The one thing preventing these books from being excellent? \n The main characters. \n Clary and Jace are a little one note. What are they thinking about? Each other. Usually in unbelievably specific detail. What's the first thing everyone else notices abou"
+          },
+          {
+            "id": 5201,
+            "title": "City of Ashes (The Mortal Instruments, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "3.5 stars, 8th&up \n Enjoyable series, & I'm hooked enough to be in it at least until this sibling nonsense is resolved. \n Please tell me it's nonsense, otherwise...(shudder)"
+          },
+          {
+            "id": 6531,
+            "title": "Crown of Midnight (Throne of Glass, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Whew, what a ride. I really enjoyed this book much more than the first. It's very reminiscent of the novellas (which I absolutely LOVED) so that's a plus. Honestly, Chaol annoyed the shit out of me, especially at the end. (view spoiler)[ I seriously can't tell"
+          }
         ]
       },
       "metrics": {
@@ -11159,12 +11952,19 @@
           "ndcg@10": 0.0,
           "recall@10": 0.0,
           "observed-low-hit@10": 0.0
+        },
+        "Graph+Text-L2": {
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "observed-low-hit@10": 0.0
         }
       }
     },
     {
       "name": "案例 11",
       "kind": "持平",
+      "user_id": 13758,
+      "source_index": 4342,
       "history": {
         "liked": [
           "Hammers on Bone (Persons Non Grata, #1)",
@@ -12186,6 +12986,78 @@
             "low": false,
             "evidence": "Nathaniel is obsessed with familial duty. He has embraced the role of the \"Heir\". \n But when he marries Violet that all changes. \n Violet has been oppressed and miserable. She views marriage as an escape from that horror. \n Both grow after they learn a great d"
           }
+        ],
+        "Graph+Text-L2": [
+          {
+            "id": 4419,
+            "title": "A Feast for Crows (A Song of Ice and Fire, #4)",
+            "relevant": false,
+            "low": false,
+            "evidence": "It's not so much that stuff happens in this book (because plenty does, but in comparison to the preceding books... not as much,) but that stuff is being set up to happen. Cersei's foolishness with the Faith will reverberate through the rest of the series, and "
+          },
+          {
+            "id": 17932,
+            "title": "Perv (Filth, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I thought I wouldn't like it, but I had so much fun reading Perv! Now I can't WAIT to read Duke's book."
+          },
+          {
+            "id": 6093,
+            "title": "Dangerous Curves Ahead (Perfect Fit, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "It's hard for me to find a romance novel that really makes me happy. And part of that is because romance writers seem to think that the more drama you can squeeze into a 300 page book, the better. I disagree. When every chapter has some new reason for the coup"
+          },
+          {
+            "id": 15279,
+            "title": "Of Sorrow and Such",
+            "relevant": false,
+            "low": false,
+            "evidence": "This is an absolutely amazing novella. The length is perfect - whilst I would have enjoyed a full novel about Patience, our leading protagonist, I really loved the snapshot into her life (and the dangers she faces for being born a witch) which Of Sorrow and Su"
+          },
+          {
+            "id": 160,
+            "title": "Reveal Me (Unveiled, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "3.5 \n Very Very short story. I think it was around 50 pages. If you are looking for a hot sexy read with two long lost lovers, this is for you. Its extreemely fast paced, but that is to be expected from a short one. It has an actual story to it, even though I "
+          },
+          {
+            "id": 23191,
+            "title": "Cetaganda (Vorkosigan Saga, #9)",
+            "relevant": false,
+            "low": false,
+            "evidence": "A fast, but great one! Sets the young Lord up with an out-of-this-world love interest while advancing his skills as a tactician and detective. I can tell I'm going to get tired of his supernatural ability of outsmarting everyone else pretty fast though."
+          },
+          {
+            "id": 17473,
+            "title": "Offensive Behavior (Sidelined #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I wanted to like this book, but I had a hard time getting into it. For a book that was so very focused on the sex, it was odd how \"un-erotica\" I would consider this. It was not very graphic and I actually think this book would have done better by going deeper "
+          },
+          {
+            "id": 15468,
+            "title": "Penric's Demon (Penric and Desdemona, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I read Penric's Demon as part of my Hugo awards finalist reading marathon. \n Lois McMaster Bujold is an established well-known award winning author, and this latest work does not disappoint. While it is set on the world of the five gods, it can be fully enjoye"
+          },
+          {
+            "id": 1164,
+            "title": "Cherished (Delicious, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Stayed up till 4:40am to finish the book and was not disappointed! Really enjoyed both book but if I had to pick my favorite it would be the second one! For sure will be checking out more of Lauren Dane's books! :)"
+          },
+          {
+            "id": 23725,
+            "title": "Song for the Basilisk",
+            "relevant": false,
+            "low": false,
+            "evidence": "A boy hides in the ashes of the fireplace as a massacre of his family ends. Another child, burnt beyond recognition, lay in the room, but once the massacre was over, he was found by his family's men and sent far off, to Luly, where the bards teach, and given a"
+          }
         ]
       },
       "metrics": {
@@ -12258,12 +13130,19 @@
           "ndcg@10": 0.0,
           "recall@10": 0.0,
           "observed-low-hit@10": 0.0
+        },
+        "Graph+Text-L2": {
+          "ndcg@10": 0.0,
+          "recall@10": 0.0,
+          "observed-low-hit@10": 0.0
         }
       }
     },
     {
       "name": "案例 12",
       "kind": "持平",
+      "user_id": 16325,
+      "source_index": 5147,
       "history": {
         "liked": [
           "Pure (Covenant, #2)",
@@ -13287,6 +14166,78 @@
             "low": false,
             "evidence": "For more reviews, check out Keep Calm and Love Books \n I don't exactly know how I did it but I managed to read this whole book in about 4 hours... That is the BEST record time I have for reading a book. I'm pretty proud of myself and clearly this book lived up"
           }
+        ],
+        "Graph+Text-L2": [
+          {
+            "id": 23532,
+            "title": "Throne of Glass (Throne of Glass, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Was disappointed in this book. Like many others have already said, the way Maas describes Celeana it seems like she's ass kicking, kinda-cold heartedish BAMF. But the Celeana we read isn't that, sure she has her moments but for the most part it's HUGE telling-"
+          },
+          {
+            "id": 7150,
+            "title": "Snow Like Ashes (Snow Like Ashes, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Rating: 3 1/2 \n This book had many issues but there was plenty to love as well. I loved Meira and Sir, both as separate individuals but also their relationship with each other. The world building is really good and the story did hold my attention a majority of"
+          },
+          {
+            "id": 13384,
+            "title": "Six of Crows (Six of Crows, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "One of the best stories I've ever read."
+          },
+          {
+            "id": 10617,
+            "title": "Heir of Fire (Throne of Glass, #3)",
+            "relevant": true,
+            "low": false,
+            "evidence": "Okay so, shit didn't go down until the very end of the book. I did enjoy reading the book but I have to admit that not much happened. Honestly, the witch, Manon's, point of view felt boring and pointless to me. Seriously, I didn't care about her and no doubt s"
+          },
+          {
+            "id": 3001,
+            "title": "Scarlet (The Lunar Chronicles, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "Loved this book. I'm just enjoying this whole world and these stories so much. There were so many brilliant and creative bits in this book that just really really made me appreciate Meyer as an author and a genius. I'm so excited to start Cress soon (and for m"
+          },
+          {
+            "id": 3002,
+            "title": "Cress (The Lunar Chronicles, #3)",
+            "relevant": false,
+            "low": false,
+            "evidence": "My favorite installment so far! I'm so bad at writing reviews for later books in series but this book was amazing. It had me on the edge of my seat from start to finish and I've grown so attached to all of these characters. I'm so excited to read winter but at"
+          },
+          {
+            "id": 7046,
+            "title": "The Dream Thieves (The Raven Cycle, #2)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I remember discovering this book a year ago and felt dubious about it because I didn't really like Maggie Stiefvater's Shiver . Unexpectedly, I actually liked The Raven Boys . I was captivated by the story of each one of the boys and Blue and my vocabulary exp"
+          },
+          {
+            "id": 1023,
+            "title": "Cinder (The Lunar Chronicles, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I'm giving this 4 stars when it could be 5 only because I figured out the major plot reveal VERY early on. But I loved this book and I can't wait to get the next one!"
+          },
+          {
+            "id": 10556,
+            "title": "An Ember in the Ashes (An Ember in the Ashes, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "I was so fucking afraid I wouldn't enjoy this book, I've read mixed reviews on this one and with all the hype around it I didn't want to end up disappointed. Let's say I had huge expectations on this one before it even came out. \n And boy didn't I freaking lov"
+          },
+          {
+            "id": 5750,
+            "title": "A Court of Thorns and Roses (A Court of Thorns and Roses, #1)",
+            "relevant": false,
+            "low": false,
+            "evidence": "This was a mix between Throne of Glass and Game of Thrones. This book was a huge hit! I couldn't not read it, it was a really cool concept on this whole fae fantasy genre. So in this world, the humans and fae share the land, but there's a magical wall dividing"
+          }
         ]
       },
       "metrics": {
@@ -13359,6 +14310,11 @@
           "ndcg@10": 0.13886244387355454,
           "recall@10": 0.058823529411764705,
           "observed-low-hit@10": 0.0
+        },
+        "Graph+Text-L2": {
+          "ndcg@10": 0.09478836436955079,
+          "recall@10": 0.058823529411764705,
+          "observed-low-hit@10": 0.0
         }
       }
     }
@@ -13382,5 +14338,97 @@
     "selection_sha256": "5bf9d59d36d5b1e91366c6e60bb6de456eb2214e3bb215d06bff37277007f2b9"
   },
   "sampling": null,
-  "candidate_count_range": null
+  "candidate_count_range": null,
+  "l2": {
+    "model": "Graph+Text-L2",
+    "parent": "Graph-hybrid",
+    "users": 12,
+    "case_results": {
+      "Popularity": {
+        "ndcg@10": 0.0,
+        "recall@10": 0.0,
+        "observed-low-hit@10": 0.0
+      },
+      "ItemCF-positive": {
+        "ndcg@10": 0.14084404360382932,
+        "recall@10": 0.22049539512774805,
+        "observed-low-hit@10": 0.0
+      },
+      "Shared-B": {
+        "ndcg@10": 0.14866614648664586,
+        "recall@10": 0.19587418300653592,
+        "observed-low-hit@10": 0.0
+      },
+      "Shared-fusion": {
+        "ndcg@10": 0.16393687017668535,
+        "recall@10": 0.1996620617944147,
+        "observed-low-hit@10": 0.0
+      },
+      "lightgcn-neg-s2026": {
+        "ndcg@10": 0.059097831323069,
+        "recall@10": 0.05414438502673797,
+        "observed-low-hit@10": 0.0
+      },
+      "lightgcn-neg-s2027": {
+        "ndcg@10": 0.08290100379714653,
+        "recall@10": 0.08192216280451575,
+        "observed-low-hit@10": 0.0
+      },
+      "lightgcn-neg-s2028": {
+        "ndcg@10": 0.06372118499107784,
+        "recall@10": 0.057932263814616754,
+        "observed-low-hit@10": 0.0
+      },
+      "lightgcn-s2026": {
+        "ndcg@10": 0.05684826139359785,
+        "recall@10": 0.09896761734997028,
+        "observed-low-hit@10": 0.0
+      },
+      "lightgcn-s2027": {
+        "ndcg@10": 0.05643301129401022,
+        "recall@10": 0.09202317290552585,
+        "observed-low-hit@10": 0.0
+      },
+      "lightgcn-s2028": {
+        "ndcg@10": 0.05288735129586824,
+        "recall@10": 0.09202317290552585,
+        "observed-low-hit@10": 0.0
+      },
+      "mf-s2026": {
+        "ndcg@10": 0.023143740645592423,
+        "recall@10": 0.008689839572192513,
+        "observed-low-hit@10": 0.0
+      },
+      "Graph-aspect": {
+        "ndcg@10": 0.05288735129586824,
+        "recall@10": 0.09202317290552585,
+        "observed-low-hit@10": 0.0
+      },
+      "Graph-hybrid-no-aspect": {
+        "ndcg@10": 0.12563793349091115,
+        "recall@10": 0.251745395127748,
+        "observed-low-hit@10": 0.0
+      },
+      "Graph-hybrid": {
+        "ndcg@10": 0.12563793349091115,
+        "recall@10": 0.251745395127748,
+        "observed-low-hit@10": 0.0
+      },
+      "Graph+Text-L2": {
+        "ndcg@10": 0.10318777469387823,
+        "recall@10": 0.17535650623885915,
+        "observed-low-hit@10": 0.0
+      }
+    },
+    "provenance": {
+      "base": "StartLuxAI/StartLux-Decision-0.8B",
+      "base_sha256": "4305599c32928a093da9f0fb6266cbb3303e6082289662c01fba4b8d99d6d4b1",
+      "adapter_sha256": "73a4aefecc8436dbfa8426732eff51c4068bca73efd40c9efab89e579da41f55",
+      "data_sha256": "a3a85805c264e9f271ba5943872adacddeabe96a5db1337174fa12b2159c8c1e",
+      "topk": 30,
+      "ranking": "Batcher network; average both A/B orders; ties keep current order",
+      "inputs": "last 12 train ratings/titles + title and <=200 chars of one train review; no generated profiles",
+      "scope": "Existing fixed demo cases only, not the full-test L2 benchmark"
+    }
+  }
 }
