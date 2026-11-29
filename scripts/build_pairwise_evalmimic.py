@@ -62,8 +62,10 @@ def main() -> None:
         for u, b in zip(part["user"][keep], part["item"][keep]):
             future_pos.setdefault(int(u), set()).add(int(b))
 
-    item_prof = json.loads((OUTP / "item_profiles.json").read_text())
-    user_prof = json.loads((OUTP / "valid_v2_user_profiles.json").read_text())
+    item_prof = json.loads((OUTP / ("item_profiles_v3.json" if __import__("os").environ.get("PROFILES_V3") else "item_profiles.json")).read_text())
+    import os as _os
+    _upf = "valid_v2_user_profiles_v3.json" if _os.environ.get("PROFILES_V3") else "valid_v2_user_profiles.json"
+    user_prof = json.loads((OUTP / _upf).read_text())
     meta_title = {}
     for line in (PROC / "book_text.tsv").read_text(encoding="utf-8").splitlines():
         parts = line.split("\t")

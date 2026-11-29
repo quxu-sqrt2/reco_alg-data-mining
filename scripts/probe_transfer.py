@@ -68,8 +68,10 @@ def main() -> None:
         if len(parts) >= 2:
             meta_title[parts[0]] = parts[1]
     books = (PROC / "books.txt").read_text(encoding="utf-8").split()
-    item_prof = json.loads((OUTP / "item_profiles.json").read_text())
-    user_prof = json.loads((OUTP / "test_v2_user_profiles.json").read_text())
+    import os as _os
+    _sfx = "_v3" if _os.environ.get("PROFILES_V3") else ""
+    item_prof = json.loads((OUTP / f"item_profiles{_sfx}.json").read_text())
+    user_prof = json.loads((OUTP / f"test_v2_user_profiles{_sfx}.json").read_text())
 
     def opt_text(it):
         p = item_prof.get(str(int(it)))
