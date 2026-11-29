@@ -241,11 +241,15 @@ def main() -> None:
                 last[i] = last[j] = d
 
             def merge(lo, hi, step):
-                if hi - lo >= 2 * step:
+                # Batcher 奇偶归并：hi-lo == 2*step 时必须补 add(lo, lo+step)，
+                # 否则每组归并缺最后一次比较（位置 0 永不参与，n=30 缺 71 对）。
+                if hi - lo > 2 * step:
                     merge(lo, hi, 2 * step)
                     merge(lo + step, hi, 2 * step)
                     for i in range(lo + step, hi - step, 2 * step):
                         add(i, i + step)
+                else:
+                    add(lo, lo + step)
 
             def sortseg(lo, hi):
                 if hi - lo <= 1:

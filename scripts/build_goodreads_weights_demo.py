@@ -106,7 +106,7 @@ $('l2-base').value=localStorage.getItem('l2_base')||DATA.l2.base_url||('http://'
 $('l2-run').addEventListener('click',runL2);$('l2-test').addEventListener('click',testL2);}
 function batcherRounds(n){if(n<=1)return[];const N=2**Math.ceil(Math.log2(n));const last=new Array(N).fill(0);const rounds=[];
 function add(i,j){const d=Math.max(last[i],last[j])+1;while(rounds.length<d)rounds.push([]);rounds[d-1].push([i,j]);last[i]=last[j]=d;}
-function merge(lo,hi,step){if(hi-lo>=2*step){merge(lo,hi,2*step);merge(lo+step,hi,2*step);for(let i=lo+step;i<hi-step;i+=2*step)add(i,i+step);}}
+function merge(lo,hi,step){if(hi-lo>2*step){merge(lo,hi,2*step);merge(lo+step,hi,2*step);for(let i=lo+step;i<hi-step;i+=2*step)add(i,i+step);}else add(lo,lo+step);}
 function sortseg(lo,hi){if(hi-lo<=1)return;const mid=lo+((hi-lo)>>1);sortseg(lo,mid);sortseg(mid,hi);merge(lo,hi,1);}
 sortseg(0,N);return rounds.map(r=>r.filter(p=>p[0]<n&&p[1]<n)).filter(r=>r.length);}
 function ndcg10(perm,cand,npos){let dcg=0;for(let k=0;k<10&&k<perm.length;k++){if(cand[perm[k]].relevant)dcg+=1/Math.log2(k+2);}

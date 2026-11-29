@@ -21,13 +21,13 @@
   window.L2Sha1 = sha1;
   var RECO = window.RECO, CACHE = window.L2CACHE || {entries:{}, instructions: "Based on the reader's taste profile, which of these two books would the reader enjoy more? Choose the one they'd like better."};
 
-  // ---- PR #3 / catalog.html 同款排序网络（原流程，保留其"位置0不参与"的行为） ----
+  // ---- 修正版 Batcher 奇偶归并网络（已补回归并 base case 比较，位置 0 参与；0-1 原则验证通过） ----
   function batcherRounds(n){
     if(n<=1) return [];
     var N = Math.pow(2, Math.ceil(Math.log2(n)));
     var last = new Array(N).fill(0), rounds = [];
     function add(i,j){ var d=Math.max(last[i],last[j])+1; while(rounds.length<d) rounds.push([]); rounds[d-1].push([i,j]); last[i]=last[j]=d; }
-    function merge(lo,hi,step){ if(hi-lo>=2*step){ merge(lo,hi,2*step); merge(lo+step,hi,2*step); for(var i=lo+step;i<hi-step;i+=2*step) add(i,i+step);} }
+    function merge(lo,hi,step){ if(hi-lo>2*step){ merge(lo,hi,2*step); merge(lo+step,hi,2*step); for(var i=lo+step;i<hi-step;i+=2*step) add(i,i+step);} else { add(lo,lo+step);} }
     function sortseg(lo,hi){ if(hi-lo<=1) return; var mid=lo+((hi-lo)>>1); sortseg(lo,mid); sortseg(mid,hi); merge(lo,hi,1); }
     sortseg(0,N);
     return rounds.map(function(r){ return r.filter(function(p){return p[0]<n && p[1]<n;}); }).filter(function(r){ return r.length; });

@@ -1,13 +1,13 @@
 {
   "provenance": {
-    "input_sha256": "334e1992b712d9e0a40e62a6448ca9d58417be409b8eda80fff224539e11b2c2",
+    "input_sha256": "1cc35b47e0d98e8df6f665ac84ad32b17ffd0c9fbe6b8d9706159a0dd56dc7d3",
     "seed": 2026,
     "adapter_sha256": "73a4aefecc8436dbfa8426732eff51c4068bca73efd40c9efab89e579da41f55",
     "base_sha256": "4305599c32928a093da9f0fb6266cbb3303e6082289662c01fba4b8d99d6d4b1",
     "instructions": "Based on the reader's taste profile, which of these two books would the reader enjoy more? Choose the one they'd like better.",
     "scope": "12 fixed PR #3 v2 cases; not full-test evaluation",
     "source_pr_commit": "32376e9f4f03e9456e870f8948794afa0dd423a9",
-    "schedule": "PR #3 exact: 10 rounds, 107 comparisons/user; seeded random A/B, strict swap"
+    "schedule": "fixed Batcher: 15 rounds, 178 comparisons/user; seeded random A/B, strict swap"
   },
   "summary": {
     "0": {
@@ -16,22 +16,22 @@
       "observed-low-hit@10": 0.0
     },
     "3": {
-      "ndcg@10": 0.07213053507917538,
-      "recall@10": 0.11285650623885918,
+      "ndcg@10": 0.08330358690506993,
+      "recall@10": 0.09202317290552585,
       "observed-low-hit@10": 0.0,
-      "relative_ndcg_change_pct": 33.745992851544315
+      "relative_ndcg_change_pct": 54.46330637203501
     },
     "4": {
-      "ndcg@10": 0.04809642897118899,
-      "recall@10": 0.057300950683303625,
+      "ndcg@10": 0.09328805963041192,
+      "recall@10": 0.09202317290552585,
       "observed-low-hit@10": 0.0,
-      "relative_ndcg_change_pct": -10.818564727067715
+      "relative_ndcg_change_pct": 72.97673090554527
     },
     "10": {
-      "ndcg@10": 0.07385971368675269,
-      "recall@10": 0.08223781937017231,
+      "ndcg@10": 0.07068638382736,
+      "recall@10": 0.06108882947118241,
       "observed-low-hit@10": 0.0,
-      "relative_ndcg_change_pct": 36.95227309657814
+      "relative_ndcg_change_pct": 31.068216473068343
     }
   }
 }
