@@ -7,7 +7,7 @@
 </style></head><body><header><nav class="page-tabs" aria-label="选择实验协议"><a id="page-one" href="weights.html">一代 · 抽样推荐</a><a id="page-two" href="catalog.html">二代 · 全库推荐</a></nav><div class="hero"><div><div class="eyebrow" id="edition"></div><h1>书与你 · 图推荐实验室</h1><p id="intro"></p></div><div class="hero-result"><span>NDCG@10 相对提升</span><strong id="gain"></strong><small id="hero-comparison"></small></div></div></header>
 <div class="container"><div class="stats"><div class="stat"><span>本轮测试用户</span><strong id="users"></strong></div><div class="stat"><span>左侧总体 NDCG@10</span><strong id="left-stat"></strong></div><div class="stat"><span>右侧总体 NDCG@10</span><strong id="right-stat"></strong></div><div class="stat"><span>每位用户的候选范围</span><strong id="scope"></strong></div></div>
 <div class="workspace"><aside class="panel side"><h2>选择读者案例</h2><div id="cases"></div><p class="mini" id="case-sampling"></p></aside><main><section class="panel history"><div><h3>训练历史 · 喜欢的书</h3><div class="chips" id="likes"></div></div><div><h3>训练历史 · 不喜欢的书</h3><div class="chips" id="dislikes"></div></div></section>
-<p class="legend">绿色：测试期高评分命中　红色：测试期低评分命中　未标记：喜好未知</p><section class="panel" id="l2-panel" style="display:none;padding:14px 18px;margin-bottom:16px"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b>在线 L2 重排</b><label class="mini">API <input id="l2-base" size="26" placeholder="http://网关IP:18091"></label><label class="mini">Key <input id="l2-key" size="12" type="password"></label><button id="l2-test" class="case" style="width:auto;padding:6px 12px">测试连接</button><button id="l2-run" class="case" style="width:auto;padding:6px 12px">▶ 运行</button><span id="l2-status" class="mini"></span></div><div class="mini" id="l2-note" style="margin-top:6px"></div></section><div class="compare"><section class="panel column"><div class="column-head"><label for="left-model">左侧对照算法</label><select id="left-model"></select><div id="left-local" class="local-score"></div></div><ol id="left-books" class="books"></ol></section><section class="panel column"><div class="column-head"><label for="right-model">右侧推荐算法</label><select id="right-model"></select><div id="right-local" class="local-score"></div></div><ol id="right-books" class="books"></ol></section></div>
+<p class="legend">绿色：测试期高评分命中　红色：测试期低评分命中　未标记：喜好未知</p><section class="panel" id="l2-panel" style="display:none;padding:14px 18px;margin-bottom:16px"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b>在线 L2 重排</b><label class="mini">API <input id="l2-base" size="26" placeholder="默认本机 http://127.0.0.1:18090"></label><label class="mini">Key <input id="l2-key" size="12" type="password"></label><button id="l2-test" class="case" style="width:auto;padding:6px 12px">测试连接</button><button id="l2-run" class="case" style="width:auto;padding:6px 12px">▶ 运行</button><span id="l2-status" class="mini"></span></div><div class="mini" id="l2-note" style="margin-top:6px"></div></section><div class="compare"><section class="panel column"><div class="column-head"><label for="left-model">左侧对照算法</label><select id="left-model"></select><div id="left-local" class="local-score"></div></div><ol id="left-books" class="books"></ol></section><section class="panel column"><div class="column-head"><label for="right-model">右侧推荐算法</label><select id="right-model"></select><div id="right-local" class="local-score"></div></div><ol id="right-books" class="books"></ol></section></div>
 <p class="note" id="context"></p></main></div>
 <details class="panel method"><summary>完整实验表</summary><p class="mini" id="source"></p><div class="table-wrap"><table><thead><tr><th>方法</th><th>NDCG@10</th><th>Recall@10</th><th>已观察低分命中</th></tr></thead><tbody id="results"></tbody></table></div></details>
 </div><script>
@@ -18,7 +18,7 @@ const label=n=>({'ItemCF-positive':'ItemCF · 高分协同','ItemCF-all':'ItemCF
 let current=0;
 for(const side of ['left','right']){const s=$(side+'-model');s.innerHTML=DATA.models.map(n=>`<option value="${esc(n)}">${esc(label(n))}</option>`).join('');s.value=side==='left'?'ItemCF-positive':DATA.default_right;s.addEventListener('change',render);}
 if(DATA.l2){const s=$('right-model');DATA.l2.tiers.forEach(t=>{const o=document.createElement('option');o.value='__l2_'+t.rounds;o.textContent='GraphEns + L2 在线 · '+t.label+'（'+t.note+'）';s.appendChild(o);});
-$('l2-base').value=localStorage.getItem('l2_base')||DATA.l2.base_url||'';$('l2-key').value=localStorage.getItem('l2_key')||DATA.l2.api_key;$('l2-note').textContent=DATA.l2.note;
+$('l2-base').value=localStorage.getItem('l2_base')||DATA.l2.base_url||('http://'+(location.hostname||'127.0.0.1')+':18090');$('l2-key').value=localStorage.getItem('l2_key')||DATA.l2.api_key;$('l2-note').textContent=DATA.l2.note;
 $('l2-run').addEventListener('click',runL2);$('l2-test').addEventListener('click',testL2);}
 function batcherRounds(n){if(n<=1)return[];const N=2**Math.ceil(Math.log2(n));const last=new Array(N).fill(0);const rounds=[];
 function add(i,j){const d=Math.max(last[i],last[j])+1;while(rounds.length<d)rounds.push([]);rounds[d-1].push([i,j]);last[i]=last[j]=d;}
@@ -35,14 +35,14 @@ return `<li class="book ${b.low?'bad':b.relevant?'hit':''}"><span class="rank">$
 const nd=ndcg10(st.perm,c.l2.candidates,c.l2.n_pos);
 $('right-local').textContent=`本案例 NDCG@10 ${nd.toFixed(3)}（实时，已跑 ${st.done} 轮） · 前十已知低分 ${st.perm.slice(0,10).filter(x=>c.l2.candidates[x].low).length} 本`;}
 async function testL2(){const base=$('l2-base').value.replace(/\/+$/,''),key=$('l2-key').value;const st=$('l2-status');
-if(!base){st.textContent='请先填写网关 API 地址（如 http://网关IP:18091）';return;}
+if(!base){st.textContent='请填写 API 地址（默认本机 http://127.0.0.1:18090）';return;}
 st.textContent='连接中…';
 try{const r=await fetch(base+'/health',{headers:{'Authorization':'Bearer '+key}});if(!r.ok)throw new Error('HTTP '+r.status);
 const d=await r.json();st.textContent=`在线：${d.model} · 微批 ${d.max_batch} · 平均时延 ${d.avg_latency_ms}ms`;}catch(e){st.textContent='连接失败：'+e.message;}}
 async function runL2(){const c=DATA.cases[current];const rounds=parseInt($('right-model').value.slice(5));const st=l2State(c);
 st.perm=c.l2.candidates.map((_,i)=>i);st.done=0;
 const base=$('l2-base').value.replace(/\/+$/,''),key=$('l2-key').value;
-if(!base){$('l2-status').textContent='请先填写网关 API 地址（如 http://网关IP:18091）';return;}
+if(!base){$('l2-status').textContent='请填写 API 地址（默认本机 http://127.0.0.1:18090）';return;}
 localStorage.setItem('l2_base',base);localStorage.setItem('l2_key',key);
 const btn=$('l2-run');btn.disabled=true;const status=$('l2-status');const t0=performance.now();
 try{const schedule=batcherRounds(c.l2.candidates.length).slice(0,rounds);let cmp=0;
