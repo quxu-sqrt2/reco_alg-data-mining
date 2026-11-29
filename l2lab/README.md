@@ -234,3 +234,32 @@ v3 元数据注入（系列/作者/阅读模式卡）后：
 | GraphEns（6 图模型集成） | 0.03575 | 图优化线 |
 | L1 + stage-3 文本 L2 | 0.03543 | 清洗构造，显著 +0.0025 |
 | L1 + stage-4 文本 L2（v3 画像） | 评测中 | 系列/作者注入 |
+
+## 10. 模型权重发布（ModelScope）
+
+权重已发布到 ModelScope（公开），复现时**无需重新训练**，直接下载：
+
+```bash
+# 安装 modelscope CLI
+pip install modelscope
+
+# 下载 GraphEns 图集成权重（6 个 LightGCN 因子，141MB）
+modelscope download DAN666/goodreads-graph-ensemble --local_dir weights/graph-ensemble/
+
+# 下载 stage-3 文本 L2 adapter（LoRA，40MB）
+modelscope download DAN666/goodreads-pairwise-l2 --local_dir weights/pairwise-l2/
+
+# 基座模型（StartLux-Decision-0.8B）需单独获取
+```
+
+| 仓库 | 内容 | 大小 |
+| --- | --- | --- |
+| [DAN666/goodreads-graph-ensemble](https://www.modelscope.cn/models/DAN666/goodreads-graph-ensemble) | 6 × factors.npz + training.json | 141MB |
+| [DAN666/goodreads-pairwise-l2](https://www.modelscope.cn/models/DAN666/goodreads-pairwise-l2) | LoRA adapter (stage-3) | 40MB |
+
+权重对应的最佳结果：
+- GraphEns 单独：协议 v2 NDCG@10 = 0.03575（+6.6% vs 上游）
+- GraphEns + stage-3 文本 L2：~0.0374（融合评测中）
+- stage-3 文本 L2 on Graph-hybrid：0.03543（Δ+0.0025，CI 不含零）
+
+注意：模型权重不进 git（.gitignore 已排除 outputs/），只通过 ModelScope 分发。
