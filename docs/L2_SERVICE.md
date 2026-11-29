@@ -10,7 +10,7 @@
 浏览器（LAN 任意机器）
    │  POST /v1/systemone  (Authorization: Bearer sk-mamba-out)
    ▼
-局域网网关  http://192.168.110.7:18091        ← SSH 反向隧道 + 端口转发（手工运维，不入库）
+局域网网关  http://<网关IP>:18091        ← SSH 反向隧道 + 端口转发（手工运维，不入库）
    │
    ▼
 本机 127.0.0.1:18090  scripts/serve_l2_engine.py
@@ -88,8 +88,8 @@ curl --noproxy '*' -H 'Authorization: Bearer sk-mamba-out' http://127.0.0.1:1809
 # 本机（真实画像）
 ../reco_alg-data-mining/startlux_service/.venv/bin/python \
     scripts/bench_l2_engine.py --concurrency 16 --requests 128 --questions 16
-# 任意机器（合成画像，纯 stdlib）
-python3 scripts/bench_l2_engine.py --synthetic --url http://192.168.110.7:18091 \
+# 任意机器（合成画像，纯 stdlib；地址换成你的网关）
+python3 scripts/bench_l2_engine.py --synthetic --url http://<网关IP>:18091 \
     --concurrency 16 --requests 96 --questions 16
 ```
 
@@ -109,8 +109,9 @@ python3 scripts/bench_l2_engine.py --synthetic --url http://192.168.110.7:18091 
 `demo_goodreads/catalog.html`（二代 · 全库推荐）右侧算法选择器新增三档
 **GraphEns + L2 在线**（精简 3 轮 / 标准 4 轮 / 完整 10 轮）：
 
-- 选中后出现「在线 L2 重排」面板：API 地址与 Key（默认 `http://192.168.110.7:18091`
-  / `sk-mamba-out`，可改，存 localStorage）、测试连接、运行按钮。
+- 选中后出现「在线 L2 重排」面板：API 地址与 Key（**base url 不随仓库分发**——
+  首次使用在面板填写网关地址，存 localStorage；Key 固定 `sk-mamba-out`）、
+  测试连接、运行按钮。
 - 运行即按 Batcher 网络（K=30，107 对）逐轮请求引擎并实时重绘列表，
   案例内 NDCG@10（与离线 `ranking_metrics` 同公式）随轮次更新。
 - 案例数据（GraphEns top-30 候选、画像、命中标记、API 配置）由

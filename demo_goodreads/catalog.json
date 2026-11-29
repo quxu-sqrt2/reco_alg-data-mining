@@ -14,6 +14,7 @@
     "Graph-aspect",
     "Graph-hybrid-no-aspect",
     "Graph-hybrid",
+    "GraphEns",
     "GraphEns"
   ],
   "results": {
@@ -16918,7 +16919,7 @@
   "sampling": null,
   "candidate_count_range": null,
   "l2": {
-    "base_url": "http://192.168.110.7:18091",
+    "base_url": "",
     "api_key": "sk-mamba-out",
     "instructions": "Based on the reader's taste profile, which of these two books would the reader enjoy more? Choose the one they'd like better.",
     "tiers": [

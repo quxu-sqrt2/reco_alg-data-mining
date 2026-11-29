@@ -40,7 +40,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--demo", default="demo_goodreads/catalog.json")
-    ap.add_argument("--base-url", default="http://192.168.110.7:18091")
+    ap.add_argument("--base-url", default="",
+                    help="网关 base url。默认留空（不入库）：demo 面板首次填写后存 "
+                         "localStorage；部署时如需预填可显式传入")
     ap.add_argument("--api-key", default="sk-mamba-out")
     args = ap.parse_args()
 

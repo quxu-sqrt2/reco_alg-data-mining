@@ -346,7 +346,7 @@ Demo 多档设计：L1-only / L2-lite(3轮) / L2-standard(4轮) / L2-full(10轮)
   外加 API key（固定 `sk-mamba-out`）+ CORS + listen backlog 256
   （默认 5 在高并发新连接下直接 RST，c64 必现）。
 - 局域网暴露：SSH 反向隧道 + 网关用户态转发（手工运维，不入库）；
-  demo 配置硬编码网关 base url。
+  base url 不入库：demo 面板首次填写后存 localStorage。
 
 ### 实测吞吐（5070 Ti，16 问/请求）
 | 场景 | 吞吐 | p50 |
