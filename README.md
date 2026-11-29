@@ -49,6 +49,30 @@ pip install matplotlib
 python scripts/plot_goodreads_benchmark.py
 ```
 
+## 一代抽样评测：迁移图模型
+
+GCN / Graph-hybrid 可以复用已训练权重，在一代抽样候选上评价。统一入口：
+
+```bash
+python scripts/run_goodreads_sampled_benchmark.py --device cpu
+```
+
+包含 Popularity、两种 ItemCF、Shared-fusion、已有 MF / LightGCN / 低分版本、
+Graph-aspect、Graph-hybrid 及其去属性消融、GraphEns 和低分后验惩罚。
+各方法共用候选，打分沿用二代完整目录标准化；仅 valid 选参数，冻结后评价 test。
+没有把测试目标传给打分器，也没有使用 test 标签构造训练样本。
+
+默认 GraphEns 使用本地已有的三个 64 维 LightGCN 种子，**不同于 l2lab 的六模型集成**。
+六模型权重齐备时，显式指定成员即可；不会静默替换缺失的权重：
+
+```bash
+python scripts/run_goodreads_sampled_benchmark.py --device cuda \
+  --ensemble-runs lgcn-d256x2 lgcn-d128x3 lgcn-d128x3-s2027 \
+  lgcn-d128x3-s2028 lgcn-d128x3-s2029 lgcn-d128x3-s2030
+```
+
+输出与复现说明见 [一代图模型迁移实验](docs/06-一代图模型迁移.md)。
+
 ## 目录
 
 - `src/recommender/ranking.py`：全库、多正例评估与统计。
