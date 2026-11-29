@@ -1,0 +1,110 @@
+{
+  "publisher": "DAN666",
+  "files": [
+    {
+      "repository": "goodreads-graph-ensemble",
+      "source": "lgcn-d128x3-s2027.npz",
+      "local_path": "outputs/graph_runs/lgcn-d128x3-s2027/factors.npz",
+      "sha256": "d3d28475846fd82e56a7c39699a8a9bd6a298424c27a6e70ac77a74209256423",
+      "bytes": 21088319
+    },
+    {
+      "repository": "goodreads-graph-ensemble",
+      "source": "lgcn-d128x3-s2027.training.json",
+      "local_path": "outputs/graph_runs/lgcn-d128x3-s2027/training.json",
+      "sha256": "8f26df50f64db9165a95883561fcd56c3919d53170ce3f1fca556d5d4718070f",
+      "bytes": 22972
+    },
+    {
+      "repository": "goodreads-graph-ensemble",
+      "source": "lgcn-d128x3-s2028.npz",
+      "local_path": "outputs/graph_runs/lgcn-d128x3-s2028/factors.npz",
+      "sha256": "05435ea122a954e4c8fe8fbd251b5965ccbdf49aca0cad6719289600fc705bb8",
+      "bytes": 21067505
+    },
+    {
+      "repository": "goodreads-graph-ensemble",
+      "source": "lgcn-d128x3-s2028.training.json",
+      "local_path": "outputs/graph_runs/lgcn-d128x3-s2028/training.json",
+      "sha256": "861229c1351ec77336bbdb718b6ade2b4fdc3e4fd3f7dc9020a9130f1a0a4ab7",
+      "bytes": 15533
+    },
+    {
+      "repository": "goodreads-graph-ensemble",
+      "source": "lgcn-d128x3-s2029.npz",
+      "local_path": "outputs/graph_runs/lgcn-d128x3-s2029/factors.npz",
+      "sha256": "64eed43f48e79426fa59e485661c2881df20efb936588ec7e61e4d2de8a8bed1",
+      "bytes": 21105314
+    },
+    {
+      "repository": "goodreads-graph-ensemble",
+      "source": "lgcn-d128x3-s2029.training.json",
+      "local_path": "outputs/graph_runs/lgcn-d128x3-s2029/training.json",
+      "sha256": "313f660e0ac88b99e153ddf940b8b572611ff1ded0ea7762b092be0ecdcb54da",
+      "bytes": 26912
+    },
+    {
+      "repository": "goodreads-graph-ensemble",
+      "source": "lgcn-d128x3-s2030.npz",
+      "local_path": "outputs/graph_runs/lgcn-d128x3-s2030/factors.npz",
+      "sha256": "7e5847e5aaeb9a2dbdd7a158559e4eb35eeccaeba60a2a8263f8f715ee14d81d",
+      "bytes": 21092210
+    },
+    {
+      "repository": "goodreads-graph-ensemble",
+      "source": "lgcn-d128x3-s2030.training.json",
+      "local_path": "outputs/graph_runs/lgcn-d128x3-s2030/training.json",
+      "sha256": "8201143449c6fce639046eba42f1f5bee45f5bfbeb9552434440717ec530c92b",
+      "bytes": 23346
+    },
+    {
+      "repository": "goodreads-graph-ensemble",
+      "source": "lgcn-d128x3.npz",
+      "local_path": "outputs/graph_runs/lgcn-d128x3/factors.npz",
+      "sha256": "ce4aa463ceaf0e6573efbec4d25a217ea36448168e9ce792ab5015477988efe6",
+      "bytes": 21107677
+    },
+    {
+      "repository": "goodreads-graph-ensemble",
+      "source": "lgcn-d128x3.training.json",
+      "local_path": "outputs/graph_runs/lgcn-d128x3/training.json",
+      "sha256": "b23399446117d27a97d94a58d06de6f7ab195b8714c7f7c866804cfd0050fd2f",
+      "bytes": 27026
+    },
+    {
+      "repository": "goodreads-graph-ensemble",
+      "source": "lgcn-d256x2.npz",
+      "local_path": "outputs/graph_runs/lgcn-d256x2/factors.npz",
+      "sha256": "fc041d01a0f89478b4514175f14d5af895941f57daef69cd0443c37418dea051",
+      "bytes": 42036922
+    },
+    {
+      "repository": "goodreads-graph-ensemble",
+      "source": "lgcn-d256x2.training.json",
+      "local_path": "outputs/graph_runs/lgcn-d256x2/training.json",
+      "sha256": "586ccd33fea65ab3c1b60a763b4b41743e0592da82042d7b445be8663a096fa8",
+      "bytes": 14753
+    },
+    {
+      "repository": "goodreads-pairwise-l2",
+      "source": "adapter_ep0/README.md",
+      "local_path": "outputs/pairwise_l2/adapter_ep0/README.md",
+      "sha256": "663203c41d27c2171f1b9b026df1f35caf67db9a9ab23ebb2198c8d18a1a4750",
+      "bytes": 5180
+    },
+    {
+      "repository": "goodreads-pairwise-l2",
+      "source": "adapter_ep0/adapter_config.json",
+      "local_path": "outputs/pairwise_l2/adapter_ep0/adapter_config.json",
+      "sha256": "7166ea180e7ee164500675c6b71e88b4e9d922aeaab266be36a8b14928c6062d",
+      "bytes": 1343
+    },
+    {
+      "repository": "goodreads-pairwise-l2",
+      "source": "adapter_ep0/adapter_model.safetensors",
+      "local_path": "outputs/pairwise_l2/adapter_ep0/adapter_model.safetensors",
+      "sha256": "73a4aefecc8436dbfa8426732eff51c4068bca73efd40c9efab89e579da41f55",
+      "bytes": 40932952
+    }
+  ]
+}

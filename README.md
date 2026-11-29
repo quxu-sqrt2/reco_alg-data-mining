@@ -73,6 +73,22 @@ python scripts/run_goodreads_sampled_benchmark.py --device cuda \
 
 输出与复现说明见 [一代图模型迁移实验](docs/06-一代图模型迁移.md)。
 
+## 下载权重与离线 Demo
+
+```bash
+python scripts/download_goodreads_weights.py
+python scripts/run_goodreads_sampled_benchmark.py --device cpu \
+  --ensemble-runs lgcn-d256x2 lgcn-d128x3 lgcn-d128x3-s2027 \
+  lgcn-d128x3-s2028 lgcn-d128x3-s2029 lgcn-d128x3-s2030 \
+  --out outputs/benchmark_v1_graph_six
+python scripts/build_goodreads_weights_demo.py
+```
+
+双击 [权重版 Demo](demo_goodreads/weights.html) 即可离线打开，支持切换算法和读者案例。
+图权重下载到 `outputs/graph_runs/`，文本 adapter 下载到 `outputs/pairwise_l2/`，均不进 Git。
+下载会核验发布方提供的大小和 SHA256。adapter 需要另行准备基座模型，本 Demo 不启用文本 L2。
+图模型与文本 L2 的负采样范围区别见 [权重与 Demo 说明](docs/07-下载权重与Demo.md)。
+
 ## 目录
 
 - `src/recommender/ranking.py`：全库、多正例评估与统计。

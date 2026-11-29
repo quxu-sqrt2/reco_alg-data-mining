@@ -157,7 +157,7 @@ def main():
     ap.add_argument("--data", default="data/processed_goodreads/goodreads.npz")
     ap.add_argument("--features", default="data/processed_goodreads/aspect_features.npz")
     ap.add_argument("--runs", default="outputs/graph_runs")
-    ap.add_argument("--ensemble-runs", nargs="+", default=["lightgcn-s2026", "lightgcn-s2027", "lightgcn-s2028"])
+    ap.add_argument("--ensemble-runs", nargs="+", help="Explicit ensemble members; otherwise use frozen members or the three original seeds")
     ap.add_argument("--valid-users", type=int, default=2000)
     ap.add_argument("--test-users", type=int, default=6000)
     ap.add_argument("--seed", type=int, default=0)
@@ -169,12 +169,19 @@ def main():
     ap.add_argument("--out", default="outputs/benchmark_v1_graph")
     ap.add_argument("--selection", help="Reuse this frozen validation JSON and evaluate test only")
     args = ap.parse_args()
+    frozen = json.loads(Path(args.selection).read_text(encoding="utf-8")) if args.selection else None
+    args.ensemble_runs = args.ensemble_runs or (frozen["provenance"]["ensemble_runs"] if frozen else
+                                               ["lightgcn-s2026", "lightgcn-s2027", "lightgcn-s2028"])
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     data = load_goodreads(args.data)
     with np.load(args.features) as f:
         features = {key: f[key] for key in ("weights", "pos", "neg")}
     factor_files = sorted(Path(args.runs).glob("*/factors.npz"))
+    if frozen:
+        # Newly downloaded runs must not invalidate an older frozen experiment.
+        required = frozen["provenance"]["factor_sha256"]
+        factor_files = [path for path in factor_files if path.parent.name in required]
     runs = {}
     for path in factor_files:
         with np.load(path) as f:
@@ -188,9 +195,7 @@ def main():
                                "n_neg": args.n_neg, "max_low_per_user": args.max_low_per_user},
                   "ensemble_runs": args.ensemble_runs,
                   "calibration": "v2 full train catalog minus known read history; population z-score"}
-    frozen = None
-    if args.selection:
-        frozen = json.loads(Path(args.selection).read_text(encoding="utf-8"))
+    if frozen:
         if frozen["provenance"] != provenance:
             raise ValueError("Frozen selection does not match data, features, models or sampling")
     for split in (("test",) if frozen else ("valid", "test")):
