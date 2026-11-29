@@ -75,6 +75,10 @@ python scripts/run_goodreads_sampled_benchmark.py --device cuda \
 
 ## 下载权重与离线 Demo
 
+互动展示从 [首页推荐](demo_goodreads/home.html) 开始：选书、查看推荐，再点书卡写书评。
+打开页面、启动网页服务和切换 L2 的操作见 [用法](demo_goodreads/用法.md)。
+原画像 12 个案例的已保存结果见 [原画像复跑页](demo_goodreads/catalog_profile.html)。
+
 ```bash
 python scripts/download_goodreads_weights.py
 python scripts/run_goodreads_sampled_benchmark.py --device cpu \
@@ -88,7 +92,20 @@ python scripts/build_goodreads_weights_demo.py --protocol 2
 双击 [一代 Demo](demo_goodreads/weights.html) 或 [二代 Demo](demo_goodreads/catalog.html) 即可离线打开。
 两页独立展示各自结果，顶部突出 NDCG 相对提升，并可互相切换；一代默认展示六模型融合的 18.11%。
 图权重下载到 `outputs/graph_runs/`，文本 adapter 下载到 `outputs/pairwise_l2/`，均不进 Git。
-下载会核验发布方提供的大小和 SHA256。adapter 需要另行准备基座模型，本 Demo 不启用文本 L2。
+下载会核验发布方提供的大小和 SHA256。两代页面都可选择“图推荐 + 文本 L2”，
+查看基座与 LoRA 真实推理后的离线案例；打开页面无需运行模型。
+
+重新生成 L2 案例（需要 CUDA GPU、本地处理数据与图评测产物）：
+
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\python.exe -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+.venv\Scripts\python.exe -m pip install -r requirements-l2.txt
+python scripts/download_goodreads_l2_base.py
+.venv\Scripts\python.exe scripts/build_goodreads_l2_demo.py
+```
+
+生成脚本保留页面现有样式。L2 比较仅针对固定展示案例，不与全体测试用户的图模型指标混算。
 图模型与文本 L2 的负采样范围区别见 [权重与 Demo 说明](docs/07-下载权重与Demo.md)。
 
 ## 目录
@@ -99,6 +116,6 @@ python scripts/build_goodreads_weights_demo.py --protocol 2
 - `outputs/graph_runs/`：模型表示、检查点、配置和训练日志，不进版本库。
 - `outputs/benchmark_v2/`：完整结果、逐用户指标和 top-200，不进版本库。
 - `docs/`：正式报告、冻结参数、环境信息、图表和 AI 使用记录。
-- `demo_goodreads/`：由真实推荐结果生成的单文件 Demo。
+- `demo_goodreads/`：由真实推荐结果生成的离线 Demo，复制时保留同目录 `l2.js`。
 
 数据与模型不进版本库；分支使用 `feat/`、`fix/`，合并前运行 pytest。

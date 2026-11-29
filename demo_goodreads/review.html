@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>书与你 · 写书评</title>
+<style>
+:root{
+  --paper:#f4efe4; --paper-2:#efe8d8; --ink:#221f1a; --ink-soft:#5b554a;
+  --rule:#cfc6b2; --rule-dark:#a89d84; --vermilion:#b23a2e; --teal:#2f5d57; --gold:#8a6d2f;
+  font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Microsoft YaHei",serif;
+  font-size:16px; color:var(--ink); background:var(--paper); color-scheme:light; -webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box} body{margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+header.masthead{border-bottom:3px double var(--ink);padding:22px 0 14px}
+.mast-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;letter-spacing:1px;color:var(--ink-soft);text-transform:uppercase}
+.mast-top a{text-decoration:none;color:var(--ink-soft)}
+.mast-top a:hover{color:var(--vermilion)}
+.brand{font-size:26px;font-weight:900;letter-spacing:2px}
+.brand .dot{color:var(--vermilion)}
+.bookcard{margin:34px 0 10px;border-left:4px solid var(--vermilion);padding-left:18px}
+.bookcard .kicker{font-size:12px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.bookcard h1{font-size:32px;margin:6px 0 8px;line-height:1.2;font-weight:900}
+.bookcard p{font-size:14.5px;line-height:1.75;color:var(--ink-soft);margin:0}
+.section{margin:30px 0}
+.section h2{font-size:16px;letter-spacing:1px;margin:0 0 12px;font-weight:700}
+.rule{height:1px;background:var(--rule);margin:6px 0 16px}
+.stars{display:flex;gap:6px;font-size:34px;line-height:1;user-select:none}
+.stars .st{cursor:pointer;color:var(--rule-dark);transition:color .1s,transform .1s}
+.stars .st.on{color:var(--vermilion)}
+.stars .st:hover{transform:translateY(-2px)}
+.starnum{margin-left:12px;font-size:14px;color:var(--ink-soft);align-self:center}
+textarea{font-family:inherit;font-size:15px;width:100%;min-height:120px;padding:12px 14px;border:1px solid var(--rule-dark);border-radius:1px;background:var(--paper-2);color:var(--ink);line-height:1.7;resize:vertical}
+textarea:focus{outline:none;border-color:var(--ink)}
+.toggle-row{display:flex;gap:26px;flex-wrap:wrap;font-size:15px}
+.toggle-row label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+input[type=radio]{appearance:none;width:16px;height:16px;border:1px solid var(--ink);border-radius:50%;position:relative;margin:0}
+input[type=radio]:checked::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--vermilion)}
+.actions{display:flex;gap:14px;margin-top:26px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:9px 22px;border-radius:1px;cursor:pointer;font-size:15px;letter-spacing:.5px;transition:background .12s,color .12s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{border-color:var(--vermilion);background:var(--vermilion);color:#fff}
+.btn.primary:hover{background:#8f2b21}
+.saved{font-size:14px;color:var(--teal)}
+#savedlist{margin-top:30px;border-top:1px solid var(--rule);padding-top:16px;font-size:14px;color:var(--ink-soft);line-height:1.8}
+#savedlist .li{border-bottom:1px dotted var(--rule);padding:10px 0}
+#savedlist .li b{color:var(--ink)}
+#savedlist .li .starline{color:var(--vermilion);letter-spacing:2px}
+footer{margin-top:40px;border-top:3px double var(--ink);padding:18px 0 50px;font-size:12.5px;color:var(--ink-soft);line-height:1.8}
+@media(max-width:640px){.bookcard h1{font-size:26px}.stars{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="brand">书与你<span class="dot">。</span></span>
+      <span><a href="home.html">← 返回首页推荐</a></span>
+    </div>
+  </header>
+
+  <div id="bookcard" class="bookcard">
+    <div class="kicker" id="kicker">读书笔记</div>
+    <h1 id="booktitle">加载中…</h1>
+    <p id="bookdesc"></p>
+  </div>
+
+  <div id="review" style="display:none">
+    <section class="section">
+      <h2>你的评分</h2>
+      <div class="rule"></div>
+      <div style="display:flex;align-items:center">
+        <div class="stars" id="stars">
+          <span class="st" data-v="1">★</span><span class="st" data-v="2">★</span><span class="st" data-v="3">★</span><span class="st" data-v="4">★</span><span class="st" data-v="5">★</span>
+        </div>
+        <span class="starnum" id="starnum">还没打分</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>一句话短评</h2>
+      <div class="rule"></div>
+      <textarea id="note" placeholder="这本书讲了什么、你喜不喜欢的哪一点，一句话就够。"></textarea>
+    </section>
+
+    <section class="section">
+      <h2>你觉得这本书</h2>
+      <div class="rule"></div>
+      <div class="toggle-row">
+        <label><input type="radio" name="fit" value="好" > 适合我读</label>
+        <label><input type="radio" name="fit" value="一般"> 说不上来</label>
+        <label><input type="radio" name="fit" value="不适合" checked> 不太适合我</label>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn primary" id="save">保存书评</button>
+      <button class="btn" id="back">← 返回首页推荐</button>
+      <span class="saved" id="saved"></span>
+    </div>
+  </div>
+
+  <div id="savedlist"></div>
+
+  <footer>
+    书评保存在你本机浏览器里（localStorage），不会上传。这是课程展示用的互动 demo。
+  </footer>
+</div>
+
+<script src="reco_data.js"></script>
+<script>
+(function(){
+  var KEY = 'bookyou_reviews_v1';
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+  function save(o){ localStorage.setItem(KEY, JSON.stringify(o)); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function getParam(n){ var m=new RegExp('[?&]'+n+'=([^&]*)').exec(location.search); return m?decodeURIComponent(m[1].replace(/\+/g,' ')):''; }
+
+  var title = getParam('book') || getParam('title') || '';
+  var idx = getParam('idx');
+  var R = window.RECO;
+  var book = null;
+  if(R){
+    if(idx!=='') book = R.books[Number(idx)];
+    if(!book && title) book = R.books.find(function(b){ return b.title===title; });
+  }
+  var keys=[];
+  if(book){ keys=[book.title]; }
+  else if(title){ keys=[title]; }
+
+  var card=document.getElementById('bookcard'), review=document.getElementById('review');
+  if(!title && !(book)){
+    document.getElementById('booktitle').textContent='没有指定书籍';
+    document.getElementById('bookdesc').textContent='从首页推荐里点一本书的卡片进来，就能在这里写书评。';
+    return;
+  }
+  document.getElementById('booktitle').textContent = book ? book.title : title;
+  document.getElementById('kicker').textContent = book ? (book.group||'读书笔记') : '读书笔记';
+  document.getElementById('bookdesc').textContent = book && book.en ? book.en : '';
+
+  var stars=[].slice.call(document.querySelectorAll('#stars .st'));
+  var rating=0;
+  stars.forEach(function(s){
+    s.addEventListener('click', function(){ rating=Number(s.dataset.v); paintStars(); });
+  });
+  function paintStars(){
+    stars.forEach(function(s){ s.classList.toggle('on', Number(s.dataset.v)<=rating); });
+    document.getElementById('starnum').textContent = rating ? ('你给了 '+rating+' 星') : '还没打分';
+  }
+
+  // 已有书评回填
+  var store = load();
+  var existing = book ? store[book.title] : null;
+  if(existing){
+    rating = existing.rating||0; paintStars();
+    document.getElementById('note').value = existing.note||'';
+    if(existing.fit){ var r=document.querySelector('input[name=fit][value="'+existing.fit+'"]'); if(r) r.checked=true; }
+  } else { paintStars(); }
+
+  document.getElementById('save').addEventListener('click', function(){
+    if(!rating){ document.getElementById('saved').textContent='先打个星吧'; return; }
+    var fit=(document.querySelector('input[name=fit]:checked')||{}).value||'';
+    var obj = load();
+    var key = book ? book.title : title;
+    obj[key] = { rating: rating, note: document.getElementById('note').value.trim(), fit: fit, ts: Date.now() };
+    save(obj);
+    document.getElementById('saved').textContent='已保存到本机 ✓';
+    renderSaved();
+  });
+  document.getElementById('back').addEventListener('click', function(){ location.href='home.html'; });
+
+  function renderSaved(){
+    var obj=load(), ks=Object.keys(obj);
+    var box=document.getElementById('savedlist');
+    if(!ks.length){ box.innerHTML=''; return; }
+    box.innerHTML='<div style="color:var(--ink);font-weight:700;margin-bottom:8px">你写过的书评（'+ks.length+'）</div>'+ks.map(function(k){
+      var v=obj[k]; var st=new Array(6).join('★').slice(0,(v.rating||0))+'☆'.repeat(5-(v.rating||0));
+      return '<div class="li"><b>'+esc(k)+'</b> <span class="starline">'+st+'</span>'+(v.fit?(' · '+esc(v.fit)):'')+'<br>'+esc(v.note||'（无短评）')+'</div>';
+    }).join('');
+  }
+  renderSaved();
+  review.style.display='block';
+})();
+</script>
+</body>
+</html>

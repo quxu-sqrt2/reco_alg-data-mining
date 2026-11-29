@@ -1,0 +1,11 @@
+{
+  "input_sha256": "4611d0937be52cf2db0d3aefce02a0627fb3979576a562eb5423a439e09bf645",
+  "base": "StartLuxAI/StartLux-Decision-0.8B",
+  "base_sha256": "4305599c32928a093da9f0fb6266cbb3303e6082289662c01fba4b8d99d6d4b1",
+  "adapter_sha256": "73a4aefecc8436dbfa8426732eff51c4068bca73efd40c9efab89e579da41f55",
+  "data_sha256": "a3a85805c264e9f271ba5943872adacddeabe96a5db1337174fa12b2159c8c1e",
+  "topk": 30,
+  "ranking": "Batcher network; average both A/B orders; ties keep current order",
+  "inputs": "last 12 train ratings/titles + title and <=200 chars of one train review; no generated profiles",
+  "scope": "Existing fixed demo cases only, not the full-test L2 benchmark"
+}

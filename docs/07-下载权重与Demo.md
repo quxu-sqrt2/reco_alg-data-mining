@@ -25,8 +25,8 @@
 下载清单在 `outputs/downloaded_weights.json`。图权重位于 `outputs/graph_runs/lgcn*/`，
 adapter 位于 `outputs/pairwise_l2/adapter_ep0/`。它们不进入 Git。
 
-adapter 的基座声明为 `model/StartLux-Decision-0.8B`，仅有 adapter 无法独立完成推理；
-本次 Demo 只使用已验证的图模型和协同、属性分数，不展示虚构的文本 L2 推荐。
+adapter 的基座声明为 `model/StartLux-Decision-0.8B`，仅有 adapter 无法独立完成推理。
+后续已补齐基座并接入真实文本 L2，见 [L2 Demo 接入说明](08-L2-Demo接入.md)。
 
 ## 数据兼容核验
 
@@ -39,7 +39,7 @@ adapter 的基座声明为 `model/StartLux-Decision-0.8B`，仅有 adapter 无�
 
 运行命令见 README。输出：
 
-- `demo_goodreads/weights.html`：无需服务器、可离线打开的单文件页面。
+- `demo_goodreads/weights.html`：无需服务器、可离线打开的页面；L2 交互使用同目录 `l2.js`。
 - `demo_goodreads/weights.json`：由正式推荐数组生成的案例数据。
 - `demo_goodreads/catalog.html` / `catalog.json`：独立的二代全库 Demo，复用已有 `benchmark_v2` 结果。
 - `outputs/benchmark_v1_graph_six/`：六模型参与的一代评测结果、冻结参数和逐用户推荐。
