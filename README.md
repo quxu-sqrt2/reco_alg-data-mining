@@ -82,9 +82,11 @@ python scripts/run_goodreads_sampled_benchmark.py --device cpu \
   lgcn-d128x3-s2028 lgcn-d128x3-s2029 lgcn-d128x3-s2030 \
   --out outputs/benchmark_v1_graph_six
 python scripts/build_goodreads_weights_demo.py
+python scripts/build_goodreads_weights_demo.py --protocol 2
 ```
 
-双击 [权重版 Demo](demo_goodreads/weights.html) 即可离线打开，支持切换算法和读者案例。
+双击 [一代 Demo](demo_goodreads/weights.html) 或 [二代 Demo](demo_goodreads/catalog.html) 即可离线打开。
+两页独立展示各自结果，顶部突出 NDCG 相对提升，并可互相切换；一代默认展示六模型融合的 18.11%。
 图权重下载到 `outputs/graph_runs/`，文本 adapter 下载到 `outputs/pairwise_l2/`，均不进 Git。
 下载会核验发布方提供的大小和 SHA256。adapter 需要另行准备基座模型，本 Demo 不启用文本 L2。
 图模型与文本 L2 的负采样范围区别见 [权重与 Demo 说明](docs/07-下载权重与Demo.md)。

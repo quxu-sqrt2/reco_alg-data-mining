@@ -41,11 +41,13 @@ adapter 的基座声明为 `model/StartLux-Decision-0.8B`，仅有 adapter 无�
 
 - `demo_goodreads/weights.html`：无需服务器、可离线打开的单文件页面。
 - `demo_goodreads/weights.json`：由正式推荐数组生成的案例数据。
+- `demo_goodreads/catalog.html` / `catalog.json`：独立的二代全库 Demo，复用已有 `benchmark_v2` 结果。
 - `outputs/benchmark_v1_graph_six/`：六模型参与的一代评测结果、冻结参数和逐用户推荐。
 
 页面可以独立切换左右算法，包括 MF、各 LightGCN、Graph-hybrid、六模型集成与低分惩罚。
 顶部显示全体测试用户的指标，推荐卡片展示单个读者的真实 top-10。
-按 ItemCF 与 GraphEns 的 NDCG 差异划分改善、变差、持平，固定种子各随机取最多四人；
+一代按 ItemCF 与 GraphEns-hybrid、二代按 ItemCF 与 Graph-hybrid 的 NDCG 差异
+划分改善、变差、持平，固定种子各随机取最多四人；
 完整用户分布也在页面中公开，不能把案例提升当成总体提升。
 
 绿色与红色标记来自测试期已观察的高分、低分，未标记不代表安全。
@@ -73,3 +75,8 @@ adapter 的基座声明为 `model/StartLux-Decision-0.8B`，仅有 adapter 无�
 Demo 在 Chrome 无头浏览器中验证了算法切换、案例切换、同模型零差异对照、
 24 个选项与 12 个案例的完整渲染；390px 手机宽度没有横向溢出，无 JavaScript 异常。
 抽样案例共包含 2,880 条推荐卡片，均检查了书目唯一性与正负标签互斥。
+
+展示页修订：删除用户指定的实现说明段落；一代默认比较六模型融合，顶部突出
+**+18.11%**（0.35373 → 0.41779）。二代单独使用已归档的全库 Graph-hybrid 结果，
+显示 **+9.13%**，没有将一代增益移用到二代。两页支持算法、案例与页面切换。
+生成二代使用 `python scripts/build_goodreads_weights_demo.py --protocol 2`。
