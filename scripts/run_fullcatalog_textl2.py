@@ -137,7 +137,14 @@ def main() -> None:
             print(f"  pass2 {pos}/{len(users)} {time.perf_counter() - T0:.0f}s", flush=True)
 
     # ---- 指标（协议 v2 原函数）----
-    top = top_catalog(scores, ev, k=200)
+    # scores 按 pool 位置索引 → 展开到 item ID 空间供 top_catalog 使用
+    from recommender.goodreads import n_items
+    ni = n_items(data)
+    scores_full = np.full((len(users), ni), -np.inf, dtype=np.float32)
+    scores_full[:, pool] = scores
+    np.savez_compressed(args.out.replace(".json", "_scores.npz"),
+                        scores=scores, users=users, pool=pool)
+    top = top_catalog(scores_full, ev, k=200)
     m, pu = ranking_metrics(top, ev)
     # 对照：同子集 ItemCF / GraphEns
     cf = cf_scores(positive, positive, users, args.device)

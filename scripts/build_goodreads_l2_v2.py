@@ -39,6 +39,7 @@ def main() -> None:
     ap.add_argument("--pairs-chunk", type=int, default=384)
     ap.add_argument("--l2-method", choices=["pairs", "wide"], default="pairs",
                     help="pairs=两两 choice（模型训练格式，默认）；wide=锦标赛（备用）")
+    ap.add_argument("--l1-mode", choices=["hybrid", "ensemble"], default="hybrid", help="L1=Graph-hybrid 或 GraphEns 集成")
     ap.add_argument("--l2-sort", choices=["network", "allpairs"], default="network",
                     help="network=Batcher 排序网络（O(K log²K) 对 + 跨用户按轮批量化）")
     ap.add_argument("--reranker", choices=["startlux", "d3"], default="startlux",
@@ -67,19 +68,29 @@ def main() -> None:
     print(f"users={len(users)} catalog={len(ev['pool'])} "
           f"positives={ev['positive'].nnz} {time.perf_counter() - T0:.0f}s", flush=True)
 
-    # ---- L1 = Graph-hybrid（复算，冻结选择）----
+    # ---- L1：Graph-hybrid（冻结选择）或 GraphEns（集成均值）----
     sel = json.loads(Path("docs/benchmark_v2_selection.json").read_text())["selection"]
-    run_name = sel["graph_run"]
-    z = np.load(f"outputs/graph_runs/{run_name}/factors.npz")
     cf = cf_scores(positive, positive, users, device)
     cfz = scaled(cf, ev, device)
-    graph = scaled(latent_scores(z["users"], z["items"], users, device), ev, device)
-    aspect = (features["weights"][users] @ quality.T).astype(np.float32)
-    if device == "cuda":
-        import torch
-        aspect = torch.as_tensor(aspect, device=device)
-    fusion = sel["Graph-hybrid"]
-    l1 = graph + fusion["cf_weight"] * cfz + fusion["beta"] * aspect
+    if args.l1_mode == "ensemble":
+        ENS_RUNS = ["lgcn-d256x2", "lgcn-d128x3", "lgcn-d128x3-s2027",
+                    "lgcn-d128x3-s2028", "lgcn-d128x3-s2029", "lgcn-d128x3-s2030"]
+        graph = sum(scaled(latent_scores(
+            np.load(f"outputs/graph_runs/{n}/factors.npz")["users"],
+            np.load(f"outputs/graph_runs/{n}/factors.npz")["items"],
+            users, device), ev, device) for n in ENS_RUNS) / len(ENS_RUNS)
+        l1 = graph  # 集成均值直接做 L1（不再加 ItemCF/属性——图集成已含协同）
+        print(f"L1=GraphEns({len(ENS_RUNS)} runs)", flush=True)
+    else:
+        run_name = sel["graph_run"]
+        z = np.load(f"outputs/graph_runs/{run_name}/factors.npz")
+        graph = scaled(latent_scores(z["users"], z["items"], users, device), ev, device)
+        aspect = (features["weights"][users] @ quality.T).astype(np.float32)
+        if device == "cuda":
+            import torch
+            aspect = torch.as_tensor(aspect, device=device)
+        fusion = sel["Graph-hybrid"]
+        l1 = graph + fusion["cf_weight"] * cfz + fusion["beta"] * aspect
     if device == "cuda":
         l1 = l1.cpu().numpy()
     top200 = top_catalog(l1, ev, k=200)
@@ -313,6 +324,7 @@ def main() -> None:
                 if j_better:
                     row = new_top[pos]
                     row[i], row[j] = row[j], row[i]
+            import torch as _tc; _tc.cuda.empty_cache()
             cur, _ = ranking_metrics(new_top, ev)
             print(f"  轮 {depth + 1}/{len(rounds)} l2_ndcg@10={cur['ndcg@10']:.5f} "
                   f"(l1={l1_summary['ndcg@10']:.5f}) {time.perf_counter() - T0:.0f}s",
@@ -346,6 +358,7 @@ def main() -> None:
             print(f"单用户重排时延估计: {lat:.2f}s（{len(rounds)} 轮 × "
                   f"{np.median(t_lat) * 1000:.0f}ms/轮，独占卡口径）", flush=True)
         if pos % 200 == 0:
+            import torch as _tc; _tc.cuda.empty_cache()
             cur, _ = ranking_metrics(new_top, ev)
             print(f"  {pos}/{len(users)} l2_ndcg@10={cur['ndcg@10']:.5f} "
                   f"(l1={l1_summary['ndcg@10']:.5f}) {time.perf_counter() - T0:.0f}s",
