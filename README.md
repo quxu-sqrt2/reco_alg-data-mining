@@ -75,6 +75,10 @@ python scripts/run_goodreads_sampled_benchmark.py --device cuda \
 
 ## 下载权重与离线 Demo
 
+互动展示从 [首页推荐](demo_goodreads/home.html) 开始：选书、查看推荐，再点书卡写书评。
+打开页面、启动网页服务和切换 L2 的操作见 [用法](demo_goodreads/用法.md)。
+原画像 12 个案例的已保存结果见 [原画像复跑页](demo_goodreads/catalog_profile.html)。
+
 ```bash
 python scripts/download_goodreads_weights.py
 python scripts/run_goodreads_sampled_benchmark.py --device cpu \

@@ -12,11 +12,12 @@ INSTRUCTIONS = ("Based on the reader's reading history, which of these two books
 
 
 class PairwiseL2:
-    def __init__(self, base, adapter, device="cuda"):
+    def __init__(self, base, adapter, device="cuda", instructions=INSTRUCTIONS):
         from peft import PeftModel
         from transformers import AutoTokenizer, Qwen3_5ForCausalLM
 
         self.device = device
+        self.instructions = instructions
         self.tokenizer = AutoTokenizer.from_pretrained(base, local_files_only=True)
         spec = importlib.util.spec_from_file_location("startlux_jevfmt", Path(base) / "startlux_decision/jevfmt.py")
         self.fmt = importlib.util.module_from_spec(spec)
@@ -34,7 +35,7 @@ class PairwiseL2:
         """Return P(A); each request contains only (train history, book A, book B)."""
         rows = []
         for state, a, b in requests:
-            row = {"type": "choice", "state": state, "instructions": INSTRUCTIONS,
+            row = {"type": "choice", "state": state, "instructions": self.instructions,
                    "options": [{"id": "A", "criterion": a}, {"id": "B", "criterion": b}]}
             ids, _ = self.fmt.render_ids(row, self.tokenizer, max_length=2048)
             rows.append(ids)
