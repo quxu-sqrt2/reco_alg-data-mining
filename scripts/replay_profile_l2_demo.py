@@ -87,6 +87,12 @@ def replay(model, cases, seed, batch_size, progress=None):
     return {"snapshots": snapshots, "trace": trace}
 
 
+def profile_tiers():
+    """The saved profile page has only these replay snapshots, independent of live tiers."""
+    return [{"rounds": r, "label": f"{r} 轮截断", "note": "修正版网络，本机缓存"}
+            for r in (3, 4, 10)]
+
+
 def build_demo(payload, result, target):
     page = Path("demo_goodreads/catalog.html").read_text(encoding="utf-8")
     page = page.replace("if(name.startsWith('__l2_'))return null;", "if(name.startsWith('__l2_')){const r=DATA.l2.table_rows.find(x=>x.label.includes(name.slice(5)+' 轮'));return r?r['ndcg@10']:null;}")
@@ -99,8 +105,7 @@ def build_demo(payload, result, target):
                        for n in demo["models"]}
     demo["users"] = len(demo["cases"])
     demo["default_right"] = "GraphEns"
-    for tier in demo["l2"]["tiers"]:
-        tier["note"] = "本机实测缓存"
+    demo["l2"]["tiers"] = profile_tiers()
     demo["l2"]["table_rows"] = [
         {"label": f"GraphEns + L2 · {r} 轮（同一组 12 个展示案例）",
          "ndcg@10": result["summary"][str(r)]["ndcg@10"]} for r in (3, 4, 10)]
