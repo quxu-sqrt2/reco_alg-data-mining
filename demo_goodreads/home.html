@@ -206,22 +206,16 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
   var I18N = window.RECO_I18N || {};
   var LOCAL_CFG = window.RECO_LOCAL_CONFIG || {};
 
-  // ---- 配置：v2 迁移只替换 LLM 默认，保留用户已有 L2 设置；密钥仍只在本地 ----
-  var CFG_KEY = 'demo_cfg_v2_deepseek', LEGACY_CFG_KEY = 'demo_cfg_v1';
+  // ---- 配置：localStorage 优先，其次本地默认文件（不入库）；画像模型必须在设置页填写 ----
+  var CFG_KEY = 'demo_cfg_v1';
   function loadCfg(){
-    var saved = {}, raw = localStorage.getItem(CFG_KEY);
-    try{ saved = JSON.parse(raw || '{}'); }catch(e){}
-    if(!raw){
-      try{
-        var old = JSON.parse(localStorage.getItem(LEGACY_CFG_KEY) || '{}');
-        saved = {l2_base:old.l2_base, l2_key:old.l2_key};
-      }catch(e){}
-    }
+    var saved = {};
+    try{ saved = JSON.parse(localStorage.getItem(CFG_KEY) || '{}'); }catch(e){}
     var lc = LOCAL_CFG;
     return {
-      llm_base: saved.llm_base !== undefined ? saved.llm_base : (lc.llm && lc.llm.base_url) || 'https://az.gptplus5.com/v1',
+      llm_base: saved.llm_base !== undefined ? saved.llm_base : (lc.llm && lc.llm.base_url) || '',
       llm_key:  saved.llm_key  !== undefined ? saved.llm_key  : (lc.llm && lc.llm.api_key) || '',
-      llm_model:saved.llm_model!== undefined ? saved.llm_model: (lc.llm && lc.llm.model) || 'deepseek-v4-flash',
+      llm_model:saved.llm_model!== undefined ? saved.llm_model: (lc.llm && lc.llm.model) || '',
       l2_base:  saved.l2_base  !== undefined ? saved.l2_base  : (lc.l2 && lc.l2.base_url) || 'http://127.0.0.1:18090',
       l2_key:   saved.l2_key   !== undefined ? saved.l2_key   : (lc.l2 && lc.l2.api_key) || ''
     };
@@ -401,7 +395,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
     function collect(){
       cfg.llm_base = el.querySelector('#cfg-llm-base').value.trim();
       cfg.llm_key = el.querySelector('#cfg-llm-key').value.trim();
-      cfg.llm_model = el.querySelector('#cfg-llm-model').value.trim() || 'deepseek-v4-flash';
+      cfg.llm_model = el.querySelector('#cfg-llm-model').value.trim();
       cfg.l2_base = el.querySelector('#cfg-l2-base').value.trim();
       cfg.l2_key = el.querySelector('#cfg-l2-key').value.trim();
     }
@@ -552,7 +546,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
     var resp = await fetch(cfg.llm_base.replace(/\/+$/,'')+'/chat/completions', {
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.llm_key},
-      body: JSON.stringify({model: cfg.llm_model || 'auto', messages:[{role:'user',content:prompt}], temperature:0.3,
+      body: JSON.stringify({model: cfg.llm_model, messages:[{role:'user',content:prompt}], temperature:0.3,
         thinking:{type:'disabled'}}),
       signal: signal
     });
@@ -563,7 +557,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
   }
 
   // ---- 推荐结果与五轮展示 ----
-  var L2_CACHE_KEY = 'demo_l2_cache_v8_batcher178_r5', PROFILE_CACHE_KEY = 'demo_profile_cache_v6_deepseek';
+  var L2_CACHE_KEY = 'demo_l2_cache_v8_batcher178_r5', PROFILE_CACHE_KEY = 'demo_profile_cache_v5';
   var activeL2Key = null;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function readSession(key){
@@ -619,7 +613,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
 
   async function resolveProfile(Ls, Ds, key, entry, signal){
     var fallback = templateProfile(Ls, Ds);
-    if(!cfg.llm_base || !cfg.llm_key) return fallback;
+    if(!cfg.llm_base || !cfg.llm_key || !cfg.llm_model) return fallback;
     if(profileMemo[key]){ entry.profileKind = 'LLM 画像'; return profileMemo[key]; }
     try{
       // 完整画像只做一次并缓存；不再用超时或截断换取表面速度。

@@ -23,8 +23,7 @@ def test_graph_is_default_and_l2_runs_only_on_demand():
     # Only the function definition and the explicit L2-mode call may remain.
     assert html.count('prefetchL2(') == 2
     assert "btn.addEventListener('click', function(){ showResult(btn.dataset.mode); });" in html
-    assert "CFG_KEY = 'demo_cfg_v2_deepseek', LEGACY_CFG_KEY = 'demo_cfg_v1'" in html
-    assert "saved = {l2_base:old.l2_base, l2_key:old.l2_key};" in html
-    assert html.count("|| 'deepseek-v4-flash'") >= 2
-    assert "PROFILE_CACHE_KEY = 'demo_profile_cache_v6_deepseek'" in html
+    assert "if(!cfg.llm_base || !cfg.llm_key || !cfg.llm_model) return fallback;" in html
+    assert 'model: cfg.llm_model,' in html
+    assert "cfg.llm_model = el.querySelector('#cfg-llm-model').value.trim();" in html
     assert 'thinking:{type:\'disabled\'}' in html
