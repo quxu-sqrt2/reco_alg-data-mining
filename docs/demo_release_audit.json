@@ -35,8 +35,8 @@
     }
   },
   "files": {
-    "demo_goodreads\\home.html": "2c81db8d26cbd1f6a2ab080bafe8e12cb1b9ea3054603385f2752644c165dc36",
-    "demo_goodreads\\l2engine.js": "ac16d5bad16144defe651e9d87513c5c321953849171ccb1e39df2726198c5a1",
-    "docs\\profile_l2_demo_results.json": "3ffaad75e8009f52ba43326f07cbdb110d87f90bd70c448388f3d742cec94da7"
+    "demo_goodreads/home.html": "e70092ef17832d5ba5ec54d6717837079626939cb7ce2aaedad7664822221077",
+    "demo_goodreads/l2engine.js": "bb22c5840e9f1b1ec1350115c0ecde8eb22ea77cccae70b41f34ad8937f11122",
+    "docs/profile_l2_demo_results.json": "949228580bbb86a25699cdbc845016159537de4f2ad171709aba3d7a4fc67451"
   }
 }

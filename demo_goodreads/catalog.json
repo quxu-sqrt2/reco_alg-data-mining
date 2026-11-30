@@ -16924,22 +16924,22 @@
     "tiers": [
       {
         "rounds": 3,
-        "label": "3 轮截断",
-        "note": "修正版网络；全量结果待重评"
+        "label": "精简 · 3 轮",
+        "note": "三轮截断，延迟以实测为准"
       },
       {
-        "rounds": 4,
-        "label": "4 轮截断",
-        "note": "修正版网络；全量结果待重评"
+        "rounds": 5,
+        "label": "标准 · 5 轮",
+        "note": "现场默认，CUDA Graph 优化"
       },
       {
-        "rounds": 10,
-        "label": "10 轮截断",
-        "note": "修正版网络；全量结果待重评"
+        "rounds": 15,
+        "label": "完整 · 15 轮",
+        "note": "178 对，全量指标待重评"
       }
     ],
     "table_rows": [],
-    "note": "修正版完整网络为 15 轮 / 178 对；当前档位为截断。这里只实时计算当前案例，全量 L2 指标待重新评测。",
+    "note": "在线 L2：浏览器直连推理引擎，对 GraphEns top-30 跑 Batcher 排序网络（K=30 完整 15 轮、178 对，轮次越少越快）。全量指标待重评；案例内 NDCG@10 为当前 30 候选范围实时计算。",
     "historical_results": {
       "schedule": "legacy 107 comparisons; not the repaired network",
       "rows": [
