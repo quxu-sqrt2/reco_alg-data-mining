@@ -1,0 +1,42 @@
+{
+  "source_commit": "d83a414",
+  "inference": "imported PR5 caches; no new inference",
+  "cases": 12,
+  "verified_tiers": [
+    0,
+    3,
+    4,
+    10
+  ],
+  "scope": "12 fixed cases only; repaired-network full-test L2 not reproduced",
+  "summary": {
+    "0": {
+      "ndcg@10": 0.05393098779358496,
+      "recall@10": 0.09202317290552585,
+      "observed-low-hit@10": 0.0
+    },
+    "3": {
+      "ndcg@10": 0.08330358690506993,
+      "recall@10": 0.09202317290552585,
+      "observed-low-hit@10": 0.0,
+      "relative_ndcg_change_pct": 54.46330637203501
+    },
+    "4": {
+      "ndcg@10": 0.09328805963041192,
+      "recall@10": 0.09202317290552585,
+      "observed-low-hit@10": 0.0,
+      "relative_ndcg_change_pct": 72.97673090554527
+    },
+    "10": {
+      "ndcg@10": 0.07068638382736,
+      "recall@10": 0.06108882947118241,
+      "observed-low-hit@10": 0.0,
+      "relative_ndcg_change_pct": 31.068216473068343
+    }
+  },
+  "files": {
+    "demo_goodreads\\home.html": "710e5c8b002c0467032328db2b83b63704a705a95cd18beebb636a63c7c3df0d",
+    "demo_goodreads\\l2engine.js": "1a23f2dea9a1c16a9d964fcbb499bcbd329309cd2b094ab0bfd7cab4520f50df",
+    "docs\\profile_l2_demo_results.json": "3ffaad75e8009f52ba43326f07cbdb110d87f90bd70c448388f3d742cec94da7"
+  }
+}

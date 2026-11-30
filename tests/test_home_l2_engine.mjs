@@ -5,7 +5,7 @@ import test from 'node:test';
 
 const candidates = Array.from({ length: 30 }, (_, i) => i + 3);
 
-function loadEngine(fetchImpl, recom) {
+function loadEngine(fetchImpl, recom, numeric = false) {
   const context = {
     window: { RECO_RECOM: recom || (() => candidates.slice()) },
     localStorage: { getItem: () => null },
@@ -16,6 +16,7 @@ function loadEngine(fetchImpl, recom) {
   vm.createContext(context);
   for (const name of ['reco_data.js', 'l2engine.js']) {
     vm.runInContext(fs.readFileSync(new URL(`../demo_goodreads/${name}`, import.meta.url), 'utf8'), context);
+    if (numeric && name === 'reco_data.js') context.window.RECO.books.forEach((b, i) => { b.en = String(i); });
   }
   context.window.L2Engine.base = 'http://model.test';
   return context.window.L2Engine;
@@ -42,7 +43,8 @@ test('interactive L2 runs four real rounds with one L1 call and valid snapshots'
     return tieResponse(request);
   }, () => { recomCalls++; return candidates.slice(); });
   engine.onRound = order => snapshots.push(order);
-  assert.deepEqual(Array.from(engine.batcherRounds(30), row => row.length), [7, 8, 11, 8, 12, 13, 8, 12, 14, 14]);
+  assert.equal(engine.batcherRounds(30).length, 15);
+  assert.equal(engine.batcherRounds(30).flat().length, 178);
   const result = await engine.rerank([0, 1, 2], []);
   assert.equal(result.source, 'online');
   assert.equal(result.rounds, 4);
@@ -54,6 +56,19 @@ test('interactive L2 runs four real rounds with one L1 call and valid snapshots'
   for (const order of snapshots) {
     assert.equal(order.length, 30);
     assert.equal(new Set(order).size, 30);
+  }
+});
+
+test('full network moves the first item and sorts non-power-of-two candidate counts', async () => {
+  const engine = loadEngine(async (_, options) => {
+    const request = JSON.parse(options.body);
+    return {ok:true, json:async()=>({answers:Object.fromEntries(Object.entries(request.questions).map(([k,q])=>
+      [k,{probabilities:Number(q.criteria.A)>Number(q.criteria.B)?{A:.9,B:.1}:{A:.1,B:.9}}]))})};
+  }, undefined, true);
+  for (const size of [2, 3, 5, 20, 30, 33]) {
+    const input = Array.from({length:size},(_,i)=>i);
+    const result = await engine.online([0,1,2], [], {candidates:input,profile:'numeric test',rounds:100,quiet:true});
+    assert.deepEqual(Array.from(result.order),input.slice().reverse().slice(0,10));
   }
 });
 

@@ -112,7 +112,7 @@ sortseg(0,N);return rounds.map(r=>r.filter(p=>p[0]<n&&p[1]<n)).filter(r=>r.lengt
 function ndcg10(perm,cand,npos){let dcg=0;for(let k=0;k<10&&k<perm.length;k++){if(cand[perm[k]].relevant)dcg+=1/Math.log2(k+2);}
 let idcg=0;for(let k=0;k<Math.min(npos,10);k++)idcg+=1/Math.log2(k+2);return idcg?dcg/idcg:0;}
 function l2State(c){if(!c._l2)c._l2={perm:c.l2.candidates.map((_,i)=>i),done:0};return c._l2;}
-function globalNdcg(name){if(name.startsWith('__l2_')){const r=DATA.l2.table_rows.find(x=>x.label.includes(name.slice(5)+' 轮'));return r?r['ndcg@10']:null;}
+function globalNdcg(name){if(name.startsWith('__l2_'))return null;
 return DATA.results[name]?DATA.results[name]['ndcg@10']:null;}
 function renderL2List(c){const st=l2State(c);$('right-books').innerHTML=st.perm.map((idx,i)=>{const b=c.l2.candidates[idx];
 return `<li class="book ${b.low?'bad':b.relevant?'hit':''}"><span class="rank">${i+1}</span><div><div class="title">${esc(b.title)}</div>${b.relevant?'<span class="tag">测试期 4–5 星</span>':''}${b.low?'<span class="tag low">测试期 1–2 星</span>':''}</div></li>`;}).join('');
@@ -163,7 +163,7 @@ const chosen={};chosen.left=$('left-model').value;
 $('left-books').innerHTML=c.books[name].map((b,i)=>`<li class="book ${b.low?'bad':b.relevant?'hit':''}"><span class="rank">${i+1}</span><div><div class="title">${esc(b.title)}</div>${b.relevant?'<span class="tag">测试期 4–5 星</span>':''}${b.low?'<span class="tag low">测试期 1–2 星</span>':''}${b.evidence?`<details><summary>训练期书评参考</summary><div class="quote">${esc(b.evidence)}</div></details>`:''}</div></li>`).join('');}
 {const name=$('right-model').value;chosen.right=name;const panel=$('l2-panel');
 if(name.startsWith('__l2_')){const rounds=name.slice(5);panel.style.display='';$('l2-run').textContent=`▶ 运行 ${rounds} 轮在线重排`;
-$('right-stat').textContent=(globalNdcg(name)||0).toFixed(5);renderL2List(c);}
+$('right-stat').textContent=(globalNdcg(name)===null?'待重评':globalNdcg(name).toFixed(5));renderL2List(c);}
 else{panel.style.display='none';const m=c.metrics[name];$('right-stat').textContent=DATA.results[name]['ndcg@10'].toFixed(5);$('right-local').textContent=`本案例 NDCG@10 ${m['ndcg@10'].toFixed(3)} · 前十已知低分 ${c.books[name].filter(b=>b.low).length} 本`;
 $('right-books').innerHTML=c.books[name].map((b,i)=>`<li class="book ${b.low?'bad':b.relevant?'hit':''}"><span class="rank">${i+1}</span><div><div class="title">${esc(b.title)}</div>${b.relevant?'<span class="tag">测试期 4–5 星</span>':''}${b.low?'<span class="tag low">测试期 1–2 星</span>':''}${b.evidence?`<details><summary>训练期书评参考</summary><div class="quote">${esc(b.evidence)}</div></details>`:''}</div></li>`).join('');}}
 const a=DATA.results[chosen.left]['ndcg@10'],b=globalNdcg(chosen.right);$('gain').textContent=(a&&b!=null)?((b/a-1)*100>=0?'+':'')+((b/a-1)*100).toFixed(2)+'%':'—';

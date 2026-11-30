@@ -69,7 +69,7 @@ cd demo_goodreads && python3 -m http.server 8901   # 然后访问 http://127.0.0
 ## 引擎细节
 
 - 默认 `127.0.0.1:18090`，`--max-batch 32 --min-batch 8 --batch-window-ms 0`（单用户不空等；多请求压测可显式设置等待窗口）。
-- 按评测 demo 的 10 轮 / 107 对调度预录真实多问题 Graph：问题数去重为 `7/8/11/12/13/14`，长度档覆盖到 1024，共 54 个 shape。
+- 按评测 demo 的 完整 15 轮 / 178 对调度预录真实多问题 Graph：问题数按修正版实际轮次动态计算（包含 15 问），长度档覆盖到 1024，shape 数以启动日志为准。
 - 启动时执行真实长度候选的 Graph/eager 概率自检与逐 shape 预热；失败会明确回退 eager。首页现场模式只取前 4 轮（`7/8/11/8`，34 对）。
 - 画像默认经 `/llm/*` 代理到 Freellmapi（`http://localhost:3001`），保留完整提示词与 120 词要求，并显式发送 `thinking: {type: disabled}`。本地小模型试验因画像质量不足，不作为默认；如需自行实验可用 `LLM_UPSTREAM` 覆盖。
 - 监听 backlog 256（默认 5 会在高并发新连接下 RST）。
@@ -129,11 +129,11 @@ python3 scripts/bench_l2_engine.py --synthetic --url http://127.0.0.1:18090 \
 ## Demo 接入
 
 `demo_goodreads/catalog.html`（二代 · 全库推荐）右侧算法选择器有 GraphEns 列与三档
-**GraphEns + L2 在线**（精简 3 轮 / 标准 4 轮 / 完整 10 轮）：
+**GraphEns + L2 在线**（精简 3 轮 / 标准 4 轮 / 截断 10 轮）：
 
 - 选中后出现「在线 L2 重排」面板：API 地址（默认本机，可改）与 Key、测试连接、
   运行按钮。
-- 运行即按 Batcher 网络（K=30，107 对）逐轮请求引擎并实时重绘列表，
+- 运行即按 Batcher 网络（K=30，完整 178 对）逐轮请求引擎并实时重绘列表，
   案例内 NDCG@10（与离线 `ranking_metrics` 同公式）随轮次更新。
 - 案例数据（GraphEns top-30 候选、画像、命中标记）由
   `scripts/build_demo_l2_live.py` 注入 `catalog.json`；该脚本同时用

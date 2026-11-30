@@ -127,7 +127,7 @@ def main() -> None:
     # ---- 4. 注入 ----
     item_prof = json.loads((POOL / "item_profiles.json").read_text())
     user_prof = json.loads((POOL / "test_v2_user_profiles.json").read_text())
-    payload["models"].append("GraphEns")
+    payload["models"] = list(dict.fromkeys(payload["models"] + ["GraphEns"]))
     payload["results"]["GraphEns"] = {k: ens_test[k] for k in
                                       ("ndcg@10", "recall@10", "observed-low-hit@10")
                                       if k in ens_test}
@@ -166,16 +166,12 @@ def main() -> None:
         "base_url": args.base_url,
         "api_key": args.api_key,
         "instructions": INSTRUCTIONS,
-        "tiers": [{"rounds": 3, "label": "精简 · 3 轮", "note": "约 0.6s"},
-                  {"rounds": 4, "label": "标准 · 4 轮", "note": "约 0.8s，76% 增益"},
-                  {"rounds": 10, "label": "完整 · 10 轮", "note": "约 2s，全部增益"}],
-        "table_rows": [
-            {"label": "GraphEns + L2 · 3 轮（协议 v2 全量 6000 人）", "ndcg@10": 0.03663},
-            {"label": "GraphEns + L2 · 4 轮（协议 v2 全量 6000 人）", "ndcg@10": 0.03724},
-            {"label": "GraphEns + L2 · 10 轮（协议 v2 全量 6000 人）", "ndcg@10": 0.03704},
-        ],
+        "tiers": [{"rounds": 3, "label": "精简 · 3 轮", "note": "三轮截断，延迟以实测为准"},
+                  {"rounds": 4, "label": "标准 · 4 轮", "note": "修正版四轮截断"},
+                  {"rounds": 10, "label": "截断 · 10 轮", "note": "全量指标待重评"}],
+        "table_rows": [],
         "note": ("在线 L2：浏览器直连推理引擎，对 GraphEns top-30 跑 Batcher 排序网络"
-                 "（K=30 共 107 对，轮次越少越快）。全量增益见实验表；"
+                 "（K=30 完整 15 轮、178 对，轮次越少越快）。全量指标待重评；"
                  "案例内 NDCG@10 为当前 30 候选范围实时计算。"),
     }
     demo_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")

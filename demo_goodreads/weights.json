@@ -23,8 +23,7 @@
     "Graph-hybrid",
     "Graph-hybrid-no-aspect",
     "GraphEns-hybrid",
-    "GraphEns-lowpen",
-    "Graph+Text-L2"
+    "GraphEns-lowpen"
   ],
   "results": {
     "Popularity": {
@@ -290,13 +289,6 @@
       "observed_low_targets": 3678,
       "observed-low-hit@10|has-low": 0.08112023177209078,
       "coverage@10": 0.8299056375514154
-    },
-    "Graph+Text-L2": {
-      "ndcg@10": 0.21702271488980585,
-      "recall@10": 0.5833333333333334,
-      "observed-low-hit@10": 0.008333333333333333,
-      "users": 12,
-      "scope": "demo cases"
     }
   },
   "users": 5564,
@@ -2054,78 +2046,6 @@
             "low": false,
             "evidence": "Not nearly as good as the first book. Oree was a very passive heroine, and the book lacked the political intrigue of the first in the series. Particularly jarring to me, returning characters felt like entirely different people. I'm probably not going to read t"
           }
-        ],
-        "Graph+Text-L2": [
-          {
-            "id": 5583,
-            "title": "Shadows of Self (Mistborn, #5)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Another strong installment in the Mistborn series. I thought the plot took a while to get going but once it did it was quite interesting and the characters remain compelling. I loved everything about the villain in this book, a great character with fascinating"
-          },
-          {
-            "id": 17496,
-            "title": "Smut",
-            "relevant": false,
-            "low": false,
-            "evidence": "Romance lovers this is a must read. Talk about life imitating art. Smut is fun, hilarious, sexy, adorable and mostly, totally meta. You don't have to be a romance writer to appreciate this book for what it is; perfectly awesome."
-          },
-          {
-            "id": 4613,
-            "title": "Calamity (The Reckoners, #3)",
-            "relevant": false,
-            "low": false,
-            "evidence": "I loved this book, but I'm can't be objective about this book saga, because it's one of my favorites. Is it perfect? Hello no. Some things don't really make sense to me, and there were plot points where I felt the solution was corny and a bit predictable. I wo"
-          },
-          {
-            "id": 6576,
-            "title": "Perfect",
-            "relevant": false,
-            "low": false,
-            "evidence": "Having read The Unlikely Pilgrimage of Harold Fry on a hunch earlier this year, I found this book quite by accident and picked it up without even bothering to read what it was about. When I later read the synopsis, I was very intrigued by the storyline which i"
-          },
-          {
-            "id": 16682,
-            "title": "Double Down (Lois Lane, #2)",
-            "relevant": false,
-            "low": false,
-            "evidence": "I definitely liked this book more than the first one in the series... but unfortunately it still left a lot to be desired. I have read a lot of YA novels - in my opinion these books read more like middle grade. It's too watered down to be very exciting. \n Lois"
-          },
-          {
-            "id": 10991,
-            "title": "Revival",
-            "relevant": true,
-            "low": false,
-            "evidence": "King has an ease to his writing that comes with long experience and that makes all of his recent books enjoyable and compelling to read, and this one is no exception. That's impressive, because this book is very light on gravitas or tension. For the most part,"
-          },
-          {
-            "id": 20141,
-            "title": "Don Quixote",
-            "relevant": false,
-            "low": false,
-            "evidence": "I remember many of my friends taking high school Spanish reading this for class, but I never read it until college. It wasn't quite what I expected. Not total torture to read, I guess I just expected more about windmills."
-          },
-          {
-            "id": 13832,
-            "title": "First Touch (First and Last, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "\"For good or bad, all roads led back to him. Perhaps that's what it meant to really be his.\" \n I could not. Put. This. Book. Down. Simply out, this book grabbed me from the beginning and I haven't been able to stop thinking about Emily and Reeve since I finish"
-          },
-          {
-            "id": 16639,
-            "title": "The Neverending Story",
-            "relevant": false,
-            "low": false,
-            "evidence": "I can't believe that I didn't know that one of my favorite childhood movies was based on a book, but there you go. This was an excellent tale, one I'm sure not only to read over and over, but also to recommend to my own children. The movie barely touches on Ba"
-          },
-          {
-            "id": 553,
-            "title": "The Sense of an Ending",
-            "relevant": false,
-            "low": false,
-            "evidence": "What is all the fuss about? The Independent called this book \"mesmerizing ... a whodunit of memory and morality.\" It won the Man Booker Prize in 2011. I don't understand. At first, it was good, denser than most novels, so I felt as if I had covered more than t"
-          }
         ]
       },
       "metrics": {
@@ -2246,11 +2166,6 @@
         },
         "GraphEns-lowpen": {
           "ndcg@10": 0.6309297535714575,
-          "recall@10": 1.0,
-          "observed-low-hit@10": 0.0
-        },
-        "Graph+Text-L2": {
-          "ndcg@10": 0.3562071871080222,
           "recall@10": 1.0,
           "observed-low-hit@10": 0.0
         }
@@ -4004,78 +3919,6 @@
             "low": false,
             "evidence": "Rather disappointing story about Malcolm and his crew post events in Serenity (the movie). The artwork is subpar and the story feels slapped together with little thought about character or continuity. \n Decidedly not something I would recommend to a fan of the"
           }
-        ],
-        "Graph+Text-L2": [
-          {
-            "id": 4718,
-            "title": "NOS4A2",
-            "relevant": false,
-            "low": false,
-            "evidence": "Man did I love this book. Super creative, creepy, emotionally powerful, full of rich characters and awesome plot twists."
-          },
-          {
-            "id": 1737,
-            "title": "Brownies and Broomsticks (A Magical Bakery Mystery, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "This is actually the fourth book in this series I've read. Some things make sense now, but for the most part it didn't tell me anything I didn't know before. The writing is okay, but it's the magic system that really makes the series. And this town has a murde"
-          },
-          {
-            "id": 18446,
-            "title": "Frederica",
-            "relevant": true,
-            "low": false,
-            "evidence": "2010 - See other reviews of Georgette Heyer. I just love her, and this is one of my favorites. \n Just have to say that I read it again - 2nd time this year. Still love it."
-          },
-          {
-            "id": 21578,
-            "title": "This is Where I Leave You",
-            "relevant": false,
-            "low": false,
-            "evidence": "This book was super awesome. It was compulsively readable, it was very hard for me to put it down once I started it. In the hands of a lesser author this book about a dysfunctional family who gathers together to sit shiva after the death of their father might "
-          },
-          {
-            "id": 23183,
-            "title": "A Fine and Private Place",
-            "relevant": false,
-            "low": false,
-            "evidence": "If Unicorn is a Hyacinth, then this book is a daisy. In that it is lighter and more subtle, but it is beautiful in its simplicity and freshness. I don't know, there's nothing more I can do than compare his books to flowers."
-          },
-          {
-            "id": 214,
-            "title": "Destiny of the Republic: A Tale of Madness, Medicine and the Murder of a President",
-            "relevant": false,
-            "low": false,
-            "evidence": "An easy read about a mostly forgotten, potentially great, President. The lesson from history is that it is all too easy to let narcissistic men (usually men) in power take over and make all decisions, no matter how stupid. In this case, a doctor named Bliss, \""
-          },
-          {
-            "id": 17046,
-            "title": "Anathem",
-            "relevant": false,
-            "low": false,
-            "evidence": "For some reason, it took me about a month and a half to actually get past the first chapter of this book. Having said that, once I actually got into it, I found the book to be very enjoyable. I can honestly say I've never read anything quite like it. Anathem i"
-          },
-          {
-            "id": 1804,
-            "title": "Sun and Moon, Ice and Snow",
-            "relevant": false,
-            "low": false,
-            "evidence": "four thumbs up :P"
-          },
-          {
-            "id": 1481,
-            "title": "A Week to Be Wicked (Spindle Cove, #2)",
-            "relevant": false,
-            "low": false,
-            "evidence": "I was pleasantly surprised by this book. I like that the female lead was a strong woman with scientific interests. Because it's a romance, you know the characters will fall in love, but the journey to that conclusion was different than any other historical rom"
-          },
-          {
-            "id": 10758,
-            "title": "Trillium",
-            "relevant": false,
-            "low": false,
-            "evidence": "I'm always leery of these done-in-one comics, because they don't have the continuity that I adore in the medium. Nonetheless, this one is well worth reading. It's a beautifully imagined science-fiction setting with deep mysteries that you have to solve for you"
-          }
         ]
       },
       "metrics": {
@@ -4195,11 +4038,6 @@
           "observed-low-hit@10": 0.0
         },
         "GraphEns-lowpen": {
-          "ndcg@10": 0.5,
-          "recall@10": 1.0,
-          "observed-low-hit@10": 0.0
-        },
-        "Graph+Text-L2": {
           "ndcg@10": 0.5,
           "recall@10": 1.0,
           "observed-low-hit@10": 0.0
@@ -5952,78 +5790,6 @@
             "low": false,
             "evidence": "I read this ARC via Netgalley. \n Blue's mother is still missing, and the answer lies in a cave somewhere... Meanwhile Adam is learning to channel Cabeswater, and there is a prophecy about three sleepers, one of whom must not be awakened. \n Usually if I'm readi"
           }
-        ],
-        "Graph+Text-L2": [
-          {
-            "id": 2472,
-            "title": "Anew (The Archers of Avalon, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "This book has the most f'ed up curse, love triangle I have EVER read! Wow! I really feel bad for these characters. This book had me at the edge of my seat the entire time. I really can't wait to start the next book and find out the back story and how it pans o"
-          },
-          {
-            "id": 832,
-            "title": "Dawn of the Arcana, Vol. 01 (Dawn of the Arcana, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "It was a very quick read, and highly enjoyable. The heroine is very likeable as is her attendant Loki. I like how the author gave the pompous Prince Caesar some vulnerability at the end, which is going to set up an epic love triangle."
-          },
-          {
-            "id": 12516,
-            "title": "A Court of Thorns and Roses (A Court of Thorns and Roses, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "I loved Throne of Glass. It's an amazing series, and so I was very excited but also sort of nervous when this series was announced - we all know the feeling, when you're excited your favourite author has a new book out, but also worried that it won't live up t"
-          },
-          {
-            "id": 509,
-            "title": "Article 5 (Article 5, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Reading this book reminded me of why I disliked reading Brave New World and The Handmaid's Tale when I was younger. All three of them gave me the heebie-jeebies about the future, and it was not a pleasant feeling. I'm not sure why these sorts of books freaked "
-          },
-          {
-            "id": 2184,
-            "title": "Black City (Black City, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Wow! What an amazing book! There was a lot of action an a HUGE twist that kept me on my toes! \n Review: http://thesecretlifeofabookworm-x.blo..."
-          },
-          {
-            "id": 12428,
-            "title": "The Serpent King",
-            "relevant": true,
-            "low": false,
-            "evidence": "Find all of my reviews at: http://52bookminimum.blogspot.com/ \n \"If you're going to live, you might as well do painful, brave, and beautiful things.\" \n A week or so ago I claimed that it would be hard to top Dark Matter as my best read of 2016. Turns out I lie"
-          },
-          {
-            "id": 23263,
-            "title": "The Diviners (The Diviners, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Rating: 4.5 \n I enjoyed this story immensely. Everything from the characters to the killer to the 1920s slang was so enchanting. The killing scenes were so creepy, they kept me up at night. One gripe though, a very minor one, was that it was a little predictab"
-          },
-          {
-            "id": 21705,
-            "title": "The Bronze Horseman (The Bronze Horseman, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "1.5 stars. And that .5 is for the historical elements which I found to be the redeeming quality of this book. I SUFFERED through 800 pages (which were unnecessarily drawn out) for nearly a MONTH reading this book with flat characters, a horribly toxic relation"
-          },
-          {
-            "id": 13583,
-            "title": "I'll Give You the Sun",
-            "relevant": false,
-            "low": false,
-            "evidence": "fuck I am speechless \n 10/10 would recommend to anyone regardless of slow jude beginnings"
-          },
-          {
-            "id": 23666,
-            "title": "All My Friends Are Dead",
-            "relevant": false,
-            "low": false,
-            "evidence": "Adorable and hilarious."
-          }
         ]
       },
       "metrics": {
@@ -6144,11 +5910,6 @@
         },
         "GraphEns-lowpen": {
           "ndcg@10": 0.31546487678572877,
-          "recall@10": 1.0,
-          "observed-low-hit@10": 0.0
-        },
-        "Graph+Text-L2": {
-          "ndcg@10": 0.3562071871080222,
           "recall@10": 1.0,
           "observed-low-hit@10": 0.0
         }
@@ -7902,78 +7663,6 @@
             "low": false,
             "evidence": "This book has it all: a smart, independent, career-minded woman; a handsome, devilish man; a love/hate relationship; and lots of bodice ripping. You should read it."
           }
-        ],
-        "Graph+Text-L2": [
-          {
-            "id": 6033,
-            "title": "The Yonahlossee Riding Camp for Girls",
-            "relevant": false,
-            "low": false,
-            "evidence": "This book is the definition of a 3 star read: good enough to justify the time spent reading it but nothing special. The writer creates atmosphere well and there is some interesting commentary on class, Southern mores and familial dysfunction. However I think t"
-          },
-          {
-            "id": 6132,
-            "title": "Suddenly You",
-            "relevant": false,
-            "low": false,
-            "evidence": "This book has it all: a smart, independent, career-minded woman; a handsome, devilish man; a love/hate relationship; and lots of bodice ripping. You should read it."
-          },
-          {
-            "id": 13471,
-            "title": "You",
-            "relevant": false,
-            "low": false,
-            "evidence": "Well something I quickly discovered about myself well reading, You is that I don't have anywhere near enough patience to become a proper stalker. So you're welcome world. Another thing I found out is that a lot of readers are just as confused as I am for findi"
-          },
-          {
-            "id": 21877,
-            "title": "Tigers and Devils (Tigers and Devils #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Humour and witty dialogue plus likeable characters made this book a pleasure to read. As an Aussie (although not an AFL fan - like the players but not necessarily the sport itself), enjoyed the setting in my own country."
-          },
-          {
-            "id": 25079,
-            "title": "Faith",
-            "relevant": false,
-            "low": false,
-            "evidence": "Nuanced and compelling. I was totally sucked into this story from page one to the end. The character development was top notch and the writing style was perfect."
-          },
-          {
-            "id": 2999,
-            "title": "The Governess Affair (Brothers Sinister, #0.5)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Though this is a short work it feels complete and satisfying on its own, not just as a set up to later volumes. Great prose, a charming pair of protagonists, a plausible attraction and development of the romance. Very clever scene involving the exchange of pin"
-          },
-          {
-            "id": 6368,
-            "title": "Found (The Missing, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "5th&up. This initial volume in a proposed seven book series gets things started well. The main characters (Jonah, his sister Katherine and his friend Chip) are fairly well-developed and the plot is unique and fast-paced enough to keep kids devouring every page"
-          },
-          {
-            "id": 13755,
-            "title": "Waiting",
-            "relevant": false,
-            "low": false,
-            "evidence": "Toys in the window watching the world go by. Lose friends. Make new friends. Love the illustrations."
-          },
-          {
-            "id": 1685,
-            "title": "Beguiling the Beauty (Fitzhugh Trilogy, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "3.75 for me. Pretty typical historical romance, but it was highly enjoyable, and I liked the characters. Definitely going to read the next one. :)"
-          },
-          {
-            "id": 1132,
-            "title": "Sula",
-            "relevant": false,
-            "low": false,
-            "evidence": "Ugh, after doing an author research paper for english on Toni Morrison I decided to try this book. I enjoyed Beloved and thought this would be good too. I finished this book in 4 hours on a saturday a month ago. I loved Sula most of the time. Her mom and grand"
-          }
         ]
       },
       "metrics": {
@@ -8095,11 +7784,6 @@
         "GraphEns-lowpen": {
           "ndcg@10": 0.3333333333333333,
           "recall@10": 1.0,
-          "observed-low-hit@10": 0.0
-        },
-        "Graph+Text-L2": {
-          "ndcg@10": 0.0,
-          "recall@10": 0.0,
           "observed-low-hit@10": 0.0
         }
       }
@@ -9850,78 +9534,6 @@
             "low": false,
             "evidence": "Whatever you think you know about this book, you're wrong!! Filled with THE most amazing plot twists and gorgeous moments, November 9 literally took my breath away, This book is on my favorites lists, not just of 2015 but of all time. It is absolutely unforget"
           }
-        ],
-        "Graph+Text-L2": [
-          {
-            "id": 16892,
-            "title": "The Lightning Thief (Percy Jackson and the Olympians, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "4/5th&up. I really love this book; action, humor, prophecies and Greek mythology come to life- what more could you ask for? It's a fast read that's a sure fire recommendation for even reluctant reading boys. It's also the first in a series of five, so there's "
-          },
-          {
-            "id": 1847,
-            "title": "In the After (In the After, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Okay, this was mind-blowingly amazing. I know that there's a lot of hype when new dystopias come out, \"the new hunger games blah blah\" but if any is deserving of the title this is it. It's like it took elements from all the most horrible dystopias like The Han"
-          },
-          {
-            "id": 22004,
-            "title": "The End (A Series of Unfortunate Events, #13)",
-            "relevant": false,
-            "low": false,
-            "evidence": "I feel like I want to cry after finishing this book, and this series. Indeed, this series, unknowingly, became a huge part in my life that I am finding it very hard to let go of. \n I have read the reviews of people complaining that the story did not answer any"
-          },
-          {
-            "id": 11107,
-            "title": "The Battle of the Labyrinth (Percy Jackson and the Olympians, #4)",
-            "relevant": false,
-            "low": false,
-            "evidence": "I think they are getting better and better - when does the next one come out???"
-          },
-          {
-            "id": 2139,
-            "title": "Catching Fire (The Hunger Games, #2)",
-            "relevant": false,
-            "low": false,
-            "evidence": "If I had known how quickly I would go through these books I wouldn't have waited so long to read them. I thought The Hunger Games was absolutely amazing, but I thought Catching Fire was even better, if that is even possible. Not necessarily better storywise, b"
-          },
-          {
-            "id": 14647,
-            "title": "November 9",
-            "relevant": true,
-            "low": false,
-            "evidence": "Whatever you think you know about this book, you're wrong!! Filled with THE most amazing plot twists and gorgeous moments, November 9 literally took my breath away, This book is on my favorites lists, not just of 2015 but of all time. It is absolutely unforget"
-          },
-          {
-            "id": 4881,
-            "title": "A Monster Calls",
-            "relevant": false,
-            "low": false,
-            "evidence": "Stories are wild creatures, the monster said. When you let them loose, who knows what havoc they might wreak? \n It seems only fitting that I read A Monster Calls this month. It isn't a scary book, per se, despite the title. It's a story about loss, grief, bein"
-          },
-          {
-            "id": 21427,
-            "title": "Shiver (The Wolves of Mercy Falls, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "A reread, but always enjoyable."
-          },
-          {
-            "id": 6357,
-            "title": "Control (Control, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "tw: misogyny, slut shaming, abuse, miscarriage, and I'm probably forgetting 15 other things \n This book is everything that's wrong with YA: slut-shaming, girl-on-girl hate, hypersexualization of everything girls do even when it's not even remotely sexual, a ve"
-          },
-          {
-            "id": 3462,
-            "title": "Eve & Adam (Eve & Adam, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Really good book, but the ending was too quick. It's like there was about 20-40,000 words that the author had to scale back to 10,000. I wish publishers would stop doing this. I know bigger books cost more to print, but it kind of ruins what could be a phenome"
-          }
         ]
       },
       "metrics": {
@@ -10042,11 +9654,6 @@
         },
         "GraphEns-lowpen": {
           "ndcg@10": 0.2890648263178879,
-          "recall@10": 1.0,
-          "observed-low-hit@10": 0.0
-        },
-        "Graph+Text-L2": {
-          "ndcg@10": 0.3562071871080222,
           "recall@10": 1.0,
           "observed-low-hit@10": 0.0
         }
@@ -11797,78 +11404,6 @@
             "low": false,
             "evidence": "I loved this one. \n The narrator (George Newbern) took awhile for me to get used to. I would have chosen someone else, but the story was too good for me to not rate this gem 5 stars. \n I cried, I laughed, I felt all the emotions that I want to feel when I read"
           }
-        ],
-        "Graph+Text-L2": [
-          {
-            "id": 3599,
-            "title": "Daughter of Smoke & Bone (Daughter of Smoke and Bone, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "This started out really well, with magic, mystery and intrigue but then it devolved into an insta-all consuming love story and I...Just....Couldn't."
-          },
-          {
-            "id": 15891,
-            "title": "The Only Thing Worse Than Me Is You",
-            "relevant": false,
-            "low": false,
-            "evidence": "It's absurd how happy this book made me, but I'm still grinning. Originally I picked it up because it said \"Doctor Who\" in the blurb, and I'm glad I did. Easily the best contemporary YA book I've read this year."
-          },
-          {
-            "id": 8117,
-            "title": "Twisted (Tangled, #2)",
-            "relevant": false,
-            "low": false,
-            "evidence": "4.5 stars!! I absolutely LOVE Emma Chase's writing style and Twisted is a delicious treat for fans of Drew and Kate! This book begins two years after Drew and Kate begin dating, and they are living together in New York City. Their chemistry is still HOT and si"
-          },
-          {
-            "id": 20173,
-            "title": "A Brief History of Time",
-            "relevant": false,
-            "low": false,
-            "evidence": "One of the reasons I took so long to get around to this obviously influential book was that I figured I had encountered most of the information in pursuit of my astrophysics degree. This was pretty much the case; very little of the basic material was unfamilia"
-          },
-          {
-            "id": 3649,
-            "title": "The Girl Who Fell Beneath Fairyland and Led the Revels There (Fairyland, #2)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Absolutely brilliant language, characters, and storytelling. If this book has a flaw, it's that the language is *so* lovely and perfect, that I found it difficult to be sucked into the story at first. I just kept reading every single sentence over again and ex"
-          },
-          {
-            "id": 7802,
-            "title": "The Taking (The Taking, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Derting is a YA pro now, her books have an almost cult following and 5 star reviews all over the place, thats A LOT of pressure for any author releasing a new series, let alone an author who is launching a series into a market where 'alien' is often a dirty wo"
-          },
-          {
-            "id": 20468,
-            "title": "The Princess Bride",
-            "relevant": false,
-            "low": false,
-            "evidence": "Surprisingly, a lot of the dialogue from the movie were direct quotes from the book. Truly one of the most true adaptations of a book I've seen in a movie. It was enjoyable, but I feel like watching the movie first made me enjoy the book less, since I already "
-          },
-          {
-            "id": 11601,
-            "title": "Blue Lily, Lily Blue (The Raven Cycle, #3)",
-            "relevant": false,
-            "low": false,
-            "evidence": "I read this ARC via Netgalley. \n Blue's mother is still missing, and the answer lies in a cave somewhere... Meanwhile Adam is learning to channel Cabeswater, and there is a prophecy about three sleepers, one of whom must not be awakened. \n Usually if I'm readi"
-          },
-          {
-            "id": 19321,
-            "title": "The Amulet of Samarkand (Bartimaeus, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "This book I read when I was a kid and enjoyed rereading it now just as much as I did when I was younger. \n It is laugh out loud in parts and enough action to keep the storyline going."
-          },
-          {
-            "id": 21230,
-            "title": "V for Vendetta",
-            "relevant": false,
-            "low": false,
-            "evidence": "I love the artwork. I love the ideas that V represents. But I found this hard to get through. Perhaps my love for the movie made me not enjoy it as much as I assumed I would. But there were sequences I really disliked (particularly involving the annoying Scott"
-          }
         ]
       },
       "metrics": {
@@ -11990,11 +11525,6 @@
         "GraphEns-lowpen": {
           "ndcg@10": 0.3333333333333333,
           "recall@10": 1.0,
-          "observed-low-hit@10": 0.0
-        },
-        "Graph+Text-L2": {
-          "ndcg@10": 0.0,
-          "recall@10": 0.0,
           "observed-low-hit@10": 0.0
         }
       }
@@ -13747,78 +13277,6 @@
             "low": false,
             "evidence": "I'm not really sure how to rate this book... Maybe I need to read the entire series to decide, because while I found it very engaging, well written, surprising and loved the idea, there were some very misogynist sentences here and there and an overall sexist i"
           }
-        ],
-        "Graph+Text-L2": [
-          {
-            "id": 9155,
-            "title": "The Shadow Hero",
-            "relevant": false,
-            "low": false,
-            "evidence": "THIS WAS FANTASTIC. Action, adventure, gangs, the struggle of immigration and growing up Chinese in America. Another great graphic novel from Gene Luen Yang. The art is also super awesome."
-          },
-          {
-            "id": 6197,
-            "title": "The School for Good and Evil (The School for Good and Evil, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "I'm not really sure how to rate this book... Maybe I need to read the entire series to decide, because while I found it very engaging, well written, surprising and loved the idea, there were some very misogynist sentences here and there and an overall sexist i"
-          },
-          {
-            "id": 19539,
-            "title": "The Waste Lands",
-            "relevant": false,
-            "low": false,
-            "evidence": "This series continues to improve. Book 2 was a huge leap in quality over book 1, and I'd say this is better than book 2. This book does a lot of world building in a gripping, entertaining fashion. There is a lot of satisfying plot progression here. The more I "
-          },
-          {
-            "id": 23821,
-            "title": "The Warmth of Other Suns: The Epic Story of America's Great Migration",
-            "relevant": false,
-            "low": false,
-            "evidence": "There are a lot of non-fiction books that I have read over the years, and none have held my attention quite like this one. The Warmth of Other Suns is eye-opening, thought provoking, and jaw dropping in it's intensity of the Great Migration. Ms. Wilkerson does"
-          },
-          {
-            "id": 11753,
-            "title": "This Lullaby",
-            "relevant": false,
-            "low": false,
-            "evidence": "This was probably one of my favorite Sarah Dessen books. It started out absolutely amazing and was perfect for summer. I think this was probably the funniest book of Dessen's out of all of them and I absolutely loved the characters (especially all of the boys "
-          },
-          {
-            "id": 20432,
-            "title": "Because I Am Furniture",
-            "relevant": false,
-            "low": false,
-            "evidence": "The topic of this book interested me because there aren't too many books that deal with the subject of neglect. The fact that it is written in the form of poetry made it even more interesting. \n Fourteen-year-old Anke's brother and sister bear the brunt of the"
-          },
-          {
-            "id": 17411,
-            "title": "The Maze of Bones  (The 39 Clues, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "A suggestion from Jonah. Fun read."
-          },
-          {
-            "id": 25334,
-            "title": "Nana, Vol. 1 (Nana, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "This is the setup book telling the prologue stories of both Nanas. It kept my interest, and the clothes are very fun. On to book two!"
-          },
-          {
-            "id": 15937,
-            "title": "Fun Home: A Family Tragicomic",
-            "relevant": false,
-            "low": false,
-            "evidence": "I've been getting more into graphic novels and memoirs recently so a graphic memoir sounded pretty appealing to me. I ended up liking this. Not loving, but definitely liking. The dynamic and odd parallels between Alison's father's sexuality and her own were re"
-          },
-          {
-            "id": 23131,
-            "title": "The Scorch Trials (Maze Runner, #2)",
-            "relevant": false,
-            "low": false,
-            "evidence": "7th&up \n Dashner has me fully hooked- from the very first page I eagerly raced along with Thomas and the Gladers as they fought to survive against the Scorch, the Flare infected, and the machinations of WICKED. \n Woe to anyone who comes between me and the near"
-          }
         ]
       },
       "metrics": {
@@ -13940,11 +13398,6 @@
         "GraphEns-lowpen": {
           "ndcg@10": 0.3010299956639812,
           "recall@10": 1.0,
-          "observed-low-hit@10": 0.0
-        },
-        "Graph+Text-L2": {
-          "ndcg@10": 0.0,
-          "recall@10": 0.0,
           "observed-low-hit@10": 0.0
         }
       }
@@ -15697,78 +15150,6 @@
             "low": false,
             "evidence": "THe funny thing is, halfway through the book I really didn't think I liked it. But the last third of the book whipped through all my emotions and I ended up happily liking it. A heartfelt portrait of the desperation of life in the thirties, for those affected "
           }
-        ],
-        "Graph+Text-L2": [
-          {
-            "id": 22827,
-            "title": "Moon Called (Mercy Thompson, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "I really enjoyed this. It's been sitting waiting for it's time for a fair few years now and today was it. \n The world is one where some of the supernatural has been revealed to the world at large, but definitely not all of it. Mercy Thompson is a walker, worki"
-          },
-          {
-            "id": 21676,
-            "title": "Beautiful Creatures (Caster Chronicles, #1)",
-            "relevant": false,
-            "low": true,
-            "evidence": "I'm usually a big fan of paranormal romance books, so I had high hopes when I started reading Beautiful Creatures. I was hoping that it would be a New Vampire Academy or Mortal Instruments type book for me to obsess over. That being said, I was definitely disa"
-          },
-          {
-            "id": 11854,
-            "title": "Painted Faces (Painted Faces, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "5/5 \n Wow, just wow. This book blew me away. Captivating, exhilarating, witty, funny and heartwarming. It was everything I needed and never knew I wanted. The concept was so unique and so original it is definitely an unconventional love story that will have yo"
-          },
-          {
-            "id": 8682,
-            "title": "Nova and Quinton: No Regrets (Nova, #3)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Honestly I have mixed feelings about this book....it just didn't work for me. And the only reason I'm giving it 4 stars is based on how much both Nova and Quinton have grown since the very first book. They both conquered their fears and are learning how to liv"
-          },
-          {
-            "id": 5423,
-            "title": "Scare Crow (Crow's Row, #2)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Ok, there was SO much going on in this book. It's not a book you can go into lightly...you have to stay on top of it and pay attention! \n Fist of all, I have to once again wax poetic about how much I love dual POV books. LOVE!!!! They make me squeal with glee."
-          },
-          {
-            "id": 24587,
-            "title": "Tempted (Eternal Guardians, #3)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Yet again a fabulous ride through the argonauts world, these books are exciting and enticing all the way through, but the endings are something else. \n If you loved the bdb books you will love these. \n Given this 5 stars as characther development, angst, roman"
-          },
-          {
-            "id": 17886,
-            "title": "Royally Screwed (Royally, #1)",
-            "relevant": true,
-            "low": false,
-            "evidence": "ARC provided by author in exchanged for an honest review \n Emma Chase never ceases to amaze me as she continues to deliver swoonworthy romances that always sets my heart to flutter. She has royally screwed me over as I am head over heels in love with Nicholas "
-          },
-          {
-            "id": 2923,
-            "title": "Before I Die",
-            "relevant": false,
-            "low": false,
-            "evidence": "I feel as though I should re-read this...maybe soon?"
-          },
-          {
-            "id": 25315,
-            "title": "Gabriel's Mate (Scanguards Vampires, #3)",
-            "relevant": false,
-            "low": false,
-            "evidence": "There was a lot going on in this book... I was confused more than once. I also have to say if I hadn't read another series (which I won't name here because it'll ruin the ending) I might have been freaked out about this one."
-          },
-          {
-            "id": 5055,
-            "title": "The Best Man (Blue Heron, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Not my cuppa."
-          }
         ]
       },
       "metrics": {
@@ -15891,11 +15272,6 @@
           "ndcg@10": 0.0,
           "recall@10": 0.0,
           "observed-low-hit@10": 0.2
-        },
-        "Graph+Text-L2": {
-          "ndcg@10": 0.3333333333333333,
-          "recall@10": 1.0,
-          "observed-low-hit@10": 0.1
         }
       }
     },
@@ -17644,78 +17020,6 @@
             "low": false,
             "evidence": "I've seen a lot of mixed opinions about The Heir and The Crown, so I was pleasantly surprised to find that I really enjoyed reading this one! Much like the first three books, The Heir was a simple and fluffy read, but one that was still very entertaining. \n I "
           }
-        ],
-        "Graph+Text-L2": [
-          {
-            "id": 23022,
-            "title": "The Glass Castle",
-            "relevant": false,
-            "low": false,
-            "evidence": "An amazingly good story about an amazingly dysfunctional family. On one hand, you can't believe they all survived, and on the other hand, there's no whining. Really great read."
-          },
-          {
-            "id": 20289,
-            "title": "Shōgun (Asian Saga, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "I first read this book as a freshman in high school. It left a a lasting impression on me because its accurate portrayal of the samurai life and the high standards of honor, service, and self-discipline was a stark contrast to what I was going through in the c"
-          },
-          {
-            "id": 76,
-            "title": "The Family Fang",
-            "relevant": false,
-            "low": false,
-            "evidence": "There's a lot to like and a lot to think about in this book which is about the role of art in life and life in art and the difficulties of distinguishing one from another. Unfortunately, the book ultimately fell flat for me because the characters never became "
-          },
-          {
-            "id": 10345,
-            "title": "In the Night Garden (The Orphan's Tales, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "It's hard for me to rate this book, because it's very clear when you come to the end that the second volume will be a continuation of the same story. Still, I will say that Valente is very clever (and sometimes maddening) in the way she has entwined all these "
-          },
-          {
-            "id": 12204,
-            "title": "Ubik",
-            "relevant": false,
-            "low": false,
-            "evidence": "One of my personal PKD favorites. A really good story coupled with some of Dick's best descriptions (the staircase scene actually made me feel physically sick) make this one of his top works."
-          },
-          {
-            "id": 8920,
-            "title": "I Heart You, You Haunt Me",
-            "relevant": false,
-            "low": false,
-            "evidence": "This book was really good. I thought it would be about something else since I don't read summaries but it was a easy read. One of those books like \"Crank\" that has \n two or three words \n and it types a story \n like this the \n whole \n time. \n It was about a gir"
-          },
-          {
-            "id": 6857,
-            "title": "If You Could Be Mine",
-            "relevant": false,
-            "low": false,
-            "evidence": "Good idea, not so great plot wise."
-          },
-          {
-            "id": 6103,
-            "title": "Dairy Queen (Dairy Queen, #1)",
-            "relevant": true,
-            "low": false,
-            "evidence": "Colour me surprised! Or not. Dairy Queen looks deceptively fluffy, but it masks a great coming-of-age story... with a lot of cows and American football. Certainly things I wouldn't normally be interested in. \n I genuinely liked D.J. and thought her family trou"
-          },
-          {
-            "id": 9591,
-            "title": "Through the Woods",
-            "relevant": false,
-            "low": false,
-            "evidence": "Beautiful, eerie, and creepy as hell. The artwork is what makes these stories."
-          },
-          {
-            "id": 10441,
-            "title": "The Winner's Crime (The Winner's Trilogy, #2)",
-            "relevant": false,
-            "low": false,
-            "evidence": "This book was torture. And right now I wish Kestrel's father had died fighting, that fucking bastard! \n Verex and Risha are the cutest, I hope we get to see more about her in the third book! I wished Verex and Kestrel became best buds, they would make an aweso"
-          }
         ]
       },
       "metrics": {
@@ -17837,11 +17141,6 @@
         "GraphEns-lowpen": {
           "ndcg@10": 0.0,
           "recall@10": 0.0,
-          "observed-low-hit@10": 0.0
-        },
-        "Graph+Text-L2": {
-          "ndcg@10": 0.31546487678572877,
-          "recall@10": 1.0,
           "observed-low-hit@10": 0.0
         }
       }
@@ -19589,78 +18888,6 @@
             "low": false,
             "evidence": "I have never actively watched Star Trek and first encountered him as Sheldon's nemesis on Big Bang theory. So for me many of the Star Trek references lead to searches on IMDB/Wikipedia. I still enjoyed reading this book that came with the latest humble bundle."
           }
-        ],
-        "Graph+Text-L2": [
-          {
-            "id": 316,
-            "title": "Wildwood (Wildwood Chronicles, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "4/5th&up \n Wow. I really enjoyed this well-crafted, totally absorbing, can't-put-it-down fantasy adventure novel. Everything about this book was rich- the language, the world, the illustrations, the characters, the story-line, everything! While it owes a lot t"
-          },
-          {
-            "id": 10884,
-            "title": "The Peripheral",
-            "relevant": false,
-            "low": false,
-            "evidence": "This book has lots to like. I haven't read any Gibson prior to this, but I would definitely read some more. It took a while for the plot mechanism to sink in for me: People from a distant future contact people from a not-so-distant future, thereby divorcing th"
-          },
-          {
-            "id": 13073,
-            "title": "The Winner's Crime (The Winner's Trilogy, #2)",
-            "relevant": false,
-            "low": false,
-            "evidence": "I can only say that I loved it and my heart is broken. \n Kestrel angered me a bit in this book. I realize that she lied to protect Arin, at least she thought it was better that way. In my opinion it would have been much easier if they had spoken openly with ea"
-          },
-          {
-            "id": 16751,
-            "title": "The Hammer of Thor (Magnus Chase and the Gods of Asgard, #2)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Hilarious. I love the humor and this series, and I'm learning so much about Norse mythology. Also, gender fluid character! More thoughts later!"
-          },
-          {
-            "id": 10285,
-            "title": "The Girl With All the Gifts",
-            "relevant": false,
-            "low": false,
-            "evidence": "Overall a strong story but the strength of the narrative slips a little here and there."
-          },
-          {
-            "id": 940,
-            "title": "The Chronicles of Narnia (Chronicles of Narnia, #1-7)",
-            "relevant": false,
-            "low": false,
-            "evidence": "I gave this series only four stars because it's not so creative and The Horse And His Boy is BOOORINGGGGGGGG!!!!!!!! \n My favourite among the books are The Silver Chair! Although people say it's boring, I DON'T CARE. \n Overall, it's a good book, IF ONLY MR. LE"
-          },
-          {
-            "id": 14437,
-            "title": "The Time Machine",
-            "relevant": false,
-            "low": false,
-            "evidence": "This has to be the first time travel story. If anyone knows of something that predates it please let me know. I read this years ago and definitely plan to revisit it soon."
-          },
-          {
-            "id": 3167,
-            "title": "The Things They Carried",
-            "relevant": false,
-            "low": false,
-            "evidence": "This is difficult for me to rate. On one hand I loved it, on another I didn't. Regardless, it made me think. It made me thankful for my life. It made me open my eyes a little wider. For that, I rate it a 4."
-          },
-          {
-            "id": 13217,
-            "title": "In a Dark, Dark Wood",
-            "relevant": false,
-            "low": false,
-            "evidence": "Not as amazing as The Woman in Cabin 10, but certainly a solid, well written mystery. Even though this main character is a lot more likable than the one in that book, they are both a bit slow to get things. Nora is slower yet, actually. I had figured out the c"
-          },
-          {
-            "id": 1932,
-            "title": "The Madman’s Daughter (The Madman’s Daughter, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Blah. Nothing here to keep me interested. Maybe I will try again another time."
-          }
         ]
       },
       "metrics": {
@@ -19780,11 +19007,6 @@
           "observed-low-hit@10": 0.0
         },
         "GraphEns-lowpen": {
-          "ndcg@10": 0.0,
-          "recall@10": 0.0,
-          "observed-low-hit@10": 0.0
-        },
-        "Graph+Text-L2": {
           "ndcg@10": 0.0,
           "recall@10": 0.0,
           "observed-low-hit@10": 0.0
@@ -21534,78 +20756,6 @@
             "low": false,
             "evidence": "An epic tale of good versus evil. The tale begins with a scullion boy in a castle who wants more for his life, but doesn't know how to get it. He is curious, but also innately kind and thoughtful. Acquiring guides along the way, the boy begins to learn, finds "
           }
-        ],
-        "Graph+Text-L2": [
-          {
-            "id": 24308,
-            "title": "Ill Wind (Weather Warden, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Very good, quick read. The magic system is interesting, and the people do interesting things with it. I'm not precisely sure what more to say, aside from \"this was fun\"."
-          },
-          {
-            "id": 22776,
-            "title": "Crime and Punishment",
-            "relevant": false,
-            "low": false,
-            "evidence": "The populist plot summary/marketing plug for this book on the back cover was laughable. There is not much of a plot, but it has internal suffering galore. And a menacing interview with the detective on the case half way through which had all the power of the r"
-          },
-          {
-            "id": 5414,
-            "title": "Nothing Can Possibly Go Wrong",
-            "relevant": false,
-            "low": false,
-            "evidence": "This graphic novel is a super quick read, but it is so much fun! When evil cheerleaders (are there any other kind?) pit themselves against the proudly geeky robotics team, chaos is bound to ensue. No one expects that in the aftermath of said bedlam the two gro"
-          },
-          {
-            "id": 22115,
-            "title": "A Clash of Kings (A Song of Ice and Fire, #2)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Find all of my reviews at: http://52bookminimum.blogspot.com/ \n Once again, I'm reading the box set, so this is not a \"real\" review (yes, I know it's a stretch to say any of the rest of my reviews are real reviews as well). \n This is where the fun begins. The "
-          },
-          {
-            "id": 24676,
-            "title": "The Dragonbone Chair (Memory, Sorrow, and Thorn, #1)",
-            "relevant": true,
-            "low": false,
-            "evidence": "An epic tale of good versus evil. The tale begins with a scullion boy in a castle who wants more for his life, but doesn't know how to get it. He is curious, but also innately kind and thoughtful. Acquiring guides along the way, the boy begins to learn, finds "
-          },
-          {
-            "id": 3682,
-            "title": "Taken (Alex Verus, #3)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Another enjoyable book in this urban fantasy series. The mystery was interesting, and I enjoyed seeing the continued focus on the orders of magic within Jacka's world. It was also great to see the core supporting cast increase; I look forward to seeing where t"
-          },
-          {
-            "id": 10267,
-            "title": "Life Sucks",
-            "relevant": false,
-            "low": false,
-            "evidence": "I really enjoyed the realistic take on the whole vampire mythos. I would cheerfully read another volume or six."
-          },
-          {
-            "id": 23550,
-            "title": "Dreadnought (The Clockwork Century, #2)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Another page turner from Ms. Priest. The story bogs down a bit in the middle, but not terrribly so. Priest's lyrical prose gets you through to a quite satisfying edge of your seat climax. All in all a winner."
-          },
-          {
-            "id": 22005,
-            "title": "The Hostile Hospital (A Series of Unfortunate Events, #8)",
-            "relevant": false,
-            "low": false,
-            "evidence": "One of the things that keeps the story new and exciting with every book is random changes. The orphans, for the first time, aren't staying with a family member. Mr Poe never makes an appearance and they are 100% on their own for the first time."
-          },
-          {
-            "id": 4905,
-            "title": "London Falling (Shadow Police, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "A superb first book in a new urban fantasy series. It's got at least four great things going for it: \n 1.) Its take on urban fantasy is unique and scary. This isn't standard ghosts, vampires, and werewolves, but instead a modern and innovative take on the genr"
-          }
         ]
       },
       "metrics": {
@@ -21726,11 +20876,6 @@
         },
         "GraphEns-lowpen": {
           "ndcg@10": 0.2890648263178879,
-          "recall@10": 1.0,
-          "observed-low-hit@10": 0.0
-        },
-        "Graph+Text-L2": {
-          "ndcg@10": 0.38685280723454163,
           "recall@10": 1.0,
           "observed-low-hit@10": 0.0
         }
@@ -23484,78 +22629,6 @@
             "low": false,
             "evidence": "Great book... Errr I mean books. This is a nice omnibus of a trilogy. The first half of the first book draws you in even when it gets bizarre and alien. The three gender aliens and their merging with the human race to save us touches both racism and sexism. Go"
           }
-        ],
-        "Graph+Text-L2": [
-          {
-            "id": 10247,
-            "title": "More Happy Than Not",
-            "relevant": false,
-            "low": false,
-            "evidence": "This book was one of the best books I read in 2015 and one of the best realistic fiction books I've read in a long time! \n One of the things that really compelled me about this books is the fact that it takes place in the near future, which I thought was reall"
-          },
-          {
-            "id": 21857,
-            "title": "A Game of Thrones (A Song of Ice and Fire, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "After spending years of occasionally reading reviews of this book on amazon or goodreads and forever remaining sceptical, and after watching the first episode of the TV series and finding it somewhat oversexualised, I eventually gave the kindle sample a try. A"
-          },
-          {
-            "id": 15401,
-            "title": "The Sudden Appearance of Hope",
-            "relevant": false,
-            "low": false,
-            "evidence": "This was quite fascinating. Interesting writing style with inventive story. Stream of consciousness that was not in the slightest annoying and, for once, actually gave weight and emotion to the story."
-          },
-          {
-            "id": 9494,
-            "title": "The Fever",
-            "relevant": false,
-            "low": false,
-            "evidence": "Another strong effort from Abbott. This is a good mystery where the author does a fine job building and maintaining an unsettling, creepy atmosphere. The plot twists are creative but not implausible. The way the community reacts to the sudden seizure epidemic "
-          },
-          {
-            "id": 22588,
-            "title": "The Dervish House",
-            "relevant": false,
-            "low": false,
-            "evidence": "It was pretty okay. Fairly interesting ideas around the nanotech and the role of faith in society. Also, we started with some rather nice prose, but I don't recall being struck by anything further on. \n I think the story was marred by having 6 characters, some"
-          },
-          {
-            "id": 14885,
-            "title": "Grief is the Thing with Feathers",
-            "relevant": false,
-            "low": false,
-            "evidence": "A unique book that lands somewhere between poetry and prose. A very moving and unexpectedly funny story about a man and his sons dealing with the death of their wife/mother."
-          },
-          {
-            "id": 22859,
-            "title": "Locke & Key, Vol. 3: Crown of Shadows (Locke & Key, #3)",
-            "relevant": false,
-            "low": false,
-            "evidence": "Better than the first two volumes. Mostly because fewer shitty things happen/there aren't as many shitty people around."
-          },
-          {
-            "id": 17658,
-            "title": "Someone Comes to Town, Someone Leaves Town",
-            "relevant": false,
-            "low": false,
-            "evidence": "Really more of a 3.5. I quite liked it - it was really creative and unique, but I found that the two plots didn't quite jive together. Definitely glad I read it though - thanks for the gift Deej!!"
-          },
-          {
-            "id": 21262,
-            "title": "Lady Audley's Secret",
-            "relevant": false,
-            "low": false,
-            "evidence": "Are you looking for a Halloweeny read, but you're not really all that into monsters, paranormal creatures, or horror? Do you love Gothic manors, frequent thunderstorms, and vaguely reddish glows cast over larger-than-lifesize portraits of people who look unset"
-          },
-          {
-            "id": 24354,
-            "title": "Midnight Riot (Peter Grant, #1)",
-            "relevant": false,
-            "low": false,
-            "evidence": "I avoided this series because of the comparisons to The Dresden Files, which is not my favorite. Well, I was wrong, and this series is delightful!"
-          }
         ]
       },
       "metrics": {
@@ -23678,11 +22751,6 @@
           "ndcg@10": 1.0,
           "recall@10": 1.0,
           "observed-low-hit@10": 0.0
-        },
-        "Graph+Text-L2": {
-          "ndcg@10": 0.0,
-          "recall@10": 0.0,
-          "observed-low-hit@10": 0.0
         }
       }
     }
@@ -23702,147 +22770,5 @@
   "candidate_count_range": [
     100,
     103
-  ],
-  "l2": {
-    "model": "Graph+Text-L2",
-    "parent": "GraphEns-hybrid",
-    "users": 12,
-    "case_results": {
-      "Popularity": {
-        "ndcg@10": 0.1502168181221007,
-        "recall@10": 0.3333333333333333,
-        "observed-low-hit@10": 0.025000000000000005
-      },
-      "ItemCF-positive": {
-        "ndcg@10": 0.29251261052215405,
-        "recall@10": 0.5833333333333334,
-        "observed-low-hit@10": 0.008333333333333333
-      },
-      "ItemCF-all": {
-        "ndcg@10": 0.3268382557009626,
-        "recall@10": 0.5833333333333334,
-        "observed-low-hit@10": 0.016666666666666666
-      },
-      "Shared-B": {
-        "ndcg@10": 0.25367416583387875,
-        "recall@10": 0.5,
-        "observed-low-hit@10": 0.008333333333333333
-      },
-      "lgcn-d128x3": {
-        "ndcg@10": 0.34646703506901927,
-        "recall@10": 0.6666666666666666,
-        "observed-low-hit@10": 0.008333333333333333
-      },
-      "lgcn-d128x3-s2027": {
-        "ndcg@10": 0.2256102567706129,
-        "recall@10": 0.4166666666666667,
-        "observed-low-hit@10": 0.008333333333333333
-      },
-      "lgcn-d128x3-s2028": {
-        "ndcg@10": 0.3282524695820607,
-        "recall@10": 0.75,
-        "observed-low-hit@10": 0.008333333333333333
-      },
-      "lgcn-d128x3-s2029": {
-        "ndcg@10": 0.3474569745360599,
-        "recall@10": 0.75,
-        "observed-low-hit@10": 0.016666666666666666
-      },
-      "lgcn-d128x3-s2030": {
-        "ndcg@10": 0.33052013997378266,
-        "recall@10": 0.6666666666666666,
-        "observed-low-hit@10": 0.008333333333333333
-      },
-      "lgcn-d256x2": {
-        "ndcg@10": 0.3532410860084109,
-        "recall@10": 0.6666666666666666,
-        "observed-low-hit@10": 0.016666666666666666
-      },
-      "lightgcn-neg-s2026": {
-        "ndcg@10": 0.2561466835031892,
-        "recall@10": 0.6666666666666666,
-        "observed-low-hit@10": 0.008333333333333333
-      },
-      "lightgcn-neg-s2027": {
-        "ndcg@10": 0.3258804246662235,
-        "recall@10": 0.6666666666666666,
-        "observed-low-hit@10": 0.0
-      },
-      "lightgcn-neg-s2028": {
-        "ndcg@10": 0.23521123021125157,
-        "recall@10": 0.5,
-        "observed-low-hit@10": 0.008333333333333333
-      },
-      "lightgcn-s2026": {
-        "ndcg@10": 0.3187864738368897,
-        "recall@10": 0.6666666666666666,
-        "observed-low-hit@10": 0.0
-      },
-      "lightgcn-s2027": {
-        "ndcg@10": 0.32233737295960746,
-        "recall@10": 0.75,
-        "observed-low-hit@10": 0.008333333333333333
-      },
-      "lightgcn-s2028": {
-        "ndcg@10": 0.36156432852436843,
-        "recall@10": 0.75,
-        "observed-low-hit@10": 0.008333333333333333
-      },
-      "mf-s2026": {
-        "ndcg@10": 0.17799459589987845,
-        "recall@10": 0.4166666666666667,
-        "observed-low-hit@10": 0.008333333333333333
-      },
-      "GraphEns": {
-        "ndcg@10": 0.33547424012839505,
-        "recall@10": 0.75,
-        "observed-low-hit@10": 0.016666666666666666
-      },
-      "Shared-fusion": {
-        "ndcg@10": 0.25367416583387875,
-        "recall@10": 0.5,
-        "observed-low-hit@10": 0.008333333333333333
-      },
-      "Graph-aspect": {
-        "ndcg@10": 0.3798400095793082,
-        "recall@10": 0.75,
-        "observed-low-hit@10": 0.016666666666666666
-      },
-      "Graph-hybrid": {
-        "ndcg@10": 0.3798400095793082,
-        "recall@10": 0.75,
-        "observed-low-hit@10": 0.016666666666666666
-      },
-      "Graph-hybrid-no-aspect": {
-        "ndcg@10": 0.3532410860084109,
-        "recall@10": 0.6666666666666666,
-        "observed-low-hit@10": 0.016666666666666666
-      },
-      "GraphEns-hybrid": {
-        "ndcg@10": 0.37005727937729677,
-        "recall@10": 0.75,
-        "observed-low-hit@10": 0.016666666666666666
-      },
-      "GraphEns-lowpen": {
-        "ndcg@10": 0.3326850787769675,
-        "recall@10": 0.75,
-        "observed-low-hit@10": 0.016666666666666666
-      },
-      "Graph+Text-L2": {
-        "ndcg@10": 0.21702271488980585,
-        "recall@10": 0.5833333333333334,
-        "observed-low-hit@10": 0.008333333333333333
-      }
-    },
-    "provenance": {
-      "base": "StartLuxAI/StartLux-Decision-0.8B",
-      "base_sha256": "4305599c32928a093da9f0fb6266cbb3303e6082289662c01fba4b8d99d6d4b1",
-      "adapter_sha256": "73a4aefecc8436dbfa8426732eff51c4068bca73efd40c9efab89e579da41f55",
-      "data_sha256": "a3a85805c264e9f271ba5943872adacddeabe96a5db1337174fa12b2159c8c1e",
-      "topk": 30,
-      "ranking": "Batcher network; average both A/B orders; ties keep current order",
-      "inputs": "last 12 train ratings/titles + title and <=200 chars of one train review; no generated profiles",
-      "scope": "Existing fixed demo cases only, not the full-test L2 benchmark"
-    }
-  }
+  ]
 }

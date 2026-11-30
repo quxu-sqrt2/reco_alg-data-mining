@@ -559,7 +559,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
   }
 
   // ---- 推荐结果与四轮展示 ----
-  var L2_CACHE_KEY = 'demo_l2_cache_v7', PROFILE_CACHE_KEY = 'demo_profile_cache_v5';
+  var L2_CACHE_KEY = 'demo_l2_cache_v8_batcher178', PROFILE_CACHE_KEY = 'demo_profile_cache_v5';
   var activeL2Key = null;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function readSession(key){
@@ -587,7 +587,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
     writeSession(L2_CACHE_KEY, out);
   }
   function l2Key(Ls, Ds){
-    return L2Engine.cacheKey(Ls, Ds, [L2Engine.rounds,'eval10-text600-full-profile',cfg.l2_base,cfg.llm_base,cfg.llm_model].join('|'));
+    return L2Engine.cacheKey(Ls, Ds, [L2Engine.rounds,'batcher178-text600-full-profile',cfg.l2_base,cfg.llm_base,cfg.llm_model].join('|'));
   }
 
   function showResult(mode){

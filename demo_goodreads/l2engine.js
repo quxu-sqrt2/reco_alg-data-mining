@@ -1,5 +1,5 @@
 /* L2 重排：先查离线缓存，没有就走在线引擎（/v1/systemone）。
- * 与评测 demo 使用同一套 10 轮、107 对调度；现场展示只取前 4 轮。
+ * 完整调度为 15 轮、178 对；现场展示只取前 4 轮（53 对）。
  * 缓存键 = 喜欢书 idx 排序串 // 不喜欢 idx 排序串 // v1
  */
 (function(){
@@ -21,13 +21,13 @@
   window.L2Sha1 = sha1;
   var RECO = window.RECO, CACHE = window.L2CACHE || {entries:{}, instructions: "Based on the reader's taste profile, which of these two books would the reader enjoy more? Choose the one they'd like better."};
 
-  // ---- 评测 demo 的 Batcher 调度：n=30 时 10 轮 / 107 对，位置 0 按原实现不参与 ----
+  // ---- 修正版 Batcher 调度；首位也参与比较 ----
   function batcherRounds(n){
     if(n<=1) return [];
     var N = Math.pow(2, Math.ceil(Math.log2(n)));
     var last = new Array(N).fill(0), rounds = [];
     function add(i,j){ var d=Math.max(last[i],last[j])+1; while(rounds.length<d) rounds.push([]); rounds[d-1].push([i,j]); last[i]=last[j]=d; }
-    function merge(lo,hi,step){ if(hi-lo>2*step){ merge(lo,hi,2*step); merge(lo+step,hi,2*step); for(var i=lo+step;i<hi-step;i+=2*step) add(i,i+step);} }
+    function merge(lo,hi,step){ if(hi-lo>2*step){ merge(lo,hi,2*step); merge(lo+step,hi,2*step); for(var i=lo+step;i<hi-step;i+=2*step) add(i,i+step);} else add(lo,lo+step); }
     function sortseg(lo,hi){ if(hi-lo<=1) return; var mid=lo+((hi-lo)>>1); sortseg(lo,mid); sortseg(mid,hi); merge(lo,hi,1); }
     sortseg(0,N);
     return rounds.map(function(r){ return r.filter(function(p){return p[0]<n && p[1]<n;}); }).filter(function(r){ return r.length; });
@@ -57,7 +57,7 @@
     cacheKey: function(likes, dislikes, salt){
       var a = likes.slice().sort(function(x,y){return x-y;}).join('|');
       var b = dislikes.slice().sort(function(x,y){return x-y;}).join(',');
-      return sha1(a + '//' + b + '//v1' + (salt ? '//'+salt : '')).slice(0,16);
+      return sha1(a + '//' + b + '//batcher178-v2' + (salt ? '//'+salt : '')).slice(0,16);
     },
     // 返回 {source:'cache'|'online', order:[...idx], detail}
     async rerank(likes, dislikes){
