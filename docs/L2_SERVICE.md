@@ -46,7 +46,7 @@ startlux_service/.venv/bin/python \
     --adapter <下载的 adapter_ep0 路径> \
     --out /data/AI/StartLux-Decision-0.8B-goodreads-s3
 
-# 3. 启动引擎（/llm 默认代理到 Freellmapi 的 localhost:3001）
+# 3. 启动引擎（画像 LLM 默认直连网关；/llm 代理仍可选用）
 nohup startlux_service/.venv/bin/python \
     scripts/serve_l2_engine.py \
     --model /data/AI/StartLux-Decision-0.8B-goodreads-s3 \
@@ -71,7 +71,7 @@ cd demo_goodreads && python3 -m http.server 8901   # 然后访问 http://127.0.0
 - 默认 `127.0.0.1:18090`，`--max-batch 32 --min-batch 8 --batch-window-ms 0`（单用户不空等；多请求压测可显式设置等待窗口）。
 - 按修正版 15 轮 / 178 对调度预录真实多问题 Graph：问题数去重为 `8/9/10/11/12/13/14/15`，长度档覆盖到 1024，共 72 个 shape。
 - 启动时执行真实长度候选的 Graph/eager 概率自检与逐 shape 预热；失败会明确回退 eager。首页现场模式只取前 5 轮（`15/14/14/10/9`，62 对）。
-- 画像默认经 `/llm/*` 代理到 Freellmapi（`http://localhost:3001`），保留完整提示词与 120 词要求，并显式发送 `thinking: {type: disabled}`。本地小模型试验因画像质量不足，不作为默认；如需自行实验可用 `LLM_UPSTREAM` 覆盖。
+- 画像默认直连 `https://az.gptplus5.com/v1`，模型为 `deepseek-v4-flash`；保留完整提示词与 120 词要求，并显式发送 `thinking: {type: disabled}`。密钥只放在 ignored 的 `local_config.js` 或浏览器设置中。网关已验证 CORS；如需改用其它上游，仍可通过 `/llm/*` 代理与 `LLM_UPSTREAM` 覆盖。
 - 监听 backlog 256（默认 5 会在高并发新连接下 RST）。
 - 崩溃自愈：`while true; do <启动命令>; sleep 3; done` 包一层即可
   （5070 Ti 多 CUDA 任务并发时偶发 SIGILL，独占显卡稳定）。

@@ -80,8 +80,8 @@ python scripts/run_goodreads_sampled_benchmark.py --device cuda \
 互动展示从 [首页推荐](demo_goodreads/home.html) 开始：书店式书架（每本书有 AI 插图、
 中英双语书名与简介），「▲ 想读 / ▼ 没兴趣」投票，点卡进详情页，满 3 票出推荐；
 L2 现场模式使用完整的 15 轮 / 178 对 Batcher 网络，默认取前 5 轮（62 对）并复用 CUDA Graph 优化，只显示轻量轮次进度，完成立即出结果。本机 6 次稳态端到端实测 p50 约 514 ms（不含画像 LLM 与浏览器渲染）。
-投票后即后台预排，切换使用会话缓存。侧边导航直达各分类、页首和推荐区。
-模型配置（画像 LLM + 本地决策网关）在页头「模型设置」中持久化，不入库；
+默认只展示图推荐；主动切换 L2 时才生成画像并执行五轮，结果使用会话缓存。侧边导航直达各分类、页首和推荐区。
+模型配置（画像 LLM + 本地决策网关）在页头「模型设置」中持久化，密钥不入库；画像默认 `deepseek-v4-flash` 并禁用 thinking，选择依据见 `docs/llm_model_selection.json`。
 本地默认文件 `demo_goodreads/local_config.js`（gitignored）可预填。
 打开页面、启动网页服务和切换 L2 的操作见 [用法](demo_goodreads/用法.md)。
 依赖和合并权重准备好后，可用 `bash scripts/start_demo.sh` 一次启动书店与 L2；StartLux 服务源码已随仓库提供。
