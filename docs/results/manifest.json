@@ -16,7 +16,8 @@
     },
     "ab_seed_policy": "per-user SeedSequence([seed, user_id])",
     "adapter": "stage-3",
-    "aggregation": "strict complete user shards"
+    "aggregation": "strict complete user shards",
+    "l1_source": "recomputed from existing frozen scores during the 15/178 rerun; historical top-K not reused"
   },
   "summary": {
     "hybrid": {
@@ -164,22 +165,22 @@
   },
   "files": [
     {
-      "role": "l1_results",
+      "role": "legacy_l1_results",
       "path": "docs/benchmark_v2_results.json",
       "sha256": "f18d4662397ebf540d191a00a49b05021c91909c383f5d034c9c5e194363af97"
     },
     {
-      "role": "l1_selection",
+      "role": "legacy_l1_selection",
       "path": "docs/benchmark_v2_selection.json",
       "sha256": "5bf9d59d36d5b1e91366c6e60bb6de456eb2214e3bb215d06bff37277007f2b9"
     },
     {
-      "role": "l1_environment",
+      "role": "legacy_l1_environment",
       "path": "docs/benchmark_v2_environment.json",
       "sha256": "91a0f38bb69ea74034722e9cd534662284fe356e0234015899c920aeb946c002"
     },
     {
-      "role": "l1_feature_audit",
+      "role": "legacy_l1_feature_audit",
       "path": "docs/benchmark_v2_feature_audit.json",
       "sha256": "c49dd7524b3f53e181655472afbe3ab8cf551fbb7b11e7d973ca2b5dbdff5522"
     },
@@ -196,12 +197,12 @@
     {
       "role": "formal_report",
       "path": "docs/05-图推荐与严格评测.md",
-      "sha256": "cc1ab4fee770825f0dc70932898e96c49691f5b08865a948a4e2632f9570545c"
+      "sha256": "7e4e2e2847ff3641debc04bb7ddfc8ced385d0e6ac75ca5ccfa122e171f230f4"
     },
     {
       "role": "results_index",
       "path": "docs/results/README.md",
-      "sha256": "f8db06a6ee3c2c9f1794e058fb1553215402aee6c8287200f043399fa03abd3a"
+      "sha256": "e6f2dec6641f26bb8978134ab64f7f56b6254759cb598df92507d69fd0ebf40a"
     },
     {
       "role": "demo_catalog",
@@ -212,6 +213,6 @@
   "interpretation": {
     "hybrid": "paired NDCG improvement is significant because its CI excludes zero",
     "ensemble": "point estimate improves but CI includes zero; do not claim significance",
-    "legacy": "10-round / 107-comparison results are historical and not current"
+    "legacy": "historical L1 tables and 10-round / 107-comparison L2 results are not current"
   }
 }

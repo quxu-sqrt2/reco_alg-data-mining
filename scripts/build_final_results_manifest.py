@@ -9,10 +9,10 @@ from l2_evaluation_results import validate_full_test
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = {
-    "l1_results": "docs/benchmark_v2_results.json",
-    "l1_selection": "docs/benchmark_v2_selection.json",
-    "l1_environment": "docs/benchmark_v2_environment.json",
-    "l1_feature_audit": "docs/benchmark_v2_feature_audit.json",
+    "legacy_l1_results": "docs/benchmark_v2_results.json",
+    "legacy_l1_selection": "docs/benchmark_v2_selection.json",
+    "legacy_l1_environment": "docs/benchmark_v2_environment.json",
+    "legacy_l1_feature_audit": "docs/benchmark_v2_feature_audit.json",
     "l2_hybrid": "docs/results/benchmark_v2_l2_15r178_hybrid.json",
     "l2_ensemble": "docs/results/benchmark_v2_l2_15r178_ensemble.json",
     "formal_report": "docs/05-图推荐与严格评测.md",
@@ -42,6 +42,7 @@ def build_manifest(root=ROOT):
             "topk": 30, "schedule": {"type": "network", "rounds": 15, "comparisons_per_user": 178},
             "ab_seed_policy": "per-user SeedSequence([seed, user_id])",
             "adapter": "stage-3", "aggregation": "strict complete user shards",
+            "l1_source": "recomputed from existing frozen scores during the 15/178 rerun; historical top-K not reused",
         },
         "summary": modes,
         "files": [{"role": role, "path": path,
@@ -50,7 +51,7 @@ def build_manifest(root=ROOT):
         "interpretation": {
             "hybrid": "paired NDCG improvement is significant because its CI excludes zero",
             "ensemble": "point estimate improves but CI includes zero; do not claim significance",
-            "legacy": "10-round / 107-comparison results are historical and not current",
+            "legacy": "historical L1 tables and 10-round / 107-comparison L2 results are not current",
         },
     }
 

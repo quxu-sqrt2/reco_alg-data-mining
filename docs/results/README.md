@@ -1,6 +1,6 @@
 # 最终结果文件与口径
 
-本目录是当前权威结果索引。修正版 L2 原始 JSON 集中保存在这里；此前已冻结的 L1 结果仍保留在 `docs/` 原路径，避免无意义复制和多处漂移。`manifest.json` 统一记录所有相关文件的角色与 SHA256。
+本目录是当前权威结果索引。修正版 L2 原始 JSON 集中保存在这里，**每份 JSON 同时包含与其 L2 使用同一批排名的新 L1 指标**。此前 L1 文件保留在 `docs/` 原路径，但只作历史参考，不与新 L2 拼接。`manifest.json` 统一记录所有相关文件的角色与 SHA256。
 
 ## 当前结果
 
@@ -18,10 +18,10 @@ Graph-hybrid 的提升显著；GraphEns 的点估计提升但 CI 含零，不宣
 | `benchmark_v2_l2_15r178_hybrid.json` | Graph-hybrid 全量 6000 人、完整 15 轮、配对区间及分片元数据 |
 | `benchmark_v2_l2_15r178_ensemble.json` | GraphEns 同口径完整结果 |
 | `manifest.json` | 协议、摘要、结果文件和报告/demo 的 SHA256 |
-| `../benchmark_v2_results.json` | 冻结的 L1 主实验结果 |
-| `../benchmark_v2_selection.json` | L1 验证集选择 |
-| `../benchmark_v2_environment.json` | L1 运行环境 |
-| `../benchmark_v2_feature_audit.json` | L1 属性特征审计 |
+| `../benchmark_v2_results.json` | 历史 L1 结果（非当前统一口径） |
+| `../benchmark_v2_selection.json` | 历史 L1 验证集选择 |
+| `../benchmark_v2_environment.json` | 历史 L1 运行环境 |
+| `../benchmark_v2_feature_audit.json` | 历史 L1 属性特征审计 |
 | `../05-图推荐与严格评测.md` | 完整正式实验报告 |
 
 旧 10 轮 / 107 对结果只用于历史追溯，不属于当前权威结果。固定 12 个展示案例的 `docs/profile_l2_demo_results.json` 也不替代这里的 6000 人全量评测。

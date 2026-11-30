@@ -44,4 +44,7 @@ def test_formal_report_contains_final_l2_analysis():
             assert f"{value:.6f}" in report
     assert "区间不含零，提升显著" in report
     assert "点估计提升，但证据不足" in report
+    assert "正式结果（统一重跑口径）" in report
+    assert "历史 L1 结果（非本次统一口径）" in report
+    assert report.index("正式结果（统一重跑口径）") < report.index("历史 L1 结果（非本次统一口径）")
     assert "513.9ms" in report
