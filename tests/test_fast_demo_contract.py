@@ -27,3 +27,6 @@ def test_graph_is_default_and_l2_runs_only_on_demand():
     assert 'model: cfg.llm_model,' in html
     assert "cfg.llm_model = el.querySelector('#cfg-llm-model').value.trim();" in html
     assert 'thinking:{type:\'disabled\'}' in html
+    assert "el.querySelector(id).addEventListener('input', function(){" in html
+    assert html.count('collect(); saveCfg();') >= 4
+    assert 'id="cfg-llm-model" placeholder="模型名称（必填）" required' in html
