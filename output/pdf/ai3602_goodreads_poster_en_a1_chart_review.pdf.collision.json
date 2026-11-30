@@ -1,15 +1,12 @@
 {
   "pdf": "output/pdf/ai3602_goodreads_poster_en_a1_chart_review.pdf",
   "verdict": "PASS",
-  "verification_scope": "title-only edit; full original collision audit not rerun",
-  "method": "exact four-text SVG diff, identical geometry/data, PDF text check and rendered visual inspection",
+  "verification_scope": "lower-label typography edit; full legacy collision audit not rerun",
+  "method": "local Matplotlib label bounding-box checks, PDF text verification and rendered visual inspection",
   "page_count": 1,
-  "titles": [
-    "Fusion Signal Ablation",
-    "Negative-Loss Ablation: Low-Rating Hits",
-    "Negative-Loss Ablation: NDCG@10",
-    "L2 Reranking: Round Ablation"
-  ],
-  "data_geometry_unchanged": true,
+  "upper_titles_restored": true,
+  "lower_font_size": 11.5,
+  "lower_font_weight": "bold",
+  "numeric_inputs_unchanged": true,
   "findings": []
 }
