@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from replay_profile_l2_demo import metrics
+from l2_evaluation_results import load_full_test_table_rows
 
 
 def audit(root=Path('.')):
@@ -33,7 +34,8 @@ def audit(root=Path('.')):
             rows.append(metrics(case, perm))
         for key in rows[0]:
             np.testing.assert_allclose(np.mean([r[key] for r in rows]), report['summary'][str(depth)][key])
-    assert data['catalog']['l2']['table_rows'] == [], 'old-network scores exposed as current full-test L2'
+    expected_rows = load_full_test_table_rows(root)
+    assert data['catalog']['l2']['table_rows'] == expected_rows, 'catalog differs from authoritative 15/178 full-test results'
 
     class References(HTMLParser):
         def handle_starttag(self, tag, attrs):
