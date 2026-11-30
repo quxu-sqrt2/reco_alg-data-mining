@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "protocol": {
+    "name": "Goodreads protocol v2",
+    "split": "test",
+    "users": 6000,
+    "catalog": 23551,
+    "user_sample_seed": 2026,
+    "l2_seed": 0,
+    "topk": 30,
+    "schedule": {
+      "type": "network",
+      "rounds": 15,
+      "comparisons_per_user": 178
+    },
+    "ab_seed_policy": "per-user SeedSequence([seed, user_id])",
+    "adapter": "stage-3",
+    "aggregation": "strict complete user shards"
+  },
+  "summary": {
+    "hybrid": {
+      "l1": {
+        "recall@10": 0.0335846083739265,
+        "ndcg@10": 0.032937064766886875,
+        "recall@20": 0.05866908528438009,
+        "ndcg@20": 0.039780791011644015,
+        "recall@200": 0.23954252259043118,
+        "observed-low-hit@10": 0.0015833333333333337,
+        "coverage@10": 0.21289966455776824,
+        "users": 6000
+      },
+      "l2": {
+        "recall@10": 0.037763416242336784,
+        "ndcg@10": 0.03654574678089829,
+        "recall@20": 0.05838905511867508,
+        "ndcg@20": 0.04192074510482808,
+        "recall@200": 0.23954252259043118,
+        "observed-low-hit@10": 0.0016333333333333334,
+        "coverage@10": 0.1802471232644049,
+        "users": 6000
+      },
+      "paired_ndcg@10": {
+        "delta": 0.003608682014011416,
+        "ci95": [
+          0.0009184183782956474,
+          0.006306603964560808
+        ]
+      },
+      "selected_rounds_ndcg@10": {
+        "3": 0.035152578547713496,
+        "5": 0.03531033037326546,
+        "15": 0.03654574678089829
+      },
+      "shards": [
+        {
+          "user_offset": 0,
+          "users": 1400,
+          "pairs_chunk": 384
+        },
+        {
+          "user_offset": 1400,
+          "users": 1200,
+          "pairs_chunk": 192
+        },
+        {
+          "user_offset": 2600,
+          "users": 1000,
+          "pairs_chunk": 192
+        },
+        {
+          "user_offset": 3600,
+          "users": 800,
+          "pairs_chunk": 384
+        },
+        {
+          "user_offset": 4400,
+          "users": 600,
+          "pairs_chunk": 128
+        },
+        {
+          "user_offset": 5000,
+          "users": 500,
+          "pairs_chunk": 384
+        },
+        {
+          "user_offset": 5500,
+          "users": 500,
+          "pairs_chunk": 384
+        }
+      ]
+    },
+    "ensemble": {
+      "l1": {
+        "recall@10": 0.03772988251945753,
+        "ndcg@10": 0.03575495265809231,
+        "recall@20": 0.06535118488977695,
+        "ndcg@20": 0.04369040755804174,
+        "recall@200": 0.27039226851808346,
+        "observed-low-hit@10": 0.0015999999999999999,
+        "coverage@10": 0.17808161012271242,
+        "users": 6000
+      },
+      "l2": {
+        "recall@10": 0.04103852381174411,
+        "ndcg@10": 0.03800836644784027,
+        "recall@20": 0.06559312521880811,
+        "ndcg@20": 0.04496761928102293,
+        "recall@200": 0.27039226851808346,
+        "observed-low-hit@10": 0.001666666666666667,
+        "coverage@10": 0.17285890195745404,
+        "users": 6000
+      },
+      "paired_ndcg@10": {
+        "delta": 0.002253413789747961,
+        "ci95": [
+          -0.0004278628179681451,
+          0.0049530115486346735
+        ]
+      },
+      "selected_rounds_ndcg@10": {
+        "3": 0.03725896240255377,
+        "5": 0.03777375946808504,
+        "15": 0.03800836644784027
+      },
+      "shards": [
+        {
+          "user_offset": 0,
+          "users": 1400,
+          "pairs_chunk": 384
+        },
+        {
+          "user_offset": 1400,
+          "users": 1200,
+          "pairs_chunk": 384
+        },
+        {
+          "user_offset": 2600,
+          "users": 1000,
+          "pairs_chunk": 192
+        },
+        {
+          "user_offset": 3600,
+          "users": 800,
+          "pairs_chunk": 384
+        },
+        {
+          "user_offset": 4400,
+          "users": 600,
+          "pairs_chunk": 128
+        },
+        {
+          "user_offset": 5000,
+          "users": 500,
+          "pairs_chunk": 384
+        },
+        {
+          "user_offset": 5500,
+          "users": 500,
+          "pairs_chunk": 384
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "role": "l1_results",
+      "path": "docs/benchmark_v2_results.json",
+      "sha256": "f18d4662397ebf540d191a00a49b05021c91909c383f5d034c9c5e194363af97"
+    },
+    {
+      "role": "l1_selection",
+      "path": "docs/benchmark_v2_selection.json",
+      "sha256": "5bf9d59d36d5b1e91366c6e60bb6de456eb2214e3bb215d06bff37277007f2b9"
+    },
+    {
+      "role": "l1_environment",
+      "path": "docs/benchmark_v2_environment.json",
+      "sha256": "91a0f38bb69ea74034722e9cd534662284fe356e0234015899c920aeb946c002"
+    },
+    {
+      "role": "l1_feature_audit",
+      "path": "docs/benchmark_v2_feature_audit.json",
+      "sha256": "c49dd7524b3f53e181655472afbe3ab8cf551fbb7b11e7d973ca2b5dbdff5522"
+    },
+    {
+      "role": "l2_hybrid",
+      "path": "docs/results/benchmark_v2_l2_15r178_hybrid.json",
+      "sha256": "06a5c7cf4c5563b922cc5721b2ad10f31e80ffc62653d5fb6e490ce98cadb071"
+    },
+    {
+      "role": "l2_ensemble",
+      "path": "docs/results/benchmark_v2_l2_15r178_ensemble.json",
+      "sha256": "743c46fa88eedf5570d7518597dc8acc681f1736e6a642e1f84102f7230f1ff1"
+    },
+    {
+      "role": "formal_report",
+      "path": "docs/05-图推荐与严格评测.md",
+      "sha256": "cc1ab4fee770825f0dc70932898e96c49691f5b08865a948a4e2632f9570545c"
+    },
+    {
+      "role": "results_index",
+      "path": "docs/results/README.md",
+      "sha256": "f8db06a6ee3c2c9f1794e058fb1553215402aee6c8287200f043399fa03abd3a"
+    },
+    {
+      "role": "demo_catalog",
+      "path": "demo_goodreads/catalog.json",
+      "sha256": "baeb3c004ee4d6477d7a4123c5bb5b0e56e8b04bf5dd69eb0a644035f9320cd2"
+    }
+  ],
+  "interpretation": {
+    "hybrid": "paired NDCG improvement is significant because its CI excludes zero",
+    "ensemble": "point estimate improves but CI includes zero; do not claim significance",
+    "legacy": "10-round / 107-comparison results are historical and not current"
+  }
+}

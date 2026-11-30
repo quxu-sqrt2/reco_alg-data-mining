@@ -5,7 +5,7 @@
 > 在 L1（GraphEns 图集成 / Graph-hybrid）之上，用 0.8B 决策模型做两两选择重排。
 > Graph-hybrid + stage-3：NDCG@10 **0.032937 → 0.036546**，配对 Δ=+0.003609，95% CI [+0.000918, +0.006307]，显著。
 > GraphEns + stage-3：NDCG@10 **0.035755 → 0.038008**，配对 Δ=+0.002253，95% CI [-0.000428, +0.004953]，点估计提升但显著性不足。
-> 原始结果：`docs/benchmark_v2_l2_15r178_hybrid.json` 与 `docs/benchmark_v2_l2_15r178_ensemble.json`。
+> 原始结果：`docs/results/benchmark_v2_l2_15r178_hybrid.json` 与 `docs/results/benchmark_v2_l2_15r178_ensemble.json`。
 
 ## 架构
 

@@ -3,7 +3,7 @@ import json
 import math
 from pathlib import Path
 
-RESULT_FILE = "docs/benchmark_v2_l2_15r178_ensemble.json"
+RESULT_FILE = "docs/results/benchmark_v2_l2_15r178_ensemble.json"
 
 
 def validate_full_test(result, expected_mode="ensemble"):

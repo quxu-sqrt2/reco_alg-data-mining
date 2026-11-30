@@ -9,7 +9,7 @@
     10
   ],
   "scope": "12 fixed cases plus 6000-user repaired-network full-test results",
-  "full_test_results": "docs/benchmark_v2_l2_15r178_ensemble.json",
+  "full_test_results": "docs/results/benchmark_v2_l2_15r178_ensemble.json",
   "summary": {
     "0": {
       "ndcg@10": 0.05393098779358496,
@@ -36,7 +36,7 @@
     }
   },
   "files": {
-    "demo_goodreads/home.html": "4ef2c91374ffc424678a4f9a19529afdc81d1d02ec986b0f16bf4bc8d262e9a3",
+    "demo_goodreads/home.html": "dcf9e019a3bea0f082a886dc0fe768dc140937c2642e4409478e21199fa2430a",
     "demo_goodreads/l2engine.js": "bb22c5840e9f1b1ec1350115c0ecde8eb22ea77cccae70b41f34ad8937f11122",
     "docs/profile_l2_demo_results.json": "949228580bbb86a25699cdbc845016159537de4f2ad171709aba3d7a4fc67451"
   }
