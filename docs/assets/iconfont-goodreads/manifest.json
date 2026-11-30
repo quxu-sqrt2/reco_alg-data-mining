@@ -1,0 +1,89 @@
+{
+  "source": "iconfont 阿里巴巴矢量图标库",
+  "sourceUrl": "https://www.iconfont.cn/",
+  "retrievedAt": "2026-11-30",
+  "licenseNote": "Icon copyright and reuse terms remain with the original authors and iconfont. Verify terms before redistribution.",
+  "icons": {
+    "books": {
+      "id": 6966762,
+      "name": "Open book _2px",
+      "userId": 5236983,
+      "repositoryId": 143026,
+      "query": "open book",
+      "searchUrl": "https://www.iconfont.cn/search/index?searchType=icon&q=open%20book",
+      "viewBox": "0 0 1024 1024"
+    },
+    "positive": {
+      "id": 372255,
+      "name": "cc-star-o",
+      "userId": 40471,
+      "repositoryId": 10107,
+      "query": "star",
+      "searchUrl": "https://www.iconfont.cn/search/index?searchType=icon&q=star",
+      "viewBox": "0 0 1024 1024"
+    },
+    "negative": {
+      "id": 5832980,
+      "name": "dislike-1",
+      "userId": 202523,
+      "repositoryId": 58939,
+      "query": "dislike",
+      "searchUrl": "https://www.iconfont.cn/search/index?searchType=icon&q=dislike",
+      "viewBox": "0 0 1057 1024"
+    },
+    "graph": {
+      "id": 9161102,
+      "name": "icon-暂无共享",
+      "userId": 3895329,
+      "repositoryId": 168568,
+      "query": "neural network",
+      "searchUrl": "https://www.iconfont.cn/search/index?searchType=icon&q=neural%20network",
+      "viewBox": "0 0 1061 1024"
+    },
+    "similarity": {
+      "id": 1226808,
+      "name": "link",
+      "userId": 940,
+      "repositoryId": 167,
+      "query": "link",
+      "searchUrl": "https://www.iconfont.cn/search/index?searchType=icon&q=link",
+      "viewBox": "0 0 1025 1024"
+    },
+    "profile": {
+      "id": 18986833,
+      "name": "user_profile",
+      "userId": 6856114,
+      "repositoryId": 247353,
+      "query": "user profile",
+      "searchUrl": "https://www.iconfont.cn/search/index?searchType=icon&q=user%20profile",
+      "viewBox": "0 0 1024 1024"
+    },
+    "shield": {
+      "id": 28661063,
+      "name": "Shield",
+      "userId": 25935,
+      "repositoryId": 365235,
+      "query": "Shield",
+      "searchUrl": "https://www.iconfont.cn/search/index?searchType=icon&q=Shield",
+      "viewBox": "0 0 1024 1024"
+    },
+    "award": {
+      "id": 11132222,
+      "name": "award-o",
+      "userId": 4993249,
+      "repositoryId": 211970,
+      "query": "award",
+      "searchUrl": "https://www.iconfont.cn/search/index?searchType=icon&q=award",
+      "viewBox": "0 0 1024 1024"
+    },
+    "demo": {
+      "id": 27789887,
+      "name": "web-browser.1",
+      "userId": 3897000,
+      "repositoryId": 87237,
+      "query": "web browser",
+      "searchUrl": "https://www.iconfont.cn/search/index?searchType=icon&q=web%20browser",
+      "viewBox": "0 0 1024 1024"
+    }
+  }
+}
