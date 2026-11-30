@@ -1,0 +1,16 @@
+{
+  "source_main": "0dbd46b8306a54b06f6d1e882219c002723d7504",
+  "fast_source": "d83a414",
+  "fast_rounds": 15,
+  "fast_comparisons": 178,
+  "interactive_rounds": 5,
+  "interactive_comparisons": 62,
+  "snapshot_schedule": "same repaired network: 15 rounds / 178 comparisons; interactive first 5 rounds / 62 comparisons",
+  "sha256": {
+    "demo_goodreads/l2engine.js": "bb22c5840e9f1b1ec1350115c0ecde8eb22ea77cccae70b41f34ad8937f11122",
+    "scripts/goodreads_l2_inference.py": "8cec6a20be1edd7e52abd8d93b102f59e1c33b9663dd66ee15a580cc26112742",
+    "tests/test_home_l2_engine.mjs": "49517ec01ebfa788ba37c6782495b9e21da57659ace5a4c654c07d39af9896f4",
+    "demo_goodreads/用法.md": "eb51fa86f2f9a60360c3bd0e087d75fc9cd79744299f60ccaf8d7f9f1d76fa2c"
+  },
+  "home_inline_sha256": "b4670fe55245a1c4249ed29655f50f7a248daace626e3ffddc4cc241deb6d0eb"
+}

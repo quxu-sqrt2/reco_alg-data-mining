@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from replay_profile_l2_demo import metrics, pr3_rounds, replay
+from replay_profile_l2_demo import metrics, pr3_rounds, profile_tiers, replay
 
 
 class NumericPreference:
@@ -33,6 +33,10 @@ def test_exact_pr3_schedule():
     for row in rounds:
         positions = [i for pair in row for i in pair]
         assert len(positions) == len(set(positions))
+
+
+def test_profile_cache_tiers_match_saved_snapshots():
+    assert [tier["rounds"] for tier in profile_tiers()] == [3, 4, 10]
 
 
 def test_labels_never_change_model_requests_or_rankings():

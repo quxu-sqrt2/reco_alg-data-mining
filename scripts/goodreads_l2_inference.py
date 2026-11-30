@@ -95,8 +95,8 @@ def batcher_rounds(n, base_case=True):
 
 
 def evaluation_rounds(n):
-    """The exact schedule used by the published evaluation demo: 10 rounds / 107 pairs for n=30."""
-    return batcher_rounds(n, base_case=False)
+    """Complete Batcher schedule: 15 rounds / 178 pairs for n=30."""
+    return batcher_rounds(n)
 
 
 def rerank(model, candidates, states, texts, batch_size=4, progress=None):

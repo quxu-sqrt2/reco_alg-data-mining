@@ -14,7 +14,6 @@
     "Graph-aspect",
     "Graph-hybrid-no-aspect",
     "Graph-hybrid",
-    "GraphEns",
     "GraphEns"
   ],
   "results": {
@@ -16926,33 +16925,37 @@
       {
         "rounds": 3,
         "label": "精简 · 3 轮",
-        "note": "约 0.6s"
+        "note": "三轮截断，延迟以实测为准"
       },
       {
-        "rounds": 4,
-        "label": "标准 · 4 轮",
-        "note": "约 0.8s，76% 增益"
+        "rounds": 5,
+        "label": "标准 · 5 轮",
+        "note": "现场默认，CUDA Graph 优化"
       },
       {
-        "rounds": 10,
-        "label": "完整 · 10 轮",
-        "note": "约 2s，全部增益"
+        "rounds": 15,
+        "label": "完整 · 15 轮",
+        "note": "178 对，全量指标待重评"
       }
     ],
-    "table_rows": [
-      {
-        "label": "GraphEns + L2 · 3 轮（协议 v2 全量 6000 人）",
-        "ndcg@10": 0.03663
-      },
-      {
-        "label": "GraphEns + L2 · 4 轮（协议 v2 全量 6000 人）",
-        "ndcg@10": 0.03724
-      },
-      {
-        "label": "GraphEns + L2 · 10 轮（协议 v2 全量 6000 人）",
-        "ndcg@10": 0.03704
-      }
-    ],
-    "note": "在线 L2：浏览器直连推理引擎，对 GraphEns top-30 跑 Batcher 排序网络（K=30 共 107 对，轮次越少越快）。全量增益见实验表；案例内 NDCG@10 为当前 30 候选范围实时计算。"
+    "table_rows": [],
+    "note": "在线 L2：浏览器直连推理引擎，对 GraphEns top-30 跑 Batcher 排序网络（K=30 完整 15 轮、178 对，轮次越少越快）。全量指标待重评；案例内 NDCG@10 为当前 30 候选范围实时计算。",
+    "historical_results": {
+      "schedule": "legacy 107 comparisons; not the repaired network",
+      "rows": [
+        {
+          "label": "GraphEns + L2 · 3 轮（协议 v2 全量 6000 人）",
+          "ndcg@10": 0.03663
+        },
+        {
+          "label": "GraphEns + L2 · 4 轮（协议 v2 全量 6000 人）",
+          "ndcg@10": 0.03724
+        },
+        {
+          "label": "GraphEns + L2 · 10 轮（协议 v2 全量 6000 人）",
+          "ndcg@10": 0.03704
+        }
+      ]
+    }
   }
 }

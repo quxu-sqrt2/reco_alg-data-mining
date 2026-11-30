@@ -28,7 +28,6 @@ header.shophead{border-bottom:3px double var(--ink);padding:24px 0 18px}
 .shop-top .nav a{margin-left:16px;text-decoration:none;font-size:14px;color:var(--soft)}
 .shop-top .nav a.on{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}
 h1.title{font-size:40px;margin:12px 0 6px;letter-spacing:2px;font-weight:900}
-h1.title .dot{color:var(--accent)}
 .deck{font-size:15px;line-height:1.7;color:var(--soft);max-width:760px;margin:0}
 
 /* ---- 操作条 ---- */
@@ -155,7 +154,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
         <a href="catalog.html">评测数据</a>
       </span>
     </div>
-    <h1 class="title">找到你的下一本书<span class="dot">。</span></h1>
+    <h1 class="title">找到你的下一本书</h1>
     <p class="deck" id="deck">从 <b id="nbooks">—</b> 本被读者反复讨论的书里逛逛：点书名看详情，「▲ 想读」和「▼ 没兴趣」会训练出你的口味，再让图模型给你挑书。</p>
   </header>
 
@@ -175,8 +174,8 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
   <footer class="method">
     <h3>这份推荐是怎么算的</h3>
     <p>每本书在训练好的 LightGCN 图模型里有一个向量。你的「想读」决定临时偏好方向，「没兴趣」的类别会被压低；
-      推荐先按图上的邻居关系挑出 50 本。切到「L2 四轮重排」时，先用大语言模型把你的投票写成一段读者画像，
-      再由本地的 0.8B 决策模型对前 30 本进行四轮两两比较，给出前 10 本。</p>
+      推荐先按图上的邻居关系挑出 50 本。切到「L2 五轮重排」时，先用大语言模型把你的投票写成一段读者画像，
+      再由本地的 0.8B 决策模型对前 30 本进行五轮两两比较，给出前 10 本。</p>
     <details>
       <summary>这不是离线评测成绩</summary>
       <p>这是冷启动互动展示：临时偏好是当场合成的，没有经过训练。带指标的全量对照见「评测数据」页。</p>
@@ -558,8 +557,8 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
     return text;
   }
 
-  // ---- 推荐结果与四轮展示 ----
-  var L2_CACHE_KEY = 'demo_l2_cache_v7', PROFILE_CACHE_KEY = 'demo_profile_cache_v5';
+  // ---- 推荐结果与五轮展示 ----
+  var L2_CACHE_KEY = 'demo_l2_cache_v8_batcher178_r5', PROFILE_CACHE_KEY = 'demo_profile_cache_v5';
   var activeL2Key = null;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function readSession(key){
@@ -587,7 +586,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
     writeSession(L2_CACHE_KEY, out);
   }
   function l2Key(Ls, Ds){
-    return L2Engine.cacheKey(Ls, Ds, [L2Engine.rounds,'eval10-text600-full-profile',cfg.l2_base,cfg.llm_base,cfg.llm_model].join('|'));
+    return L2Engine.cacheKey(Ls, Ds, [L2Engine.rounds,'batcher178-r5-text600-full-profile',cfg.l2_base,cfg.llm_base,cfg.llm_model].join('|'));
   }
 
   function showResult(mode){
@@ -596,7 +595,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
     activeL2Key = mode === 'l2' ? l2Key(Ls, Ds) : null;
     var html='<div class="section" id="recommendations"><div class="rec-head"><h2>为你挑选</h2>'
       +'<div class="mode-switch"><button class="modebtn'+(mode==='graph'?' on':'')+'" data-mode="graph" type="button">图推荐 · 50 本</button>'
-      +'<button class="modebtn'+(mode==='l2'?' on':'')+'" data-mode="l2" type="button">L2 四轮 · 10 本</button></div></div>'
+      +'<button class="modebtn'+(mode==='l2'?' on':'')+'" data-mode="l2" type="button">L2 五轮 · 10 本</button></div></div>'
       +'<p class="rec-summary">依照你想读的 '+likeTxt+'。<span id="l2-status" class="mini"></span><div class="l2-progress" id="l2-progress"><div class="fill" id="l2-fill"></div></div></p>'
       +'<div class="rule"></div><div class="grid" id="rec-grid"></div></div>';
     document.getElementById('results').innerHTML = html;
@@ -688,7 +687,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
   function renderL2Done(entry){
     renderL2Grid(entry.order);
     var st = document.getElementById('l2-status');
-    if(st) st.textContent = '四轮重排完成 · '+(entry.profileKind || '模板画像')+' · 结果已缓存';
+    if(st) st.textContent = '五轮重排完成 · '+(entry.profileKind || '模板画像')+' · 结果已缓存';
     showProfileText(entry.profile);
     var bar = document.getElementById('l2-progress'), fill = document.getElementById('l2-fill');
     if(bar && fill){ fill.style.width='100%'; bar.style.display='none'; }
@@ -700,7 +699,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
   function markL2Ready(key){
     var btn = document.querySelector('.modebtn[data-mode="l2"]');
     if(btn && activeL2Key === key && l2Memo[key] && l2Memo[key].done && l2Memo[key].order){
-      btn.textContent = 'L2 四轮 · 10 本 ✓'; btn.title = '已预排完成';
+      btn.textContent = 'L2 五轮 · 10 本 ✓'; btn.title = '已预排完成';
     }
   }
   function showProfileText(profile){
@@ -742,7 +741,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
     renderL2Grid(entry.candidates.slice(0,10));
     if(entry.completed) updateL2Progress(entry.completed, entry.total);
     else{
-      st.textContent = 'L2 四轮重排中…';
+      st.textContent = 'L2 五轮重排中…';
       document.getElementById('l2-progress').style.display = 'block';
     }
   }
