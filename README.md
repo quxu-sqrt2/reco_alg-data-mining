@@ -75,8 +75,16 @@ python scripts/run_goodreads_sampled_benchmark.py --device cuda \
 
 ## 下载权重与离线 Demo
 
-互动展示从 [首页推荐](demo_goodreads/home.html) 开始：选书、查看推荐，再点书卡写书评。
+互动展示从 [首页推荐](demo_goodreads/home.html) 开始：书店式书架（每本书有 AI 插图、
+中英双语书名与简介），「▲ 想读 / ▼ 没兴趣」投票，点卡进详情页，满 3 票出推荐；
+L2 现场模式沿用评测调度并取前 4 轮（34 对），只显示轻量轮次进度，完成立即出结果。
+投票后即后台预排，切换使用会话缓存。侧边导航直达各分类、页首和推荐区。
+模型配置（画像 LLM + 本地决策网关）在页头「模型设置」中持久化，不入库；
+本地默认文件 `demo_goodreads/local_config.js`（gitignored）可预填。
 打开页面、启动网页服务和切换 L2 的操作见 [用法](demo_goodreads/用法.md)。
+依赖和合并权重准备好后，可用 `bash scripts/start_demo.sh` 一次启动书店与 L2；StartLux 服务源码已随仓库提供。
+封面与双语内容由 `scripts/generate_demo_covers.py` / `scripts/generate_demo_i18n.py`
+批量生成，并经子代理逐张 NSFW/课堂适宜性审查（不合规者安全提示词重生成）。
 原画像 12 个案例的已保存结果见 [原画像复跑页](demo_goodreads/catalog_profile.html)。
 
 ```bash

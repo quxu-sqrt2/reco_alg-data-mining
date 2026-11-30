@@ -1,0 +1,21 @@
+[project]
+name = "startlux-service"
+version = "0.1.0"
+description = "Optimized local serving for StartLux-Decision-0.8B"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "transformers==5.8.1",
+    "safetensors>=0.4",
+    "pillow>=10",
+    "flash-linear-attention==0.5.2",
+    "accelerate>=1.0",
+    "causal-conv1d",
+]
+
+[tool.uv.sources]
+causal-conv1d = { path = "vendor/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp313-cp313-linux_x86_64.whl" }
+
+[tool.uv]
+package = false

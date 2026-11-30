@@ -21,6 +21,16 @@ scripts/serve_l2_engine.py（127.0.0.1:18090）
   可用 `--api-key` / 环境变量 `L2_API_KEY` 覆盖）。
 - 已开启 CORS（`Access-Control-Allow-Origin: *` + OPTIONS 预检），浏览器可跨域直连。
 
+## 一键启动
+
+StartLux 源码、启动器、封面和页面均在本仓库。准备好依赖及合并权重后，从项目根目录运行：
+
+```bash
+bash scripts/start_demo.sh
+```
+
+首次环境安装运行 `bash startlux_service/setup_kernels.sh`；模型准备见下节。启动器只监听回环地址，默认不启用鉴权；如需 key，通过 `L2_API_KEY` 环境变量设置并在页面中填写相同值。具体账号和 `demo_goodreads/local_config.js` 不入库。
+
 ## 从零跑通 demo 的 L2（fresh clone）
 
 ```bash
@@ -31,13 +41,13 @@ git clone <repo> && cd reco-goodreads
 #    stage-3 LoRA 从 ModelScope 下载（DAN666/goodreads-pairwise-l2）
 
 # 2. 合并权重（一次性，CPU 即可）
-../reco_alg-data-mining/startlux_service/.venv/bin/python \
+startlux_service/.venv/bin/python \
     scripts/merge_l2_adapter.py \
     --adapter <下载的 adapter_ep0 路径> \
     --out /data/AI/StartLux-Decision-0.8B-goodreads-s3
 
-# 3. 启动引擎
-nohup ../reco_alg-data-mining/startlux_service/.venv/bin/python \
+# 3. 启动引擎（/llm 默认代理到 Freellmapi 的 localhost:3001）
+nohup startlux_service/.venv/bin/python \
     scripts/serve_l2_engine.py \
     --model /data/AI/StartLux-Decision-0.8B-goodreads-s3 \
     > outputs/_l2_service.log 2>&1 &
@@ -58,8 +68,10 @@ cd demo_goodreads && python3 -m http.server 8901   # 然后访问 http://127.0.0
 
 ## 引擎细节
 
-- 默认 `127.0.0.1:18090`，`--max-batch 32 --min-batch 8 --batch-window-ms 2`。
-- 复用 startlux_decision 的 micro-batching（等待窗口内多请求合并成一次批量前向）。
+- 默认 `127.0.0.1:18090`，`--max-batch 32 --min-batch 8 --batch-window-ms 0`（单用户不空等；多请求压测可显式设置等待窗口）。
+- 按评测 demo 的 10 轮 / 107 对调度预录真实多问题 Graph：问题数去重为 `7/8/11/12/13/14`，长度档覆盖到 1024，共 54 个 shape。
+- 启动时执行真实长度候选的 Graph/eager 概率自检与逐 shape 预热；失败会明确回退 eager。首页现场模式只取前 4 轮（`7/8/11/8`，34 对）。
+- 画像默认经 `/llm/*` 代理到 Freellmapi（`http://localhost:3001`），保留完整提示词与 120 词要求，并显式发送 `thinking: {type: disabled}`。本地小模型试验因画像质量不足，不作为默认；如需自行实验可用 `LLM_UPSTREAM` 覆盖。
 - 监听 backlog 256（默认 5 会在高并发新连接下 RST）。
 - 崩溃自愈：`while true; do <启动命令>; sleep 3; done` 包一层即可
   （5070 Ti 多 CUDA 任务并发时偶发 SIGILL，独占显卡稳定）。
@@ -93,7 +105,7 @@ curl --noproxy '*' -H 'Authorization: Bearer sk-mamba-out' http://127.0.0.1:1809
 ## 压测
 
 ```bash
-../reco_alg-data-mining/startlux_service/.venv/bin/python \
+startlux_service/.venv/bin/python \
     scripts/bench_l2_engine.py --concurrency 16 --requests 128 --questions 16
 # 无画像数据的机器上用合成画像（纯 stdlib）
 python3 scripts/bench_l2_engine.py --synthetic --url http://127.0.0.1:18090 \
@@ -109,6 +121,10 @@ python3 scripts/bench_l2_engine.py --synthetic --url http://127.0.0.1:18090 \
 | 本机 c64（饱和） | 116 对/s | 8.5s | 31.0/32 |
 
 单用户在线重排（一轮 ~11 对一次请求）：4 轮 ≈ 0.3–3s，10 轮 ≈ 1–7s（视并发）。
+
+2026-11-30 本机 54-shape 版复测（合成画像、并发 1、每档 6 次稳态请求）：评测前四轮的 p50 分别约
+37 / 43 / 60 / 43 ms，合计约 183 ms；不含画像、网络浏览器渲染与展示动画。启动 Graph 预录峰值约
+2.37 GiB，eager micro-batch 预热峰值约 3.07 GiB。
 
 ## Demo 接入
 

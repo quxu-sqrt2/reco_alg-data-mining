@@ -115,8 +115,9 @@ python scripts/run_graph_ensemble_eval.py --device cuda
    是此前所有中性结果的根因。
 2. **两阶段课程**：先随机负例学粗粒度判别（target vs 无关书），再清洗硬负例学细粒度
    （target vs L1 高分书）。单阶段直接硬负例会因标签污染失效。
-3. **排序网络**：Batcher 奇偶归并网络，K=30 仅 107 对（信息论下界 ~104），
-   10 轮 × 跨用户批量化。单用户时延 ~2s（A100）。
+3. **排序网络**：Batcher 奇偶归并网络，K=30 为 15 轮 178 对（修正版；旧实现缺
+   归并 base case 比较，仅 107 对且位置 0 永不参与——PR #4 审查发现，0-1 原则验证）。
+   跨用户批量化，单用户时延 ~2s（A100）。
 4. **画像用原始 LLM 生成**（genre/plot/themes/tone + loves/dislikes/pattern）——
    v3 元数据注入（系列/作者）对 NDCG 无额外增益（s4 ≈ s3），非必要组件。
 

@@ -12,7 +12,10 @@ import numpy as np
 
 
 def pr3_rounds(n):
-    """Exactly the PR #3 schedule, including its omitted adjacent comparisons."""
+    """修正版 Batcher 奇偶归并调度（补回 base case 比较；PR #4 审查发现旧版缺 71 对）。
+
+    旧版缺陷：merge 的 hi-lo == 2*step 分支为空，位置 0 永不参与，n=30 时
+    10 轮 107 对（正确为 15 轮 178 对，0-1 原则验证不通过）。"""
     size = 1 << (n - 1).bit_length()
     last, rounds = [0] * size, []
 
@@ -24,11 +27,13 @@ def pr3_rounds(n):
         last[i] = last[j] = depth
 
     def merge(lo, hi, step):
-        if hi - lo >= 2 * step:
+        if hi - lo > 2 * step:
             merge(lo, hi, 2 * step)
             merge(lo + step, hi, 2 * step)
             for i in range(lo + step, hi - step, 2 * step):
                 add(i, i + step)
+        else:
+            add(lo, lo + step)
 
     def sort(lo, hi):
         if hi - lo > 1:
@@ -161,7 +166,7 @@ def main():
                   "instructions": payload["l2"]["instructions"],
                   "scope": "12 fixed PR #3 v2 cases; not full-test evaluation",
                   "source_pr_commit": "32376e9f4f03e9456e870f8948794afa0dd423a9",
-                  "schedule": "PR #3 exact: 10 rounds, 107 comparisons/user; seeded random A/B, strict swap"}
+                  "schedule": "fixed Batcher: 15 rounds, 178 comparisons/user; seeded random A/B, strict swap"}
     digest = hashlib.sha256(json.dumps(provenance, sort_keys=True).encode()).hexdigest()
     cache = out / "inference.json"
     if args.reuse:
@@ -174,7 +179,7 @@ def main():
 
         def progress(depth, count, ranked):
             value = np.mean([metrics(c, row)["ndcg@10"] for c, row in zip(cases, ranked)])
-            print(f"Round {depth}/10: {count} comparisons, NDCG@10={value:.6f}, {time.perf_counter()-start:.0f}s", flush=True)
+            print(f"Round {depth}/15: {count} comparisons, NDCG@10={value:.6f}, {time.perf_counter()-start:.0f}s", flush=True)
 
         result = replay(model, cases, args.seed, args.batch_size, progress)
         result.update(input_sha256=digest, provenance=provenance)

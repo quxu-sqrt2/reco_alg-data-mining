@@ -14,6 +14,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+.runtime/
 
 # 编辑器与系统
 .idea/
@@ -23,3 +24,8 @@ Thumbs.db
 
 # 日志
 *.log
+
+# 本地模型配置（含密钥，不入库）
+demo_goodreads/local_config.js
+.env
+startlux_service/vendor/
