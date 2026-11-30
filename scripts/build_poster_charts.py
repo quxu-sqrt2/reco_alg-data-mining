@@ -361,12 +361,12 @@ def poster_discussion(data, hybrid, ensemble):
     a.set_xlim(.0315, .0348)
     for yy, value in zip([2, 1, 0], vals):
         a.text(value+.00012, yy+.13, f"{value:.5f}", fontsize=9.5, color=COLORS["teal"])
-    a.set_title("Fusion: +4.9% NDCG vs graph", fontsize=11.5, fontweight="bold")
+    a.set_title("Fusion Signal Ablation", fontsize=11.5, fontweight="bold")
     a.set_xlabel("NDCG@10 · zoomed axis (not zero-based)", fontsize=9)
     a.set_ylim(-.5, 2.6)
     for ax, key, scale, title, xlabel in [
-        (b, "observed-low-hit@10", 100, "Neg Hit ↓45.1%", "Known low-hit@10 (%) · lower is better"),
-        (c, "ndcg@10", 1, "NDCG ↓4.3%: smaller relative change", "NDCG@10 · zero-based axis"),
+        (b, "observed-low-hit@10", 100, "Negative-Loss Ablation: Low-Rating Hits", "Known low-hit@10 (%) · lower is better"),
+        (c, "ndcg@10", 1, "Negative-Loss Ablation: NDCG@10", "NDCG@10 · zero-based axis"),
     ]:
         samples = [_seed_values(r, prefix, key)*scale for prefix in ("lightgcn", "lightgcn-neg")]
         means = [float(v.mean()) for v in samples]
@@ -385,7 +385,7 @@ def poster_discussion(data, hybrid, ensemble):
     for item, label, color in [(hybrid, "Hybrid", COLORS["teal"]), (ensemble, "GraphEns", COLORS["blue"])]:
         values = [item["l1"]["ndcg@10"]]+[v["ndcg@10"] for v in item["round_metrics"]]
         d.plot(range(16), values, lw=1.8, color=color, label=label, marker="o", ms=3)
-    d.set_title("Batcher rounds · 178 pairs / user", fontsize=11.5, fontweight="bold")
+    d.set_title("L2 Reranking: Round Ablation", fontsize=11.5, fontweight="bold")
     d.set_xlabel("Round (0 = without L2)", fontsize=9)
     d.set_ylabel("NDCG@10", fontsize=9)
     d.set_xticks([0, 5, 10, 15])

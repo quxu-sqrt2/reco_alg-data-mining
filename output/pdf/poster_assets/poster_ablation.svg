@@ -140,7 +140,7 @@ z
     <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Helvetica', 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #263640" x="26.286704" y="15.789375" transform="rotate(-0 26.286704 15.789375)">a</text>
    </g>
    <g id="text_12">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Arial', 'Helvetica', 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263640" x="189.393045" y="26.156004" transform="rotate(-0 189.393045 26.156004)">Fusion: +4.9% NDCG vs graph</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Arial', 'Helvetica', 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263640" x="189.393045" y="26.156004" transform="rotate(-0 189.393045 26.156004)">Fusion Signal Ablation</text>
    </g>
   </g>
   <g id="axes_2">
@@ -262,7 +262,7 @@ L 722.207094 168.544575
     <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Helvetica', 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #263640" x="423.178801" y="15.789375" transform="rotate(-0 423.178801 15.789375)">b</text>
    </g>
    <g id="text_22">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Arial', 'Helvetica', 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263640" x="586.285143" y="26.156004" transform="rotate(-0 586.285143 26.156004)">Neg Hit ↓45.1%</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Arial', 'Helvetica', 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263640" x="586.285143" y="26.156004" transform="rotate(-0 586.285143 26.156004)">Negative-Loss Ablation: Low-Rating Hits</text>
    </g>
   </g>
   <g id="axes_3">
@@ -379,7 +379,7 @@ L 325.314996 414.044004
     <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Helvetica', 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #263640" x="26.286704" y="261.288804" transform="rotate(-0 26.286704 261.288804)">c</text>
    </g>
    <g id="text_32">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Arial', 'Helvetica', 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263640" x="189.393045" y="271.655432" transform="rotate(-0 189.393045 271.655432)">NDCG ↓4.3%: smaller relative change</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Arial', 'Helvetica', 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263640" x="189.393045" y="271.655432" transform="rotate(-0 189.393045 271.655432)">Negative-Loss Ablation: NDCG@10</text>
    </g>
   </g>
   <g id="axes_4">
@@ -603,7 +603,7 @@ L 722.207094 414.044004
     <text style="font-weight: 700; font-size: 12px; font-family: 'Arial', 'Helvetica', 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #263640" x="423.178801" y="261.288804" transform="rotate(-0 423.178801 261.288804)">d</text>
    </g>
    <g id="text_48">
-    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Arial', 'Helvetica', 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263640" x="586.285143" y="271.655432" transform="rotate(-0 586.285143 271.655432)">Batcher rounds · 178 pairs / user</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Arial', 'Helvetica', 'Microsoft YaHei', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #263640" x="586.285143" y="271.655432" transform="rotate(-0 586.285143 271.655432)">L2 Reranking: Round Ablation</text>
    </g>
    <g id="legend_1">
     <g id="line2d_35">
