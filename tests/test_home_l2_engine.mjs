@@ -3,36 +3,88 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import test from 'node:test';
 
-test('interactive L2 sends a valid instruction without a cache file', async () => {
-  let calls = 0;
+const candidates = Array.from({ length: 30 }, (_, i) => i + 3);
+
+function loadEngine(fetchImpl, recom) {
   const context = {
-    window: { RECO_RECOM: () => Array.from({ length: 30 }, (_, i) => i + 3) },
+    window: { RECO_RECOM: recom || (() => candidates.slice()) },
     localStorage: { getItem: () => null },
     document: { getElementById: () => null },
     performance,
-    fetch: async (_, options) => {
-      calls++;
-      const request = JSON.parse(options.body);
-      assert.ok(request.state.length > 0);
-      for (const question of Object.values(request.questions)) {
-        assert.equal(question.type, 'choice');
-        assert.match(question.instructions, /reader's taste profile/);
-        assert.ok(question.criteria.A.length > 0);
-        assert.ok(question.criteria.B.length > 0);
-      }
-      return { ok: true, json: async () => ({ answers: Object.fromEntries(
-        Object.keys(request.questions).map(key => [key, { probabilities: { A: .5, B: .5 } }])) }) };
-    },
+    fetch: fetchImpl,
   };
   vm.createContext(context);
   for (const name of ['reco_data.js', 'l2engine.js']) {
     vm.runInContext(fs.readFileSync(new URL(`../demo_goodreads/${name}`, import.meta.url), 'utf8'), context);
   }
-  const engine = context.window.L2Engine;
-  engine.base = 'http://model.test';
+  context.window.L2Engine.base = 'http://model.test';
+  return context.window.L2Engine;
+}
+
+function tieResponse(request) {
+  return { ok: true, json: async () => ({ answers: Object.fromEntries(
+    Object.keys(request.questions).map(key => [key, { probabilities: { A: .5, B: .5 } }])) }) };
+}
+
+test('interactive L2 runs four real rounds with one L1 call and valid snapshots', async () => {
+  let calls = 0, recomCalls = 0;
+  const snapshots = [];
+  const engine = loadEngine(async (_, options) => {
+    calls++;
+    const request = JSON.parse(options.body);
+    assert.ok(request.state.length > 0);
+    for (const question of Object.values(request.questions)) {
+      assert.equal(question.type, 'choice');
+      assert.match(question.instructions, /reader's taste profile/);
+      assert.ok(question.criteria.A.length > 0);
+      assert.ok(question.criteria.B.length > 0);
+    }
+    return tieResponse(request);
+  }, () => { recomCalls++; return candidates.slice(); });
+  engine.onRound = order => snapshots.push(order);
+  assert.deepEqual(Array.from(engine.batcherRounds(30), row => row.length), [7, 8, 11, 8, 12, 13, 8, 12, 14, 14]);
   const result = await engine.rerank([0, 1, 2], []);
   assert.equal(result.source, 'online');
+  assert.equal(result.rounds, 4);
   assert.equal(result.order.length, 10);
   assert.equal(new Set(result.order).size, 10);
-  assert.equal(calls, 10);
+  assert.equal(calls, 4);
+  assert.equal(recomCalls, 1);
+  assert.equal(snapshots.length, 4);
+  for (const order of snapshots) {
+    assert.equal(order.length, 30);
+    assert.equal(new Set(order).size, 30);
+  }
+});
+
+test('A/B orientation is deterministic for the same seed and candidate order', async () => {
+  const bodies = [];
+  const engine = loadEngine(async (_, options) => {
+    bodies.push(JSON.parse(options.body));
+    return tieResponse(bodies.at(-1));
+  });
+  const options = { candidates, profile: 'Loves: Sci-Fi.', seed: 'fixed-demo', quiet: true };
+  await engine.online([0, 1, 2], [], options);
+  await engine.online([0, 1, 2], [], options);
+  assert.equal(bodies.length, 8);
+  assert.deepEqual(bodies.slice(0, 4), bodies.slice(4));
+});
+
+test('an obsolete request aborts without starting later rounds', async () => {
+  let calls = 0;
+  const engine = loadEngine((_, options) => {
+    calls++;
+    return new Promise((_, reject) => {
+      options.signal.addEventListener('abort', () => {
+        const error = new Error('aborted'); error.name = 'AbortError'; reject(error);
+      }, { once: true });
+    });
+  });
+  const controller = new AbortController();
+  const running = engine.online([0, 1, 2], [], {
+    candidates, profile: 'Loves: Sci-Fi.', signal: controller.signal, quiet: true,
+  });
+  controller.abort();
+  await assert.rejects(running, { name: 'AbortError' });
+  assert.equal(calls, 1);
 });

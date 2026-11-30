@@ -26,10 +26,10 @@ def make_case():
 
 def test_exact_pr3_schedule():
     rounds = pr3_rounds(30)
-    assert len(rounds) == 10
-    assert sum(map(len, rounds)) == 107
-    # This reproduces the upstream schedule, not a repaired sorting network.
-    assert all(i != 0 and j != 0 for row in rounds for i, j in row)
+    assert len(rounds) == 15
+    assert sum(map(len, rounds)) == 178
+    # The repaired base case includes position 0; four-round demos are truncations of this network.
+    assert any(i == 0 or j == 0 for row in rounds for i, j in row)
     for row in rounds:
         positions = [i for pair in row for i in pair]
         assert len(positions) == len(set(positions))

@@ -1,5 +1,5 @@
 /* L2 重排：先查离线缓存，没有就走在线引擎（/v1/systemone）。
- * 图推荐给出 top-30 候选后，用 10 轮排序网络两两比较、调整顺序。
+ * 与评测 demo 使用同一套 10 轮、107 对调度；现场展示只取前 4 轮。
  * 缓存键 = 喜欢书 idx 排序串 // 不喜欢 idx 排序串 // v1
  */
 (function(){
@@ -21,26 +21,43 @@
   window.L2Sha1 = sha1;
   var RECO = window.RECO, CACHE = window.L2CACHE || {entries:{}, instructions: "Based on the reader's taste profile, which of these two books would the reader enjoy more? Choose the one they'd like better."};
 
-  // ---- 修正版 Batcher 奇偶归并网络（已补回归并 base case 比较，位置 0 参与；0-1 原则验证通过） ----
+  // ---- 评测 demo 的 Batcher 调度：n=30 时 10 轮 / 107 对，位置 0 按原实现不参与 ----
   function batcherRounds(n){
     if(n<=1) return [];
     var N = Math.pow(2, Math.ceil(Math.log2(n)));
     var last = new Array(N).fill(0), rounds = [];
     function add(i,j){ var d=Math.max(last[i],last[j])+1; while(rounds.length<d) rounds.push([]); rounds[d-1].push([i,j]); last[i]=last[j]=d; }
-    function merge(lo,hi,step){ if(hi-lo>2*step){ merge(lo,hi,2*step); merge(lo+step,hi,2*step); for(var i=lo+step;i<hi-step;i+=2*step) add(i,i+step);} else { add(lo,lo+step);} }
+    function merge(lo,hi,step){ if(hi-lo>2*step){ merge(lo,hi,2*step); merge(lo+step,hi,2*step); for(var i=lo+step;i<hi-step;i+=2*step) add(i,i+step);} }
     function sortseg(lo,hi){ if(hi-lo<=1) return; var mid=lo+((hi-lo)>>1); sortseg(lo,mid); sortseg(mid,hi); merge(lo,hi,1); }
     sortseg(0,N);
     return rounds.map(function(r){ return r.filter(function(p){return p[0]<n && p[1]<n;}); }).filter(function(r){ return r.length; });
   }
 
+  function randomFor(seed){
+    var a = parseInt(sha1(String(seed)).slice(0,8), 16) >>> 0;
+    return function(){
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function aborted(signal){
+    if(signal && signal.aborted){
+      var e = new Error('L2 superseded by newer votes'); e.name = 'AbortError'; throw e;
+    }
+  }
+
   var L2 = {
-    rounds: 10,
+    rounds: 4,
     base: localStorage.getItem('l2_base') || '',
     key:  localStorage.getItem('l2_key')  || '',
-    cacheKey: function(likes, dislikes){
+    batcherRounds: batcherRounds,
+    cacheKey: function(likes, dislikes, salt){
       var a = likes.slice().sort(function(x,y){return x-y;}).join('|');
       var b = dislikes.slice().sort(function(x,y){return x-y;}).join(',');
-      return sha1(a + '//' + b + '//v1').slice(0,16);
+      return sha1(a + '//' + b + '//v1' + (salt ? '//'+salt : '')).slice(0,16);
     },
     // 返回 {source:'cache'|'online', order:[...idx], detail}
     async rerank(likes, dislikes){
@@ -52,39 +69,46 @@
       if(!this.base) throw new Error('NO_CACHE_NO_ENDPOINT');
       return await this.online(likes, dislikes);
     },
-    async online(likes, dislikes){
+    async online(likes, dislikes, options){
+      options = options || {};
       var status = document.getElementById('l2-status');
-      var top30 = window.RECO_RECOM ? window.RECO_RECOM(likes, dislikes, 30) : likes;
-      var cands = top30;
-      var profile = this.profileText(likes, dislikes);
+      var cands = options.candidates || (window.RECO_RECOM ? window.RECO_RECOM(likes, dislikes, 30) : likes);
+      var profile = options.profile !== undefined ? options.profile : this.profileText(likes, dislikes);
       var perm = cands.slice();
-      var sched = batcherRounds(perm.length).slice(0, this.rounds);
+      var sched = batcherRounds(perm.length).slice(0, options.rounds || this.rounds);
       var t0 = performance.now();
-      var base = this.base.replace(/\/+$/,'');
+      var base = (options.base || this.base).replace(/\/+$/,'');
+      var apiKey = options.key !== undefined ? options.key : this.key;
+      var onRound = options.onRound || this.onRound;
+      var signal = options.signal, rand = randomFor(options.seed || this.cacheKey(likes, dislikes));
       for(var r=0; r<sched.length; r++){
+        aborted(signal);
         var pairs = sched[r], questions = {}, meta = [];
         pairs.forEach(function(p, kq){
           var ia = perm[p[0]], ib = perm[p[1]];
-          var flip = Math.random() < 0.5;
+          var flip = rand() < 0.5;
           var A = flip ? text(ib) : text(ia), B = flip ? text(ia) : text(ib);
           questions['q'+kq] = { type:'choice', instructions: CACHE.instructions, criteria:{ A:A, B:B } };
           meta.push([p[0], p[1], flip]);
         });
-        if(status) status.textContent = '在线 L2：第 '+(r+1)+'/'+sched.length+' 轮（'+pairs.length+' 对）…';
+        if(status && !this.quiet && !options.quiet) status.textContent = '在线 L2：第 '+(r+1)+'/'+sched.length+' 轮（'+pairs.length+' 对）…';
         var resp = await fetch(base+'/v1/systemone', {
-          method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+this.key},
-          body: JSON.stringify({ state: profile, questions: questions })
+          method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiKey},
+          body: JSON.stringify({ state: profile, questions: questions }), signal: signal
         });
         if(!resp.ok) throw new Error('HTTP '+resp.status);
         var ans = (await resp.json()).answers;
+        aborted(signal);
         meta.forEach(function(m, kq){
-          var pr = ans['q'+kq].probabilities, pa = pr.A||0.5, pb = pr.B||0.5;
+          var pr = ans['q'+kq].probabilities;
+          var pa = typeof pr.A === 'number' ? pr.A : 0.5, pb = typeof pr.B === 'number' ? pr.B : 0.5;
           var jBetter = m[2] ? (pa>pb) : (pb>pa);
           if(jBetter){ var t=perm[m[0]]; perm[m[0]]=perm[m[1]]; perm[m[1]]=t; }
         });
+        if(onRound) onRound(perm.slice(), r+1, sched.length);
       }
-      if(status) status.textContent = '在线 L2 完成：'+sched.length+' 轮，用时 '+(((performance.now()-t0)/1000).toFixed(1))+' 秒';
-      return { source:'online', order: perm.slice(0,10), profile: profile };
+      if(status && !this.quiet && !options.quiet) status.textContent = '在线 L2 完成：'+sched.length+' 轮，用时 '+(((performance.now()-t0)/1000).toFixed(1))+' 秒';
+      return { source:'online', order: perm.slice(0,10), profile: profile, rounds: sched.length };
     },
     profileText: function(likes, dislikes){
       function gs(arr){ var s={}; arr.forEach(function(i){ s[RECO.books[i].group]=1; }); return Object.keys(s); }
@@ -93,6 +117,13 @@
       return p;
     }
   };
-  function text(idx){ return RECO.books[idx].en || RECO.books[idx].title; }
+  function text(idx){
+    var s = RECO.books[idx].en || RECO.books[idx].title;
+    if(s.length > 600){  // 保持原有决策输入；完整简介只在详情页展示
+      var cut = s.slice(0, 600), p = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
+      s = p > 300 ? cut.slice(0, p + 1) : cut;
+    }
+    return s;
+  }
   window.L2Engine = L2;
 })();

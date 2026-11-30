@@ -61,8 +61,8 @@ class PairwiseL2:
         return result
 
 
-def batcher_rounds(n):
-    """Odd-even merge network, treating padded candidates as always last."""
+def batcher_rounds(n, base_case=True):
+    """Odd-even merge network; base_case=False reproduces the published 10-round demo schedule."""
     size = 1 << (n - 1).bit_length()
     last, rounds = [0] * size, []
 
@@ -80,7 +80,8 @@ def batcher_rounds(n):
             for i in range(lo + step, hi - step, 2 * step):
                 add(i, i + step)
         else:
-            add(lo, lo + step)
+            if base_case:
+                add(lo, lo + step)
 
     def sort(lo, hi):
         if hi - lo > 1:
@@ -91,6 +92,11 @@ def batcher_rounds(n):
 
     sort(0, size)
     return [[(i, j) for i, j in row if j < n] for row in rounds]
+
+
+def evaluation_rounds(n):
+    """The exact schedule used by the published evaluation demo: 10 rounds / 107 pairs for n=30."""
+    return batcher_rounds(n, base_case=False)
 
 
 def rerank(model, candidates, states, texts, batch_size=4, progress=None):

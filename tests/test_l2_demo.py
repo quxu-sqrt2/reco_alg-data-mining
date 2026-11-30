@@ -7,7 +7,7 @@ import pytest
 
 pytest.importorskip("torch")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from goodreads_l2_inference import batcher_rounds, rerank
+from goodreads_l2_inference import batcher_rounds, evaluation_rounds, rerank
 
 
 class NumericPreference:
@@ -25,6 +25,16 @@ def test_network_sorts_real_candidates_with_padding(size):
     assert trace
     for pairs in batcher_rounds(size):
         positions = [i for pair in pairs for i in pair]
+        assert len(positions) == len(set(positions))
+
+
+def test_evaluation_demo_schedule_is_ten_rounds_and_107_pairs():
+    rounds = evaluation_rounds(30)
+    assert len(rounds) == 10
+    assert sum(map(len, rounds)) == 107
+    assert [len(row) for row in rounds] == [7, 8, 11, 8, 12, 13, 8, 12, 14, 14]
+    for row in rounds:
+        positions = [i for pair in row for i in pair]
         assert len(positions) == len(set(positions))
 
 

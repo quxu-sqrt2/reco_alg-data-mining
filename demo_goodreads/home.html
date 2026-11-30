@@ -3,175 +3,228 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>书与你 · 找到下一本</title>
+<title>书与你 · 书店</title>
 <style>
 :root{
-  --paper:#f4efe4; --paper-2:#efe8d8; --ink:#221f1a; --ink-soft:#5b554a;
-  --rule:#cfc6b2; --rule-dark:#a89d84; --vermilion:#b23a2e; --vermilion-soft:#e7c7bd;
-  --teal:#2f5d57; --gold:#8a6d2f;
+  --paper:#f5f0e6; --card:#fffdf8; --ink:#26221b; --soft:#6f6656; --rule:#ddd3bd;
+  --accent:#b23a2e; --accent-soft:#f6e6df; --up:#2f6b4f; --down:#8a4a3a;
   font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Microsoft YaHei",serif;
   font-size:16px; color:var(--ink); background:var(--paper); color-scheme:light;
   -webkit-font-smoothing:antialiased;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink)}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
 
-/* masthead：报纸头 */
-header.masthead{border-bottom:3px double var(--ink);padding:26px 0 16px;margin-bottom:0}
-.mast-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;letter-spacing:1px;color:var(--ink-soft);text-transform:uppercase}
-.mast-top .nav a{margin-left:18px;text-decoration:none;padding-bottom:2px}
-.mast-top .nav a.on{border-bottom:2px solid var(--vermilion);color:var(--vermilion);font-weight:600}
-h1.title{font-size:44px;line-height:1.1;margin:14px 0 6px;letter-spacing:2px;font-weight:900}
-h1.title .dot{color:var(--vermilion)}
-.deck{font-size:16px;line-height:1.7;color:var(--ink-soft);max-width:720px;margin:0}
+/* ---- 店头 ---- */
+header.shophead{border-bottom:3px double var(--ink);padding:24px 0 18px}
+.shop-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand{font-size:13px;letter-spacing:2px;color:var(--soft)}
+.shop-top .nav a{margin-left:16px;text-decoration:none;font-size:14px;color:var(--soft)}
+.shop-top .nav a.on{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}
+h1.title{font-size:40px;margin:12px 0 6px;letter-spacing:2px;font-weight:900}
+h1.title .dot{color:var(--accent)}
+.deck{font-size:15px;line-height:1.7;color:var(--soft);max-width:760px;margin:0}
 
-/* 说明条 */
-.intro-strip{display:grid;grid-template-columns:1.3fr 1fr;gap:0;border-bottom:1px solid var(--rule);margin-bottom:26px}
-.intro-strip>div{padding:16px 0}
-.intro-strip .steps{border-left:1px solid var(--rule);padding-left:28px}
-.steps ol{margin:0;padding-left:0;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;font-size:14px;line-height:1.9;color:var(--ink-soft)}
-.steps li::before{content:counter(s)".";color:var(--vermilion);font-weight:700;margin-right:8px}
+/* ---- 操作条 ---- */
+.bar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--rule);
+  padding:12px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar .count{font-size:14.5px}
+.bar .count b{font-variant-numeric:tabular-nums}
+.barmsg{font-size:13.5px;color:var(--soft)}
+.btn{border:1px solid var(--rule);background:var(--card);color:var(--ink);
+  padding:9px 18px;border-radius:8px;font-size:14.5px}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 12px;font-size:13.5px;border-radius:6px}
 
-/* 进度 / 操作栏（sticky） */
-.bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule);padding:12px 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.bar .count{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
-.bar .count b{color:var(--vermilion);font-size:19px}
-.bar .barmsg{color:var(--ink-soft);font-size:14px}
-.btn{font:inherit;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:8px 20px;border-radius:2px;cursor:pointer;font-size:15px;letter-spacing:.5px;transition:background .12s,color .12s}
-.btn:hover:not(:disabled){background:var(--ink);color:var(--paper)}
-.btn.primary{border-color:var(--vermilion);color:var(--vermilion)}
-.btn.primary:hover:not(:disabled){background:var(--vermilion);color:#fff}
-.btn:disabled{opacity:.35;cursor:not-allowed}
-.btn.ghost{border-color:var(--rule-dark);color:var(--ink-soft);padding:6px 14px;font-size:13.5px}
+/* ---- 分区 ---- */
+.section{margin-top:30px}
+.section h2{font-size:20px;margin:0 0 4px;letter-spacing:1px}
+.section h2 .en{font-size:13px;color:var(--soft);letter-spacing:1px;margin-left:10px}
+.section h2 .hint{font-size:13px;color:var(--soft);margin-left:10px}
+.rule{height:1px;background:var(--rule);margin:10px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:18px}
 
-/* 主题分区 */
-.section{margin:30px 0}
-.section>h2{font-size:20px;margin:0 0 4px;letter-spacing:1px}
-.section>h2 .en{font-size:12.5px;color:var(--rule-dark);letter-spacing:2px;font-weight:400;margin-left:10px;text-transform:uppercase}
-.section>h2 .hint{float:right;font-weight:400;font-size:13px;color:var(--ink-soft);letter-spacing:0}
-.rule{height:1px;background:var(--rule);margin:8px 0 16px}
+/* ---- 书卡 ---- */
+.book-card{background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden;
+  display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.book-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(60,45,20,.13);border-color:#b9ab8e}
+.cover{aspect-ratio:2/3;background:#e7ddc9;position:relative;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.book-card .meta{padding:10px 12px 6px;flex:1}
+.zh-title{font-size:15px;font-weight:700;line-height:1.45}
+.en-title{font-size:12px;color:var(--soft);line-height:1.4;margin-top:3px;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.genre-chip{display:inline-block;font-size:11.5px;color:var(--soft);border:1px solid var(--rule);
+  border-radius:4px;padding:1px 7px;margin-top:7px}
+.votes{display:flex;border-top:1px solid var(--rule);margin-top:8px}
+.vote{flex:1;border:0;background:transparent;padding:9px 4px;font-size:13.5px;color:var(--soft)}
+.vote:hover{background:#f2ecdc}
+.vote.up.on{color:var(--up);background:#e9f2ea;font-weight:700}
+.vote.down.on{color:var(--down);background:var(--accent-soft);font-weight:700}
+.vote+.vote{border-left:1px solid var(--rule)}
 
-/* 书卡网格 — 0 圆角、细线、书封 */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
-.book{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:1px;cursor:pointer;transition:transform .12s,border-color .12s;display:flex;flex-direction:column;overflow:hidden}
-.book:hover{transform:translateY(-2px);border-color:var(--ink)}
-.book .cover{height:8px;background:var(--rule-dark);flex:none}
-.book .body{padding:11px 12px 12px;flex:1;display:flex;flex-direction:column}
-.book .g{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-family:"Helvetica Neue",Arial,sans-serif}
-.book .t{font-size:15px;line-height:1.35;margin:0 0 6px;font-weight:600;font-family:Georgia,"Songti SC",serif;overflow-wrap:anywhere}
-.book .tg{font-size:12px;color:var(--ink-soft);line-height:1.55}
-.book .mark{position:absolute;top:0;right:0;font-size:11.5px;padding:3px 8px;letter-spacing:1px;color:#fff;font-family:"Helvetica Neue",Arial,sans-serif}
-.book[data-s="like"]{background:#f0e3dc;border-color:var(--vermilion)}
-.book[data-s="like"] .cover{background:var(--vermilion)}
-.book[data-s="like"] .mark{background:var(--vermilion)}
-.book[data-s="dislike"]{background:#e4e0d3;border-color:var(--ink-soft);opacity:.92}
-.book[data-s="dislike"] .cover{background:var(--ink-soft)}
-.book[data-s="dislike"] .mark{background:var(--ink-soft)}
-.book[data-s="dislike"] .t{text-decoration:line-through;text-decoration-color:var(--ink-soft);text-decoration-thickness:1px}
-.book .desc{display:none;font-size:12px;color:var(--ink-soft);line-height:1.55;margin-top:8px;border-top:1px dotted var(--rule);padding-top:7px}
-.book.open .desc{display:block}
-.book .toggle{font-size:11.5px;color:var(--rule-dark);margin-top:auto;padding-top:8px;letter-spacing:.5px}
+/* ---- 详情 ---- */
+.detail{display:grid;grid-template-columns:300px 1fr;gap:32px;margin-top:28px}
+.detail .cover{border-radius:10px;border:1px solid var(--rule);box-shadow:0 10px 28px rgba(60,45,20,.16)}
+.detail h2{font-size:28px;margin:0 0 6px;line-height:1.35}
+.detail .en-sub{font-size:16px;color:var(--soft);margin-bottom:14px}
+.detail .intro-block{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 20px;margin:14px 0}
+.detail .intro-block h4{margin:0 0 8px;font-size:14px;letter-spacing:1px;color:var(--soft)}
+.detail .intro-block p{margin:0;font-size:15px;line-height:1.9}
+.detail .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.detail .actions .vote{border:1px solid var(--rule);border-radius:8px;flex:0 0 auto;padding:10px 22px}
+.detail .actions .vote.up.on{background:#e9f2ea;border-color:var(--up)}
+.detail .actions .vote.down.on{background:var(--accent-soft);border-color:var(--down)}
+.backlink{display:inline-block;margin-top:22px;font-size:14px;color:var(--soft);text-decoration:none}
+.backlink:hover{color:var(--accent)}
 
-/* 推荐结果 */
-#results{margin-top:10px}
-.rec-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
-.rec-head h2{font-size:20px;margin:0;letter-spacing:1px}
-.rec-summary{font-size:13.5px;color:var(--ink-soft);line-height:1.7;margin:6px 0 0}
-.rec-item{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:1px;display:flex;flex-direction:column;overflow:hidden}
-.rec-item .rank{position:absolute;top:0;left:0;background:var(--ink);color:var(--paper);font-size:12px;width:26px;height:26px;display:grid;place-items:center;font-family:"Helvetica Neue",Arial,sans-serif;z-index:2}
-.rec-item .cover{height:8px}
-.rec-item .body{padding:14px 13px 12px}
-.rec-item .t{font-size:16px}
-.rec-item .why{font-size:12px;color:var(--teal);line-height:1.6;margin-top:8px;border-top:1px dotted var(--rule);padding-top:7px}
-.rec-item .why b{font-weight:700}
-.rec-item .go{margin-top:10px;font-size:12.5px;color:var(--vermilion);text-decoration:none;border-bottom:1px solid transparent}
-.rec-item .go:hover{border-bottom-color:var(--vermilion)}
-.empty{color:var(--ink-soft);font-size:14.5px;line-height:1.8;border:1px dashed var(--rule-dark);padding:22px;text-align:center;background:var(--paper-2)}
-.mode-switch{display:inline-flex;border:1px solid var(--rule-dark);border-radius:2px;overflow:hidden}
-.modebtn{font:inherit;font-size:13.5px;padding:6px 14px;border:0;background:var(--paper);color:var(--ink-soft);cursor:pointer;letter-spacing:.5px}
-.modebtn+.modebtn{border-left:1px solid var(--rule-dark)}
-.modebtn.on{background:var(--ink);color:var(--paper);font-weight:600}
-.l2-endpoint{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0 0;font-size:13px;color:var(--ink-soft)}
-.l2-endpoint input{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--rule-dark);background:var(--paper);color:var(--ink);border-radius:1px}
-#l2-status{color:var(--teal);margin-left:6px}
-/* 书城式推荐网格：50 本平铺，无编号、无分类小字 */
-.grid-shop{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
-.grid-shop .rec-item .body{padding:11px 12px 13px}
-.grid-shop .rec-item .t{font-size:14.5px;margin-bottom:5px}
-.grid-shop .rec-item .tg{font-size:11.5px;color:var(--ink-soft);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.grid-shop .rec-item:hover{transform:translateY(-2px);border-color:var(--ink)}
-a.rec-item{text-decoration:none;color:inherit;cursor:pointer}
+.l2-progress{height:6px;background:#e7ddc9;border-radius:4px;overflow:hidden;margin-top:6px;display:none}
+.l2-progress .fill{height:100%;background:var(--accent);width:0}
+.l2-spinner{display:inline-block;width:12px;height:12px;border:2px solid var(--rule);border-top-color:var(--accent);border-radius:50%;animation:l2spin 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes l2spin{to{transform:rotate(360deg)}}
+/* ---- 推荐 ---- */
+.rec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mode-switch{display:flex;gap:8px}
+.modebtn{border:1px solid var(--rule);background:var(--card);padding:7px 14px;border-radius:7px;font-size:13.5px;color:var(--soft)}
+.modebtn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:600}
+.rec-summary{font-size:14px;color:var(--soft);line-height:1.8}
+.mini{font-size:13px;color:var(--soft)}
+#l2-status{margin-left:6px}
 
-/* 页脚方法说明 */
-footer.method{border-top:3px double var(--ink);margin-top:46px;padding:22px 0 60px;font-size:13px;color:var(--ink-soft);line-height:1.85}
+/* ---- 快速导航 ---- */
+.side-nav{position:fixed;z-index:28;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;
+  gap:5px;padding:8px;background:rgba(255,253,248,.94);border:1px solid var(--rule);border-radius:12px;
+  box-shadow:0 8px 24px rgba(60,45,20,.1);backdrop-filter:blur(8px)}
+.side-nav button{border:0;background:transparent;color:var(--soft);border-radius:7px;padding:7px 9px;font-size:12px;white-space:nowrap}
+.side-nav button:hover,.side-nav button.on{background:var(--accent-soft);color:var(--accent)}
+.side-nav .nav-rule{height:1px;background:var(--rule);margin:2px 4px}
+#side-groups{display:flex;flex-direction:column;gap:5px}
+.side-toggle{display:none;position:fixed;z-index:29;right:14px;bottom:18px;border:1px solid var(--rule);border-radius:20px;
+  padding:9px 15px;background:var(--card);color:var(--ink);box-shadow:0 5px 20px rgba(60,45,20,.16);font-size:13px}
+body.view-details .side-nav,body.view-details .side-toggle,body.view-settings .side-nav,body.view-settings .side-toggle{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---- 设置 ---- */
+.settings{max-width:640px;margin:28px auto 60px}
+.settings .panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:20px 24px;margin-bottom:18px}
+.settings h3{margin:0 0 4px;font-size:17px}
+.settings .desc{font-size:13px;color:var(--soft);margin:0 0 14px;line-height:1.7}
+.settings label{display:block;font-size:13.5px;color:var(--soft);margin:10px 0 4px}
+.settings input{width:100%;padding:9px 11px;border:1px solid var(--rule);border-radius:7px;background:#fff;font-size:14px}
+.settings .row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.test-ok{color:var(--up);font-size:13px}
+.test-bad{color:var(--accent);font-size:13px}
+
+/* ---- 页脚 ---- */
+footer.method{border-top:3px double var(--ink);margin-top:44px;padding:22px 0 60px;font-size:13px;color:var(--soft);line-height:1.85}
 footer.method h3{font-size:14.5px;color:var(--ink);margin:0 0 8px;letter-spacing:1px}
-footer.method details{margin-top:10px}
-summary{cursor:pointer;color:var(--ink);font-size:13.5px;letter-spacing:.5px}
+summary{cursor:pointer;color:var(--ink);font-size:13.5px}
+.empty-hint{padding:40px 0;text-align:center;color:var(--soft);font-size:15px}
 
+@media(max-width:1100px){
+  .side-toggle{display:block}
+  .side-nav{display:none;top:auto;bottom:64px;right:14px;transform:none;max-height:70vh;overflow:auto}
+  .side-nav.open{display:flex}
+}
 @media(max-width:760px){
-  h1.title{font-size:32px}
-  .intro-strip{grid-template-columns:1fr}
-  .intro-strip .steps{border-left:0;padding-left:0;border-top:1px solid var(--rule);margin-top:10px}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+  h1.title{font-size:30px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px}
+  .detail{grid-template-columns:1fr}
+  .detail .cover{max-width:260px}
+  .side-nav button{padding:8px 12px}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="masthead">
-    <div class="mast-top">
-      <span>书与你 · BOOK &amp; YOU　第 02 期　全库图推荐</span>
-      <span class="nav"><a href="home.html" class="on">首页推荐</a><a href="review.html">书评界面</a><a href="catalog.html">评测数据</a></span>
+  <header class="shophead" id="page-top">
+    <div class="shop-top">
+      <span class="brand">书与你 · BOOK &amp; YOU　书店</span>
+      <span class="nav">
+        <a href="home.html" class="on" id="nav-home">书店首页</a>
+        <a href="#" id="nav-settings">模型设置</a>
+        <a href="catalog.html">评测数据</a>
+      </span>
     </div>
     <h1 class="title">找到你的下一本书<span class="dot">。</span></h1>
-    <p class="deck">从下面 <b id="nbooks">—</b> 本被读者反复讨论的书里，点几本你喜欢的，我们看看还认识什么。点书名旁边的小标记可以标"不喜欢"。</p>
+    <p class="deck" id="deck">从 <b id="nbooks">—</b> 本被读者反复讨论的书里逛逛：点书名看详情，「▲ 想读」和「▼ 没兴趣」会训练出你的口味，再让图模型给你挑书。</p>
   </header>
 
-  <div class="intro-strip">
-    <div>
-      <p class="rec-summary" id="lead">推荐来自每本书在一个 <b>图神经网络</b> 里学到的邻居关系——读同一批书的人彼此靠近，所以"你喜欢这几本"会顺着图走到"你还可能喜欢那几本"。数字是这次课程项目里训练出来的。</p>
-    </div>
-    <div class="steps">
-      <ol>
-        <li>至少喜欢 3 本</li>
-        <li>可选：标几本不喜欢，推荐会避开同类</li>
-        <li>看推荐，点进书评页写评价</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="bar">
-    <span class="count">已喜欢 <b id="nlike">0</b> 本 · 不喜欢 <b id="ndis">0</b> 本</span>
-    <span class="barmsg" id="barmsg">再喜欢 3 本就能出推荐</span>
+  <div class="bar" id="mainbar">
+    <span class="count">想读 <b id="nlike">0</b> 本 · 没兴趣 <b id="ndis">0</b> 本</span>
+    <span class="barmsg" id="barmsg">想读满 3 本就能出推荐</span>
     <span style="flex:1"></span>
     <button class="btn ghost" id="reset" type="button">清空</button>
-    <button class="btn primary" id="reco" type="button" disabled>给我推荐 50 本 →</button>
+    <button class="btn primary" id="reco" type="button" disabled>为我挑书 →</button>
   </div>
 
-  <section id="sections"></section>
+  <section id="shelf"></section>
   <section id="results"></section>
+  <section id="details" style="display:none"></section>
+  <section id="settings" style="display:none"></section>
 
   <footer class="method">
     <h3>这份推荐是怎么算的</h3>
-    <p>每本书在训练好的 LightGCN 图模型里有一个 128 维的向量。把观众喜欢的书向量取平均、再减去全体书的平均方向（去掉"谁都很像"的偏差），就是临时用户偏好；不喜欢的书从偏好里扣掉。推荐按候选书与偏好的余弦相似度排序，避开已选、并压低不喜欢书所属类别的权重。</p>
+    <p>每本书在训练好的 LightGCN 图模型里有一个向量。你的「想读」决定临时偏好方向，「没兴趣」的类别会被压低；
+      推荐先按图上的邻居关系挑出 50 本。切到「L2 四轮重排」时，先用大语言模型把你的投票写成一段读者画像，
+      再由本地的 0.8B 决策模型对前 30 本进行四轮两两比较，给出前 10 本。</p>
     <details>
       <summary>这不是离线评测成绩</summary>
-      <p>这是一个 <b>冷启动互动展示</b>：临时偏好向量是当场合成的，没有经过训练。它展示图模型"邻居关系是否说得通"，不等于第一代/第二代实验里对已有用户测出的离线指标（如 NDCG@10）。想看带指标的全量对照，请到"评测数据"页。</p>
+      <p>这是冷启动互动展示：临时偏好是当场合成的，没有经过训练。带指标的全量对照见「评测数据」页。</p>
+    </details>
+    <details>
+      <summary>模型与配置</summary>
+      <p>「模型设置」页里有两组配置：生成读者画像的 LLM（OpenAI 兼容接口）和本地决策模型网关。
+        配置只保存在当前浏览器 localStorage，不随代码分发。没有配置时，画像退化为模板生成，L2 不可用时只显示图推荐。</p>
     </details>
   </footer>
 </div>
+<button class="side-toggle" id="side-toggle" type="button" aria-expanded="false" aria-controls="side-nav">快速导航</button>
+<nav class="side-nav" id="side-nav" aria-label="快速导航">
+  <button type="button" data-target="page-top" class="on">页首</button>
+  <button type="button" data-target="recommendations" id="side-reco" hidden>为你挑选</button>
+  <div class="nav-rule"></div>
+  <div id="side-groups"></div>
+</nav>
 
 <script src="reco_data.js"></script>
+<script src="i18n.js"></script>
+<script src="cover_versions.js"></script>
 <script src="l2engine.js"></script>
+<script src="local_config.js"></script>
 <script>
 (function(){
-  var R = window.RECO;
-  var books = R.books;
-  var N = books.length;
-  // 解码 i16 相似度矩阵（base64 → Int16 → N×N）
+  var R = window.RECO, books = R.books, N = books.length;
+  var I18N = window.RECO_I18N || {};
+  var LOCAL_CFG = window.RECO_LOCAL_CONFIG || {};
+
+  // ---- 配置：localStorage 优先，其次本地默认文件（不入库），最后空 ----
+  var CFG_KEY = 'demo_cfg_v1';
+  function loadCfg(){
+    var saved = {};
+    try{ saved = JSON.parse(localStorage.getItem(CFG_KEY) || '{}'); }catch(e){}
+    var lc = LOCAL_CFG;
+    return {
+      llm_base: saved.llm_base !== undefined ? saved.llm_base : (lc.llm && lc.llm.base_url) || '',
+      llm_key:  saved.llm_key  !== undefined ? saved.llm_key  : (lc.llm && lc.llm.api_key) || '',
+      llm_model:saved.llm_model!== undefined ? saved.llm_model: (lc.llm && lc.llm.model) || 'auto',
+      l2_base:  saved.l2_base  !== undefined ? saved.l2_base  : (lc.l2 && lc.l2.base_url) || 'http://127.0.0.1:18090',
+      l2_key:   saved.l2_key   !== undefined ? saved.l2_key   : (lc.l2 && lc.l2.api_key) || ''
+    };
+  }
+  var cfg = loadCfg();
+  function saveCfg(){ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }
+
+  // ---- 相似度矩阵 ----
   var sim = (function(){
     if (R.sim) return R.sim;
     var bin = atob(R.simB64), len = bin.length, bytes = new Uint8Array(len);
@@ -180,75 +233,250 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px;letter-spacing:.5px}
     for (var r=0;r<N;r++){ var row = new Array(N); for (var c=0;c<N;c++) row[c] = ints[r*N+c]/sc; M.push(row); }
     return M;
   })();
-  var state = books.map(function(){ return 0; }); // 1=like, -1=dislike, 0=未选
-  var groups = R.groups;
 
-  function nL(){ return state.filter(function(s){return s===1;}).length; }
-  function nD(){ return state.filter(function(s){return s===-1;}).length; }
-
-  // ---- 分区渲染 ----
-  var secWrap = document.getElementById('sections');
-  groups.forEach(function(g){
-    var items = books.filter(function(b){ return b.group===g.name; });
-    if(!items.length) return;
-    var sec = document.createElement('div');
-    sec.className='section';
-    var h = document.createElement('h2');
-    h.innerHTML = g.name + ' <span class="en">'+g.en+'</span><span class="hint">'+items.length+' 本</span>';
-    sec.appendChild(h);
-    var rule=document.createElement('div'); rule.className='rule'; sec.appendChild(rule);
-    var grid=document.createElement('div'); grid.className='grid';
-    items.forEach(function(b){
-      var el=document.createElement('div');
-      el.className='book'; el.dataset.idx=b.idx; el.tabIndex=0;
-      el.innerHTML='<div class="cover"></div><div class="mark"></div>'
-        +'<div class="body"><div class="t">'+esc(b.title)+'</div>'
-        +'<div class="tg">'+esc(b.en? b.en.slice(0,70)+(b.en.length>70?'…':'') : '')+'</div></div>';
-      el.title='点一下喜欢，再点标不喜欢，第三下取消';
-      el.addEventListener('click',function(ev){ cycle(b.idx); });
-      el.addEventListener('contextmenu',function(ev){ ev.preventDefault(); cycle(b.idx); });
-      grid.appendChild(el);
-    });
-    sec.appendChild(grid);
-    secWrap.appendChild(sec);
-  });
+  // ---- 投票状态（持久化）----
+  var votes = {};
+  try{ votes = JSON.parse(localStorage.getItem('demo_votes_v1') || '{}'); }catch(e){}
+  function voteOf(i){ return votes[i] || 0; }
+  function setVote(i, v){
+    if(v === voteOf(i) || v === 0) delete votes[i]; else votes[i] = v;
+    localStorage.setItem('demo_votes_v1', JSON.stringify(votes));
+    activeL2Key = null;
+    refreshBar();
+    var card = document.querySelectorAll('.book-card[data-idx="'+i+'"]');
+    card.forEach(function(el){ paintVotes(el, i); });
+    var dv = document.querySelector('.detail .actions');
+    if(dv) paintDetailVotes(i);
+    schedulePrefetch();
+  }
+  function likedIdx(){ return Object.keys(votes).filter(function(k){return votes[k]===1;}).map(Number); }
+  function dislikedIdx(){ return Object.keys(votes).filter(function(k){return votes[k]===-1;}).map(Number); }
 
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function zhTitle(b){ return (I18N[b.idx] && I18N[b.idx].zh_title) || b.title; }
+  function zhIntro(b){ return (I18N[b.idx] && I18N[b.idx].zh_intro) || ''; }
+  function coverHtml(b, cls, eager){
+    var versions = window.RECO_COVER_VERSIONS || {}, version = versions[b.idx] || versions[String(b.idx)] || '1';
+    var loading = eager ? 'eager" fetchpriority="high' : 'lazy';
+    return '<div class="cover '+(cls||'')+'">'
+      +'<img src="covers/'+b.idx+'.webp?v='+esc(version)+'" loading="'+loading+'" decoding="async" alt="'+esc(zhTitle(b))+'" onerror="this.style.display=\'none\'"></div>';
+  }
 
-  // ---- 交互：点一下喜欢，再点变成不喜欢，第三下清空 ----
-  function cycle(i){
-    var cur=state[i];
-    var next = cur===0 ? 1 : cur===1 ? -1 : 0;
-    state[i]=next;
-    paint(i); refreshBar();
+  // ---- 书卡 ----
+  function paintVotes(card, i){
+    card.querySelector('.vote.up').classList.toggle('on', voteOf(i)===1);
+    card.querySelector('.vote.down').classList.toggle('on', voteOf(i)===-1);
   }
-  function paint(i){
-    var el=secWrap.querySelector('.book[data-idx="'+i+'"]');
-    if(!el) return;
-    el.dataset.s = state[i]===1?'like':state[i]===-1?'dislike':'';
-    el.querySelector('.mark').textContent = state[i]===1?'♥ 喜欢':state[i]===-1?'✕ 不喜欢':'';
+  function bookCard(b, eager){
+    var el = document.createElement('article');
+    el.className = 'book-card'; el.dataset.idx = b.idx;
+    el.innerHTML = coverHtml(b, '', eager)
+      + '<div class="meta"><div class="zh-title">'+esc(zhTitle(b))+'</div>'
+      + '<div class="en-title">'+esc(b.title)+'</div>'
+      + '<span class="genre-chip">'+esc(b.group)+'</span></div>'
+      + '<div class="votes"><button class="vote up" type="button" title="想读">▲ 想读</button>'
+      + '<button class="vote down" type="button" title="没兴趣">▼ 没兴趣</button></div>';
+    el.querySelector('.vote.up').addEventListener('click', function(ev){ ev.stopPropagation(); setVote(b.idx, voteOf(b.idx)===1?0:1); });
+    el.querySelector('.vote.down').addEventListener('click', function(ev){ ev.stopPropagation(); setVote(b.idx, voteOf(b.idx)===-1?0:-1); });
+    el.addEventListener('click', function(){ showDetails(b.idx); });
+    paintVotes(el, b.idx);
+    return el;
   }
+
+  // ---- 书架 ----
+  function renderShelf(){
+    var wrap = document.getElementById('shelf');
+    wrap.innerHTML = '';
+    R.groups.forEach(function(g, gi){
+      var items = books.filter(function(b){ return b.group===g.name; });
+      if(!items.length) return;
+      var sec = document.createElement('div'); sec.className='section'; sec.id='group-'+gi;
+      sec.innerHTML = '<h2>'+esc(g.name)+'<span class="en">'+esc(g.en)+'</span><span class="hint">'+items.length+' 本</span></h2><div class="rule"></div>';
+      var grid = document.createElement('div'); grid.className='grid';
+      items.forEach(function(b){ grid.appendChild(bookCard(b)); });
+      sec.appendChild(grid);
+      wrap.appendChild(sec);
+    });
+  }
+
+  // ---- 详情：历史项与来源滚动位置一一对应 ----
+  var currentDetailIdx = null, detailContext = null;
+  function showDetails(idx, fromHistory){
+    if(currentDetailIdx === null){
+      detailContext = {scrollY: window.scrollY, pushed: !!fromHistory};
+      if(!fromHistory){
+        try{
+          history.pushState({bookyouDetail: idx}, '', '#book-'+idx);
+          detailContext.pushed = true;
+        }catch(e){}
+      }
+    }
+    currentDetailIdx = idx;
+    var b = books[idx];
+    var el = document.getElementById('details');
+    el.innerHTML = '<a href="#" class="backlink" id="back-shelf">← 返回书架</a>'
+      + '<div class="detail"><div>'+coverHtml(b, '', true)+'</div><div>'
+      + '<h2>'+esc(zhTitle(b))+'</h2><div class="en-sub">'+esc(b.title)+'</div>'
+      + '<span class="genre-chip">'+esc(b.group)+' · '+esc(b.groupEn)+'</span>'
+      + '<div class="actions">'
+      + '<button class="vote up" type="button">▲ 想读</button>'
+      + '<button class="vote down" type="button">▼ 没兴趣</button>'
+      + '<a class="btn small" href="review.html?idx='+idx+'" style="text-decoration:none;display:inline-flex;align-items:center">写一句书评 →</a></div>'
+      + (zhIntro(b) ? '<div class="intro-block"><h4>中文简介</h4><p>'+esc(zhIntro(b))+'</p></div>' : '')
+      + '<div class="intro-block"><h4>英文简介</h4><p>'+esc(b.en || '暂无')+'</p></div>'
+      + '</div></div>';
+    el.querySelector('.vote.up').addEventListener('click', function(){ setVote(idx, voteOf(idx)===1?0:1); });
+    el.querySelector('.vote.down').addEventListener('click', function(){ setVote(idx, voteOf(idx)===-1?0:-1); });
+    document.getElementById('back-shelf').addEventListener('click', function(ev){ ev.preventDefault(); hideDetails(false); });
+    el.style.display = '';
+    document.getElementById('shelf').style.display = 'none';
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('mainbar').style.display = 'none';
+    document.body.classList.add('view-details');
+    paintDetailVotes(idx);
+    window.scrollTo({top:0, behavior:'auto'});
+  }
+  function paintDetailVotes(idx){
+    var el = document.getElementById('details');
+    el.querySelector('.vote.up').classList.toggle('on', voteOf(idx)===1);
+    el.querySelector('.vote.down').classList.toggle('on', voteOf(idx)===-1);
+  }
+  function hideDetails(fromHistory){
+    if(currentDetailIdx === null) return;
+    if(!fromHistory && detailContext && detailContext.pushed){ history.back(); return; }
+    var y = detailContext ? detailContext.scrollY : 0;
+    currentDetailIdx = null; detailContext = null;
+    document.getElementById('details').style.display = 'none';
+    document.getElementById('shelf').style.display = '';
+    document.getElementById('results').style.display = '';
+    document.getElementById('mainbar').style.display = '';
+    document.body.classList.remove('view-details');
+    requestAnimationFrame(function(){
+      window.scrollTo({top:y, behavior:'auto'});
+      requestAnimationFrame(function(){ window.scrollTo({top:y, behavior:'auto'}); });
+    });
+  }
+  window.addEventListener('popstate', function(ev){
+    if(ev.state && ev.state.bookyouDetail !== undefined) showDetails(Number(ev.state.bookyouDetail), true);
+    else if(currentDetailIdx !== null) hideDetails(true);
+  });
+
+  // ---- 设置 ----
+  var lastScrollYSettings = 0;
+  function showSettings(){
+    if(currentDetailIdx !== null){
+      currentDetailIdx = null; detailContext = null;
+      document.body.classList.remove('view-details');
+      try{ history.replaceState(null, '', location.pathname+location.search); }catch(e){}
+    }
+    lastScrollYSettings = window.scrollY;
+    var el = document.getElementById('settings');
+    el.innerHTML = '<a href="#" class="backlink" id="back-home">← 返回书店</a>'
+      + '<div class="settings"><h2>模型设置</h2>'
+      + '<p class="mini" style="line-height:1.8">配置只保存在当前浏览器 localStorage，不随代码分发。'
+      + '本地默认文件 local_config.js（已 gitignore）可以预填。</p>'
+      + '<div class="panel"><h3>用户画像 LLM</h3>'
+      + '<p class="desc">「图 + L2 重排」时，先用它把你的投票写成英文读者画像（loves/dislikes/pattern），'
+      + '再交给决策模型。OpenAI 兼容接口。</p>'
+      + '<label>Base URL</label><input id="cfg-llm-base" placeholder="http://localhost:3001/v1">'
+      + '<label>API Key</label><input id="cfg-llm-key" type="password">'
+      + '<label>Model</label><input id="cfg-llm-model" placeholder="auto">'
+      + '<div class="row"><button class="btn small" id="test-llm" type="button">测试连接</button><span id="test-llm-msg" class="mini"></span></div></div>'
+      + '<div class="panel"><h3>本地决策模型网关（L2）</h3>'
+      + '<p class="desc">startlux_decision 两两决策服务，用于对图推荐 top-30 逐轮重排。</p>'
+      + '<label>Base URL</label><input id="cfg-l2-base" placeholder="http://127.0.0.1:18090">'
+      + '<label>API Key</label><input id="cfg-l2-key" type="password">'
+      + '<div class="row"><button class="btn small" id="test-l2" type="button">测试连接</button><span id="test-l2-msg" class="mini"></span></div></div>'
+      + '<div class="row"><button class="btn primary" id="save-cfg" type="button">保存配置</button>'
+      + '<button class="btn ghost" id="reset-cfg" type="button">恢复本地默认</button><span id="cfg-msg" class="mini"></span></div></div>';
+    el.querySelector('#cfg-llm-base').value = cfg.llm_base;
+    el.querySelector('#cfg-llm-key').value = cfg.llm_key;
+    el.querySelector('#cfg-llm-model').value = cfg.llm_model;
+    el.querySelector('#cfg-l2-base').value = cfg.l2_base;
+    el.querySelector('#cfg-l2-key').value = cfg.l2_key;
+    function collect(){
+      cfg.llm_base = el.querySelector('#cfg-llm-base').value.trim();
+      cfg.llm_key = el.querySelector('#cfg-llm-key').value.trim();
+      cfg.llm_model = el.querySelector('#cfg-llm-model').value.trim() || 'auto';
+      cfg.l2_base = el.querySelector('#cfg-l2-base').value.trim();
+      cfg.l2_key = el.querySelector('#cfg-l2-key').value.trim();
+    }
+    el.querySelector('#save-cfg').addEventListener('click', function(){
+      collect(); saveCfg();
+      el.querySelector('#cfg-msg').textContent = '已保存到本浏览器。';
+    });
+    el.querySelector('#reset-cfg').addEventListener('click', function(){
+      localStorage.removeItem(CFG_KEY); cfg = loadCfg(); showSettings();
+    });
+    el.querySelector('#test-l2').addEventListener('click', async function(){
+      collect();
+      var msg = el.querySelector('#test-l2-msg'); msg.textContent = '连接中…'; msg.className='mini';
+      try{
+        var r = await fetch(cfg.l2_base.replace(/\/+$/,'')+'/health', {headers:{'Authorization':'Bearer '+cfg.l2_key}});
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        var d = await r.json();
+        msg.textContent = '在线：'+d.model; msg.className='mini test-ok';
+      }catch(e){ msg.textContent = '失败：'+e.message; msg.className='mini test-bad'; }
+    });
+    el.querySelector('#test-llm').addEventListener('click', async function(){
+      collect();
+      var msg = el.querySelector('#test-llm-msg'); msg.textContent = '连接中…'; msg.className='mini';
+      try{
+        var r = await fetch(cfg.llm_base.replace(/\/+$/,'')+'/models', {headers:{'Authorization':'Bearer '+cfg.llm_key}});
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        var d = await r.json();
+        msg.textContent = '在线：'+((d.data||[]).length)+' 个模型可用'; msg.className='mini test-ok';
+      }catch(e){ msg.textContent = '失败：'+e.message; msg.className='mini test-bad'; }
+    });
+    el.querySelector('#back-home').addEventListener('click', function(ev){ ev.preventDefault(); hideSettings(); });
+    document.getElementById('shelf').style.display = 'none';
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('details').style.display = 'none';
+    document.getElementById('mainbar').style.display = 'none';
+    document.getElementById('nav-home').classList.remove('on');
+    document.getElementById('nav-settings').classList.add('on');
+    document.body.classList.add('view-settings');
+    el.style.display = '';
+  }
+  function hideSettings(){
+    document.getElementById('settings').style.display = 'none';
+    document.getElementById('shelf').style.display = '';
+    document.getElementById('results').style.display = '';
+    document.getElementById('mainbar').style.display = '';
+    document.getElementById('nav-home').classList.add('on');
+    document.getElementById('nav-settings').classList.remove('on');
+    document.body.classList.remove('view-settings');
+    window.scrollTo({top: lastScrollYSettings, behavior:'auto'});
+  }
+  document.getElementById('nav-settings').addEventListener('click', function(ev){ ev.preventDefault(); showSettings(); });
+
+  // ---- 操作条 ----
   function refreshBar(){
-    var L=nL(), D=nD();
-    document.getElementById('nlike').textContent=L;
-    document.getElementById('ndis').textContent=D;
-    document.getElementById('barmsg').textContent = L<3 ? ('再喜欢 '+(3-L)+' 本就能出推荐') : ('可以出推荐了（已喜欢 '+L+' 本）');
+    var L = likedIdx().length;
+    document.getElementById('nlike').textContent = L;
+    document.getElementById('ndis').textContent = dislikedIdx().length;
+    document.getElementById('barmsg').textContent = L<3 ? ('再想读 '+(3-L)+' 本就能出推荐') : ('可以出推荐了（想读 '+L+' 本）');
     document.getElementById('reco').disabled = L<3;
   }
+  document.getElementById('reset').addEventListener('click', function(){
+    Object.keys(l2Memo).forEach(function(k){ if(l2Memo[k].controller) l2Memo[k].controller.abort(); });
+    votes = {}; l1Memo = {}; l2Memo = {}; profileMemo = {};
+    localStorage.removeItem('demo_votes_v1');
+    try{ sessionStorage.removeItem(L2_CACHE_KEY); sessionStorage.removeItem(PROFILE_CACHE_KEY); }catch(e){}
+    activeL2Key = null;
+    document.getElementById('results').innerHTML = '';
+    document.getElementById('side-reco').hidden = true;
+    renderShelf(); refreshBar();
+  });
 
-  // ---- 推荐：类别内排名归一 + 类别平权 ----
+  // ---- 推荐：类别内排名归一 + 类别平权（沿用原算法）----
   function rankUnified(Ls, Ds, topK){
     var lgroups = {}; Ls.forEach(function(i){ lgroups[books[i].group]=1; });
-    // 冲突消解：某组既有“喜欢”又有“不喜欢”→ 以喜欢为准，只排除被标不喜欢的那几本，不灭整组
     var dgroups = {};
-    Ds.forEach(function(i){
-      if(!lgroups[books[i].group]) dgroups[books[i].group] = true;
-    });
+    Ds.forEach(function(i){ if(!lgroups[books[i].group]) dgroups[books[i].group] = true; });
     var chosen = {}; Ls.concat(Ds).forEach(function(i){ chosen[i]=true; });
-    // 1) 每本与已选的平均相似度
     var raw = new Array(N).fill(0);
     for(var j=0;j<N;j++){ var s=0; for(var k=0;k<Ls.length;k++) s+=sim[j][Ls[k]]; raw[j]= s/Ls.length; }
-    // 2) 按类别内排名归一：类内第1记 1，最后记 0
     var rankNorm = new Array(N).fill(0);
     var groups = {}; books.forEach(function(b,i){ (groups[b.group]=groups[b.group]||[]).push(i); });
     Object.keys(groups).forEach(function(g){
@@ -256,15 +484,12 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px;letter-spacing:.5px}
       var n = ids.length;
       ids.forEach(function(j,r){ rankNorm[j] = n>1 ? 1 - r/(n-1) : 1; });
     });
-    // 3) 碰过的类别按类内排名轮流取（round-robin），补满 10 才轮到其他类别
     var touched = []; Object.keys(lgroups).forEach(function(g){ if(!dgroups[g] && groups[g]) touched.push(g); });
-    // 每类可用候选（按 rankNorm 降序）
     var byG = {};
     touched.forEach(function(g){
       byG[g] = groups[g].filter(function(j){ return !chosen[j]; }).sort(function(a,b){ return rankNorm[b]-rankNorm[a]; });
     });
     var per = {}, out = [];
-    // 轮转取：多类时每类上限 = ceil(topK/类数)+2；只有一类直接取满
     var cap = touched.length > 1 ? Math.ceil(topK/touched.length)+2 : topK;
     var round = 0;
     while(out.length < topK && round < topK){
@@ -278,7 +503,6 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px;letter-spacing:.5px}
       }
       round++;
     }
-    // 碰过的类别凑不够 10 时，才从其他类别按类内排名补（每类最多 1）
     if(out.length < topK){
       var rest = [];
       for(var j2=0;j2<N;j2++){
@@ -290,122 +514,283 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px;letter-spacing:.5px}
       for(var r=0; r<rest.length && out.length<topK; r++){
         var g2 = books[rest[r]].group;
         if(seenG[g2]) continue; seenG[g2]=1;
-        out.push({idx:rest[r], score: 0.15*rankNorm[rest[r]]});   // 明显低于碰过的类别
+        out.push({idx:rest[r], score: 0.15*rankNorm[rest[r]]});
       }
     }
-    // 显示顺序：先碰过的类别（类内排名），再其他
     out.sort(function(a,b){ return b.score-a.score; });
     return out;
   }
-  function recommend(Ls, Ds){ return rankUnified(Ls, Ds, 10); }
-
-  function whyFor(b, Ls){
-    // 找出与推荐书最相似的已喜欢书（取 top2）作为理由
-    var arr = Ls.map(function(i){ return [sim[b.idx][i], i]; }).sort(function(a,b){return b[0]-a[0];});
-    var picks = arr.slice(0,2).filter(function(p){return p[0]>0;}).map(function(p){ return books[p[1]].title; });
-    if(!picks.length) picks = arr.slice(0,2).map(function(p){ return books[p[1]].title; });
-    return '和你喜欢的《'+picks.join('》《')+'》在图上很靠近';
+  window.RECO_RECOM = function(Ls, Ds, topK){ return rankUnified(Ls, Ds, topK||10).map(function(r){ return r.idx; }); };
+  var l1Memo = {};
+  function getCandidates(Ls, Ds, topK){
+    var key = L2Engine.cacheKey(Ls, Ds)+':'+topK;
+    if(!l1Memo[key]) l1Memo[key] = window.RECO_RECOM(Ls, Ds, topK);
+    return l1Memo[key];
   }
 
-  // 供 L2 引擎取 top-N 图候选
-  window.RECO_RECOM = function(Ls, Ds, topK){
-    return rankUnified(Ls, Ds, topK||10).map(function(r){ return r.idx; });
-  };
+  function templateProfile(Ls, Ds){
+    function gs(arr){ var s={}; arr.forEach(function(i){ s[books[i].groupEn]=1; }); return Object.keys(s); }
+    var p = 'Loves: '+gs(Ls).join(', ')+' books, such as '+Ls.slice(0,3).map(function(i){return books[i].title;}).join('; ')+'.';
+    if(Ds.length) p += ' Dislikes: '+gs(Ds).join(', ')+'.';
+    return p;
+  }
+  async function llmProfile(Ls, Ds, signal){
+    function bookLine(i, sign){
+      var b = books[i];
+      return sign+' "'+b.title+'" ('+b.groupEn+')'+(zhIntro(b)?'：'+zhIntro(b):'');
+    }
+    var prompt = 'Write a concise English reader taste profile (at most 120 words) in exactly this format:\n'
+      + 'Loves: <genres, themes, and representative titles>\nDislikes: <genres or traits to avoid>\n'
+      + 'Pattern: <one sentence on reading taste>\n\n'
+      + 'The reader UPVOTED these books:\n'+Ls.map(function(i){return bookLine(i,'+');}).join('\n')
+      + (Ds.length ? '\n\nThey DOWNVOTED these:\n'+Ds.map(function(i){return bookLine(i,'-');}).join('\n') : '')
+      + '\n\nBase the profile on the books, not on generalities. Output only the profile.';
+    var resp = await fetch(cfg.llm_base.replace(/\/+$/,'')+'/chat/completions', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.llm_key},
+      body: JSON.stringify({model: cfg.llm_model || 'auto', messages:[{role:'user',content:prompt}], temperature:0.3,
+        thinking:{type:'disabled'}}),
+      signal: signal
+    });
+    if(!resp.ok) throw new Error('LLM HTTP '+resp.status);
+    var d = await resp.json();
+    var text = d.choices[0].message.content.trim();
+    return text;
+  }
 
-  document.getElementById('reco').addEventListener('click', function(){
-    var Ls=[], Ds=[];
-    state.forEach(function(s,i){ if(s===1)Ls.push(i); else if(s===-1)Ds.push(i); });
-    lastPref = {Ls:Ls, Ds:Ds};
-    showResult(Ls, Ds, 'graph');
+  // ---- 推荐结果与四轮展示 ----
+  var L2_CACHE_KEY = 'demo_l2_cache_v7', PROFILE_CACHE_KEY = 'demo_profile_cache_v5';
+  var activeL2Key = null;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function readSession(key){
+    try{ return JSON.parse(sessionStorage.getItem(key) || '{}'); }catch(e){ return {}; }
+  }
+  function writeSession(key, value){
+    try{ sessionStorage.setItem(key, JSON.stringify(value)); }catch(e){}
+  }
+  var profileMemo = readSession(PROFILE_CACHE_KEY), l2Memo = readSession(L2_CACHE_KEY);
+  Object.keys(l2Memo).forEach(function(key){
+    var e = l2Memo[key];
+    if(!e || !Array.isArray(e.order)){ delete l2Memo[key]; return; }
+    e.candidates = Array.isArray(e.candidates) ? e.candidates : e.order;
+    e.controller = null;
   });
+  function saveL2Cache(){
+    var keys = Object.keys(l2Memo).filter(function(k){ return l2Memo[k].done && l2Memo[k].order; });
+    keys.sort(function(a,b){ return (l2Memo[a].lastUsed||0)-(l2Memo[b].lastUsed||0); });
+    var out = {};
+    keys.slice(-8).forEach(function(k){
+      var e = l2Memo[k];
+      out[k] = {done:true, order:e.order, candidates:e.candidates || e.order, profile:e.profile,
+        profileKind:e.profileKind, llmError:e.llmError, lastUsed:Date.now()};
+    });
+    writeSession(L2_CACHE_KEY, out);
+  }
+  function l2Key(Ls, Ds){
+    return L2Engine.cacheKey(Ls, Ds, [L2Engine.rounds,'eval10-text600-full-profile',cfg.l2_base,cfg.llm_base,cfg.llm_model].join('|'));
+  }
 
-  var lastPref = null;
-  function showResult(Ls, Ds, mode){
-    var likedGroup = {}; Ls.forEach(function(i){ likedGroup[books[i].group]=true; });
-    var dg = {}; Ds.forEach(function(i){ if(!likedGroup[books[i].group]) dg[books[i].group]=true; });
-    var avoidTxt = Object.keys(dg).length ? ('，并避开了 '+Object.keys(dg).join('、')+' 类') : '';
-    var likeTxt = Ls.map(function(i){return '《'+books[i].title+'》';}).join('');
-    var html='<div class="section"><div class="rec-head"><h2>为你推荐</h2>'
-      +'<div class="mode-switch"><button class="modebtn'+(mode==='graph'?' on':'')+'" data-mode="graph" type="button">图推荐</button>'
-      +'<button class="modebtn'+(mode==='l2'?' on':'')+'" data-mode="l2" type="button">图 + L2 重排</button></div></div>'
-      +'<p class="rec-summary">依照你喜欢的 <b>'+likeTxt+'</b>'+avoidTxt+'。<span id="l2-status" class="mini"></span></p>'
-      +'<div id="l2-endpoint" class="l2-endpoint" style="display:none">'
-      +'<label>在线 L2 地址 <input id="l2-base" size="24" placeholder="http://127.0.0.1:18090" value="'+esc(localStorage.getItem('l2_base')||'')+'"></label>'
-      +'<label>Key <input id="l2-key" size="10" type="password" value="'+esc(localStorage.getItem('l2_key')||'')+'"></label>'
-      +'<span class="mini">没有缓存时才会问这里</span></div>'
-      +'<div class="rule"></div><div class="grid grid-shop" id="rec-grid">';
-
+  function showResult(mode){
+    var Ls = likedIdx(), Ds = dislikedIdx();
+    var likeTxt = Ls.map(function(i){return '《'+zhTitle(books[i])+'》';}).join('');
+    activeL2Key = mode === 'l2' ? l2Key(Ls, Ds) : null;
+    var html='<div class="section" id="recommendations"><div class="rec-head"><h2>为你挑选</h2>'
+      +'<div class="mode-switch"><button class="modebtn'+(mode==='graph'?' on':'')+'" data-mode="graph" type="button">图推荐 · 50 本</button>'
+      +'<button class="modebtn'+(mode==='l2'?' on':'')+'" data-mode="l2" type="button">L2 四轮 · 10 本</button></div></div>'
+      +'<p class="rec-summary">依照你想读的 '+likeTxt+'。<span id="l2-status" class="mini"></span><div class="l2-progress" id="l2-progress"><div class="fill" id="l2-fill"></div></div></p>'
+      +'<div class="rule"></div><div class="grid" id="rec-grid"></div></div>';
+    document.getElementById('results').innerHTML = html;
+    document.getElementById('side-reco').hidden = false;
+    var grid = document.getElementById('rec-grid');
     if(mode==='graph'){
-      var top = window.RECO_RECOM(Ls, Ds, 50);
-      html += cards(top, Ls);
-      html += '</div></div>';
-      document.getElementById('results').innerHTML = html;
-    } else {
-      // L2：先占位，再异步填
-      var top30 = window.RECO_RECOM(Ls, Ds, 50);
-      // 缓存命中与否决定是否需要地址输入
-      var ck = L2Engine.cacheKey(Ls, Ds);
-      var hasCache = !!(window.L2CACHE && window.L2CACHE.entries[ck]);
-      if(!hasCache) html = html.replace('id="l2-endpoint" class="l2-endpoint" style="display:none"', 'id="l2-endpoint" class="l2-endpoint"');
-      html += cards(top30, Ls);
-      html += '</div></div>';
-      document.getElementById('results').innerHTML = html;
-      var st = document.getElementById('l2-status');
-      L2Engine.base = localStorage.getItem('l2_base') || ''; L2Engine.key = localStorage.getItem('l2_key') || '';
-      st.textContent = hasCache ? '读缓存中…' : '缓存里没有这组偏好，准备走在线…';
-      L2Engine.rerank(Ls, Ds).then(function(res){
-        var grid = document.getElementById('rec-grid');
-        grid.innerHTML = cards(res.order, Ls);
-        st.textContent = res.source==='cache' ? '（来自离线缓存 · 10 轮，PR #3 原流程）'
-          : '（在线实时重排完成 · 10 轮）';
-      }).catch(function(e){
-        var grid = document.getElementById('rec-grid');
-        st.textContent = (e.message==='NO_CACHE_NO_ENDPOINT')
-          ? '这组偏好不在缓存里，且没填在线地址——先显示图推荐结果。填地址后点「图 + L2 重排」重试。'
-          : '在线 L2 失败：'+e.message+'；先显示图推荐结果。';
+      getCandidates(Ls, Ds, 50).forEach(function(idx, i){ grid.appendChild(bookCard(books[idx], i<10)); });
+      prefetchL2(Ls, Ds);
+    }else{
+      runL2(Ls, Ds, grid);
+    }
+    document.querySelectorAll('.modebtn').forEach(function(btn){
+      btn.addEventListener('click', function(){ showResult(btn.dataset.mode); });
+    });
+    document.getElementById('recommendations').scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
+  }
+
+  async function resolveProfile(Ls, Ds, key, entry, signal){
+    var fallback = templateProfile(Ls, Ds);
+    if(!cfg.llm_base || !cfg.llm_key) return fallback;
+    if(profileMemo[key]){ entry.profileKind = 'LLM 画像'; return profileMemo[key]; }
+    try{
+      // 完整画像只做一次并缓存；不再用超时或截断换取表面速度。
+      var profile = await llmProfile(Ls, Ds, signal);
+      entry.profileKind = 'LLM 画像'; profileMemo[key] = profile;
+      var keys = Object.keys(profileMemo);
+      if(keys.length > 12) delete profileMemo[keys[0]];
+      writeSession(PROFILE_CACHE_KEY, profileMemo);
+      return profile;
+    }catch(e){
+      if(signal && signal.aborted) throw e;
+      entry.llmError = e.message; entry.profileKind = '模板画像';
+      return fallback;
+    }
+  }
+
+  // 同一时刻只保留最新投票对应的推理；旧任务最多完成当前 HTTP 轮次。
+  function prefetchL2(Ls, Ds, candidates){
+    if(!cfg.l2_base || Ls.length < 3) return;
+    var key = l2Key(Ls, Ds), existing = l2Memo[key];
+    Object.keys(l2Memo).forEach(function(k){
+      if(k !== key && l2Memo[k].controller) l2Memo[k].controller.abort();
+    });
+    if(existing && !existing.error) return existing;
+    var controller = new AbortController();
+    var entry = {done:false, order:null, profile:null, profileKind:'模板画像', completed:0, total:L2Engine.rounds,
+      error:null, llmError:null, controller:controller,
+      candidates:candidates || getCandidates(Ls, Ds, 30), lastUsed:Date.now()};
+    l2Memo[key] = entry;
+    (async function(){
+      entry.profile = await resolveProfile(Ls, Ds, key, entry, controller.signal);
+      return await L2Engine.online(Ls, Ds, {
+        candidates:entry.candidates, profile:entry.profile, base:cfg.l2_base, key:cfg.l2_key,
+        rounds:L2Engine.rounds, seed:key, quiet:true, signal:controller.signal,
+        onRound:function(perm, r, total){
+          entry.completed = r; entry.total = total;
+          if(activeL2Key === key) updateL2Progress(r, total);
+        }
+      });
+    })().then(function(res){
+      entry.order = res.order; entry.done = true; entry.controller = null; entry.lastUsed = Date.now();
+      saveL2Cache(); markL2Ready(key);
+      if(activeL2Key === key) renderL2Done(entry);
+    }).catch(function(e){
+      entry.controller = null;
+      if(e.name === 'AbortError'){
+        if(l2Memo[key] === entry) delete l2Memo[key];
+        return;
+      }
+      entry.error = e.message; entry.done = true;
+      if(activeL2Key === key) renderL2Error(entry);
+    });
+    return entry;
+  }
+
+  function renderL2Grid(order){
+    var grid = document.getElementById('rec-grid');
+    if(!grid) return;
+    var fragment = document.createDocumentFragment();
+    order.forEach(function(idx){ fragment.appendChild(bookCard(books[idx], true)); });
+    grid.replaceChildren(fragment);
+  }
+  function updateL2Progress(r, total){
+    var st = document.getElementById('l2-status');
+    if(st) st.textContent = 'L2 重排中 · 第 '+r+'/'+total+' 轮';
+    var bar = document.getElementById('l2-progress'), fill = document.getElementById('l2-fill');
+    if(bar && fill){ bar.style.display='block'; fill.style.width=(100*r/total)+'%'; }
+  }
+  function renderL2Done(entry){
+    renderL2Grid(entry.order);
+    var st = document.getElementById('l2-status');
+    if(st) st.textContent = '四轮重排完成 · '+(entry.profileKind || '模板画像')+' · 结果已缓存';
+    showProfileText(entry.profile);
+    var bar = document.getElementById('l2-progress'), fill = document.getElementById('l2-fill');
+    if(bar && fill){ fill.style.width='100%'; bar.style.display='none'; }
+  }
+  function renderL2Error(entry){
+    var st = document.getElementById('l2-status');
+    if(st) st.textContent = '在线 L2 未完成：'+entry.error+'；当前保留图推荐顺序。';
+  }
+  function markL2Ready(key){
+    var btn = document.querySelector('.modebtn[data-mode="l2"]');
+    if(btn && activeL2Key === key && l2Memo[key] && l2Memo[key].done && l2Memo[key].order){
+      btn.textContent = 'L2 四轮 · 10 本 ✓'; btn.title = '已预排完成';
+    }
+  }
+  function showProfileText(profile){
+    var pv = document.getElementById('l2-profile-view');
+    if(!pv){
+      pv = document.createElement('details');
+      pv.id = 'l2-profile-view'; pv.className = 'mini'; pv.style.margin = '6px 0 0';
+      var anchor = document.querySelector('#results .rec-summary');
+      if(anchor) anchor.after(pv);
+    }
+    pv.innerHTML = '<summary>查看本次读者画像</summary><p style="white-space:pre-wrap;line-height:1.8">'+esc(profile || '')+'</p>';
+  }
+
+  var prefetchTimer = null;
+  function schedulePrefetch(delay){
+    if(prefetchTimer) clearTimeout(prefetchTimer);
+    prefetchTimer = setTimeout(function(){
+      var Ls = likedIdx(), Ds = dislikedIdx();
+      if(Ls.length < 3){
+        Object.keys(l2Memo).forEach(function(k){ if(l2Memo[k].controller) l2Memo[k].controller.abort(); });
+        return;
+      }
+      prefetchL2(Ls, Ds, getCandidates(Ls, Ds, 30));
+    }, delay === undefined ? 180 : delay);
+  }
+
+  function runL2(Ls, Ds, grid){
+    var st = document.getElementById('l2-status');
+    if(!cfg.l2_base){
+      st.textContent = '尚未配置决策引擎，当前显示图推荐。';
+      getCandidates(Ls, Ds, 50).forEach(function(idx){ grid.appendChild(bookCard(books[idx])); });
+      return;
+    }
+    var key = l2Key(Ls, Ds); activeL2Key = key;
+    var entry = prefetchL2(Ls, Ds, getCandidates(Ls, Ds, 30));
+    entry.lastUsed = Date.now();
+    if(entry.done && entry.error){ renderL2Grid(entry.candidates.slice(0,10)); renderL2Error(entry); return; }
+    if(entry.done && entry.order){ renderL2Done(entry); return; }
+    renderL2Grid(entry.candidates.slice(0,10));
+    if(entry.completed) updateL2Progress(entry.completed, entry.total);
+    else{
+      st.textContent = 'L2 四轮重排中…';
+      document.getElementById('l2-progress').style.display = 'block';
+    }
+  }
+
+  document.getElementById('reco').addEventListener('click', function(){ showResult(cfg.l2_base ? 'l2' : 'graph'); });
+
+  // ---- 页首 / 推荐 / 分类快速导航 ----
+  function buildSideNav(){
+    var nav = document.getElementById('side-nav'), groups = document.getElementById('side-groups');
+    R.groups.forEach(function(g, i){
+      var btn = document.createElement('button'); btn.type = 'button'; btn.dataset.target = 'group-'+i;
+      btn.textContent = g.name; groups.appendChild(btn);
+    });
+    nav.addEventListener('click', function(ev){
+      var btn = ev.target.closest('button[data-target]');
+      if(!btn) return;
+      var target = document.getElementById(btn.dataset.target);
+      if(target) target.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
+      nav.classList.remove('open');
+      document.getElementById('side-toggle').setAttribute('aria-expanded', 'false');
+    });
+    document.getElementById('side-toggle').addEventListener('click', function(){
+      var open = nav.classList.toggle('open'); this.setAttribute('aria-expanded', String(open));
+    });
+    var ticking = false;
+    function paint(){
+      ticking = false;
+      var active = 'page-top', results = document.getElementById('recommendations');
+      if(window.scrollY >= 120){
+        R.groups.forEach(function(g, i){
+          var sec = document.getElementById('group-'+i);
+          if(sec && sec.getBoundingClientRect().top <= 170) active = 'group-'+i;
+        });
+      }
+      if(results && results.offsetParent && results.getBoundingClientRect().top < window.innerHeight*.55) active = 'recommendations';
+      nav.querySelectorAll('button[data-target]').forEach(function(btn){
+        var on = btn.dataset.target === active; btn.classList.toggle('on', on);
+        if(on) btn.setAttribute('aria-current', 'location'); else btn.removeAttribute('aria-current');
       });
     }
-    bindModeButtons(Ls, Ds);
-    document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+    window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(paint); } }, {passive:true});
+    paint();
   }
 
-  function cards(order, Ls){
-    return order.map(function(idx){
-      var b=books[idx];
-      return '<a class="rec-item" href="review.html?idx='+idx+'" title="写一句书评"><div class="cover" style="background:'+coverColor(b.group)+'"></div>'
-        +'<div class="body"><div class="t">'+esc(b.title)+'</div>'
-        +'<div class="tg">'+esc(b.en? b.en.slice(0,70)+(b.en.length>70?'…':'') : '')+'</div></div></a>';
-    }).join('');
-  }
-
-  function bindModeButtons(Ls, Ds){
-    document.querySelectorAll('.modebtn').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var mode = btn.dataset.mode;
-        // 在线地址输入变化时记下
-        var baseEl=document.getElementById('l2-base'), keyEl=document.getElementById('l2-key');
-        if(baseEl){ localStorage.setItem('l2_base', baseEl.value.trim()); localStorage.setItem('l2_key', (keyEl&&keyEl.value)||''); }
-        showResult(Ls, Ds, mode);
-      });
-    });
-    var baseEl=document.getElementById('l2-base'), keyEl=document.getElementById('l2-key');
-    if(baseEl){ baseEl.addEventListener('change', function(){ localStorage.setItem('l2_base', baseEl.value.trim()); }); }
-    if(keyEl){ keyEl.addEventListener('change', function(){ localStorage.setItem('l2_key', keyEl.value); }); }
-  }
-
-  function coverColor(g){
-    return {'反乌托邦':'#6b5b4a','科幻':'#3d5560','奇幻玄幻':'#5c4a63','惊悚悬疑':'#4a3f3a','言情':'#8a4a4a','文学':'#4a5b43'}[g]||'#7a6f5c';
-  }
-
-  document.getElementById('reset').addEventListener('click', function(){
-    state=books.map(function(){return 0;});
-    books.forEach(function(b){ paint(b.idx); });
-    document.getElementById('results').innerHTML='';
-    refreshBar();
-  });
-
-  document.getElementById('nbooks').textContent=N;
-  refreshBar();
+  document.getElementById('nbooks').textContent = N;
+  renderShelf(); buildSideNav(); refreshBar();
+  if(history.state && history.state.bookyouDetail !== undefined) showDetails(Number(history.state.bookyouDetail), true);
+  if(likedIdx().length >= 3) schedulePrefetch(0);
 })();
 </script>
 </body>

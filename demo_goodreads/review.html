@@ -56,7 +56,7 @@ footer{margin-top:40px;border-top:3px double var(--ink);padding:18px 0 50px;font
   <header class="masthead">
     <div class="mast-top">
       <span class="brand">书与你<span class="dot">。</span></span>
-      <span><a href="home.html">← 返回首页推荐</a></span>
+      <span><a href="home.html" id="back-top">← 返回</a></span>
     </div>
   </header>
 
@@ -96,7 +96,7 @@ footer{margin-top:40px;border-top:3px double var(--ink);padding:18px 0 50px;font
 
     <div class="actions">
       <button class="btn primary" id="save">保存书评</button>
-      <button class="btn" id="back">← 返回首页推荐</button>
+      <button class="btn" id="back">← 返回</button>
       <span class="saved" id="saved"></span>
     </div>
   </div>
@@ -116,6 +116,17 @@ footer{margin-top:40px;border-top:3px double var(--ink);padding:18px 0 50px;font
   function save(o){ localStorage.setItem(KEY, JSON.stringify(o)); }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function getParam(n){ var m=new RegExp('[?&]'+n+'=([^&]*)').exec(location.search); return m?decodeURIComponent(m[1].replace(/\+/g,' ')):''; }
+  function goBack(){
+    if(window.history.length>1 && document.referrer){
+      try{
+        var source=new URL(document.referrer, window.location.href);
+        if(source.origin===window.location.origin){ window.history.back(); return; }
+      }catch(e){}
+    }
+    window.location.href='home.html';
+  }
+  document.getElementById('back-top').addEventListener('click', function(e){ e.preventDefault(); goBack(); });
+  document.getElementById('back').addEventListener('click', goBack);
 
   var title = getParam('book') || getParam('title') || '';
   var idx = getParam('idx');
@@ -168,7 +179,6 @@ footer{margin-top:40px;border-top:3px double var(--ink);padding:18px 0 50px;font
     document.getElementById('saved').textContent='已保存到本机 ✓';
     renderSaved();
   });
-  document.getElementById('back').addEventListener('click', function(){ location.href='home.html'; });
 
   function renderSaved(){
     var obj=load(), ks=Object.keys(obj);

@@ -15,8 +15,7 @@ from pathlib import Path
 import httpx
 
 BASE_URL = os.environ.get("LLM_BASE_URL", "http://localhost:3001/v1")
-API_KEY = os.environ.get("LLM_API_KEY",
-                         "freellmapi-b94bc18f28dea32dd3fbd7b754baef602fd7c0fe08ce0b39")
+API_KEY = os.environ.get("LLM_API_KEY", "")
 DEFAULT_MODEL = os.environ.get("LLM_MODEL", "auto")
 CACHE_DIR = Path("outputs/llm_cache")
 
