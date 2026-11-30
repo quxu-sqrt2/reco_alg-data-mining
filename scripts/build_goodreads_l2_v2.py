@@ -34,6 +34,10 @@ def main() -> None:
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--options-source", choices=["profile", "raw"], default="profile")
     ap.add_argument("--users", type=int, default=6000)
+    ap.add_argument("--user-offset", type=int, default=0,
+                    help="固定 6000 人样本内的起始位置；用于多分片并行")
+    ap.add_argument("--save-shard-data", action="store_true",
+                    help="保存逐用户 NDCG 与逐轮 Top10，供 aggregate_l2_shards.py 严格聚合")
     ap.add_argument("--topk", type=int, default=30)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--pairs-chunk", type=int, default=384)
@@ -62,8 +66,12 @@ def main() -> None:
     device = "cuda"
 
     ev = catalog_eval(data, "test", cap=6000)  # 固定 6000 人样本（嵌套：前缀切片）
-    ev = {**ev, "users": ev["users"][: args.users], "seen": ev["seen"][: args.users],
-          "positive": ev["positive"][: args.users], "negative": ev["negative"][: args.users]}
+    if args.users <= 0 or args.user_offset < 0 or args.user_offset + args.users > len(ev["users"]):
+        ap.error(f"invalid user shard: offset={args.user_offset}, users={args.users}")
+    ev = {**ev, "users": ev["users"][args.user_offset: args.user_offset + args.users],
+          "seen": ev["seen"][args.user_offset: args.user_offset + args.users],
+          "positive": ev["positive"][args.user_offset: args.user_offset + args.users],
+          "negative": ev["negative"][args.user_offset: args.user_offset + args.users]}
     users = ev["users"]
     print(f"users={len(users)} catalog={len(ev['pool'])} "
           f"positives={ev['positive'].nnz} {time.perf_counter() - T0:.0f}s", flush=True)
@@ -92,6 +100,7 @@ def main() -> None:
         fusion = sel["Graph-hybrid"]
         l1 = graph + fusion["cf_weight"] * cfz + fusion["beta"] * aspect
     if device == "cuda":
+        import torch
         l1 = l1.cpu().numpy()
     top200 = top_catalog(l1, ev, k=200)
     l1_summary, l1_per_user = ranking_metrics(top200, ev)
@@ -171,6 +180,9 @@ def main() -> None:
         ptr, items_full, ratings_full = user_hist(data)
     topk = min(args.topk, top200.shape[1])
     new_top = top200.copy()
+    round_metrics = []
+    round_top10 = []
+    schedule = {"type": args.l2_sort}
     for pos, u in enumerate(users):
         row = top200[pos, :topk]
         valid = row[row >= 0]
@@ -223,47 +235,12 @@ def main() -> None:
         new_top[pos, :len(valid)] = valid[order]
 
     if args.l2_sort == "network":
-        # ---- Batcher 排序网络 + 跨用户按轮批量化（两两 choice 输入格式不变）----
-        def batcher_rounds(n):
-            """返回轮次列表：每轮为独立 (i, j) 比较对（贪心深度调度，可安全并行）。"""
-            import math
-            if n <= 1:
-                return []
-            N = 2 ** math.ceil(math.log2(n))
-            last = [0] * N
-            rounds = []
-
-            def add(i, j):
-                d = max(last[i], last[j]) + 1
-                while len(rounds) < d:
-                    rounds.append([])
-                rounds[d - 1].append((i, j))
-                last[i] = last[j] = d
-
-            def merge(lo, hi, step):
-                # Batcher 奇偶归并：hi-lo == 2*step 时必须补 add(lo, lo+step)，
-                # 否则每组归并缺最后一次比较（位置 0 永不参与，n=30 缺 71 对）。
-                if hi - lo > 2 * step:
-                    merge(lo, hi, 2 * step)
-                    merge(lo + step, hi, 2 * step)
-                    for i in range(lo + step, hi - step, 2 * step):
-                        add(i, i + step)
-                else:
-                    add(lo, lo + step)
-
-            def sortseg(lo, hi):
-                if hi - lo <= 1:
-                    return
-                mid = lo + (hi - lo) // 2
-                sortseg(lo, mid)
-                sortseg(mid, hi)
-                merge(lo, hi, 1)
-
-            sortseg(0, N)
-            return [[(i, j) for (i, j) in r if i < n and j < n] for r in rounds if r]
+        # ---- 共享修正版 Batcher 网络 + 跨用户按轮批量化 ----
+        from goodreads_l2_inference import batcher_rounds
 
         rounds = batcher_rounds(topk)
         n_cmp = sum(len(r) for r in rounds)
+        schedule.update(rounds=len(rounds), comparisons_per_user=n_cmp)
         print(f"排序网络: {len(rounds)} 轮 / 每用户 {n_cmp} 对（全配对为 "
               f"{topk * (topk - 1) // 2}），跨用户按轮批量化", flush=True)
 
@@ -286,7 +263,8 @@ def main() -> None:
                                  f"{meta_title.get(books[int(items_full[j])], '?')}")
                 st = "\n".join(lines)
             states.append(st)
-        rng = np.random.default_rng(args.seed)
+        rngs = {pos: np.random.default_rng(np.random.SeedSequence([args.seed, int(users[pos])]))
+                for pos in pos_valid}
 
         for depth, round_pairs in enumerate(rounds):
             qstates, qtexts, qmeta = [], [], []
@@ -296,7 +274,7 @@ def main() -> None:
                 for (i, j) in round_pairs:
                     ia, ib = int(perm_row[i]), int(perm_row[j])
                     ta, tb = opt_text(ia), opt_text(ib)
-                    flip = bool(rng.integers(0, 2))
+                    flip = bool(rngs[pos].integers(0, 2))
                     qstates.append(st)
                     if flip:
                         qtexts.append((tb, ta))
@@ -330,11 +308,14 @@ def main() -> None:
                     row[i], row[j] = row[j], row[i]
             import torch as _tc; _tc.cuda.empty_cache()
             cur, _ = ranking_metrics(new_top, ev)
+            round_metrics.append({"round": depth + 1, **cur})
+            if args.save_shard_data:
+                round_top10.append(new_top[:, :10].tolist())
             print(f"  轮 {depth + 1}/{len(rounds)} l2_ndcg@10={cur['ndcg@10']:.5f} "
                   f"(l1={l1_summary['ndcg@10']:.5f}) {time.perf_counter() - T0:.0f}s",
                   flush=True)
 
-        # ---- 单用户时延探针（实际场景口径：独占卡、单批 ~11 对、10 轮）----
+        # ---- 单用户时延探针（独占卡、单批 ~11 对、全部调度轮次）----
         if args.reranker == "d3" and pos_valid:
             st = states[0]
             texts0 = [opt_text(int(new_top[0, k])) for k in range(topk)]
@@ -372,13 +353,23 @@ def main() -> None:
     cmp = paired_bootstrap(l2_per_user["ndcg@10"], l1_per_user["ndcg@10"])
     res = {"protocol": "v2", "users": len(users), "topk": topk,
            "options_source": args.options_source, "adapter": args.adapter or "zero-shot",
+           "l1_mode": args.l1_mode, "seed": args.seed, "schedule": schedule,
+           "user_offset": args.user_offset, "pairs_chunk": args.pairs_chunk,
+           "ab_seed_policy": "per-user SeedSequence([seed, user_id])",
            "l1": {k: v for k, v in l1_summary.items()},
            "l2": {k: v for k, v in l2_summary.items()},
            "paired_ndcg@10": cmp, "user_profile_fallbacks": n_user_fb,
-           "selection": sel}
+           "round_metrics": round_metrics, "selection": sel}
+    if args.save_shard_data:
+        res.update(user_ids=[int(u) for u in users], catalog_items=len(ev["pool"]),
+                   per_user_ndcg={"l1": l1_per_user["ndcg@10"].tolist(),
+                                  "l2": l2_per_user["ndcg@10"].tolist()},
+                   l1_top10=top200[:, :10].tolist(), l2_top10=new_top[:, :10].tolist(),
+                   round_top10=round_top10)
     print(json.dumps(res, ensure_ascii=False), flush=True)
     out = args.out or (f"outputs/gr_l2v2_{args.options_source}_{len(users)}"
-                       f"_k{topk}{'_ft' if args.adapter else '_zs'}.json")
+                       f"_k{topk}_{args.l1_mode}{'_ft' if args.adapter else '_zs'}.json")
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(res, ensure_ascii=False))
 
 

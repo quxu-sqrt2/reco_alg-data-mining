@@ -1,6 +1,6 @@
 {
-  "source_commit": "d83a414",
-  "inference": "imported PR5 caches; no new inference",
+  "source_commit": "15r178-sharded-full-test",
+  "inference": "7 user shards × 2 L1 modes on A100; complete 15/178 rerun",
   "cases": 12,
   "verified_tiers": [
     0,
@@ -8,7 +8,8 @@
     4,
     10
   ],
-  "scope": "12 fixed cases only; repaired-network full-test L2 not reproduced",
+  "scope": "12 fixed cases plus 6000-user repaired-network full-test results",
+  "full_test_results": "docs/benchmark_v2_l2_15r178_ensemble.json",
   "summary": {
     "0": {
       "ndcg@10": 0.05393098779358496,
@@ -35,7 +36,7 @@
     }
   },
   "files": {
-    "demo_goodreads/home.html": "e70092ef17832d5ba5ec54d6717837079626939cb7ce2aaedad7664822221077",
+    "demo_goodreads/home.html": "4ef2c91374ffc424678a4f9a19529afdc81d1d02ec986b0f16bf4bc8d262e9a3",
     "demo_goodreads/l2engine.js": "bb22c5840e9f1b1ec1350115c0ecde8eb22ea77cccae70b41f34ad8937f11122",
     "docs/profile_l2_demo_results.json": "949228580bbb86a25699cdbc845016159537de4f2ad171709aba3d7a4fc67451"
   }
