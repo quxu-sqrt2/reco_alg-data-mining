@@ -28,11 +28,12 @@ def test_network_sorts_real_candidates_with_padding(size):
         assert len(positions) == len(set(positions))
 
 
-def test_evaluation_demo_schedule_is_ten_rounds_and_107_pairs():
+def test_service_schedule_matches_repaired_demo():
     rounds = evaluation_rounds(30)
-    assert len(rounds) == 10
-    assert sum(map(len, rounds)) == 107
-    assert [len(row) for row in rounds] == [7, 8, 11, 8, 12, 13, 8, 12, 14, 14]
+    assert len(rounds) == 15
+    assert sum(map(len, rounds)) == 178
+    assert rounds == batcher_rounds(30)
+    assert any(i == 0 or j == 0 for row in rounds for i, j in row)
     for row in rounds:
         positions = [i for pair in row for i in pair]
         assert len(positions) == len(set(positions))
