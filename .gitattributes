@@ -1,1 +1,15 @@
 scripts/run_goodreads_gpu_suite.sh text eol=lf
+
+# Frozen result artifacts are hashed byte-for-byte: preserve stored line endings.
+docs/benchmark_v2_results.json -text
+docs/benchmark_v2_selection.json -text
+docs/benchmark_v2_environment.json -text
+docs/benchmark_v2_feature_audit.json -text
+docs/results/benchmark_v2_l2_15r178_hybrid.json -text
+docs/results/benchmark_v2_l2_15r178_ensemble.json -text
+docs/05-图推荐与严格评测.md -text
+docs/results/README.md -text
+demo_goodreads/catalog.json -text
+demo_goodreads/home.html -text
+demo_goodreads/l2engine.js -text
+docs/profile_l2_demo_results.json -text
