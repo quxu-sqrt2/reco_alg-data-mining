@@ -1,0 +1,29 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=110mm,paperheight=63mm,margin=3mm]{geometry}
+\usepackage{amsmath,amssymb}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\vspace*{-7mm}
+\begin{align*}
+\mathcal{L} &= \operatorname{softplus}(s_{uj}-s_{ui}) \\
+ &\quad + 0.2\,\operatorname{softplus}(s_{u\ell}-s_{ui}) \\
+ &\quad + \lambda\lVert\Theta\rVert_2^2 .
+\end{align*}
+\vspace{-3mm}
+\small
+$i$: positive; $j$: unseen; $\ell$: low-rated.\\[2mm]
+$\Theta$: factors; $\lambda$: regularization weight.
+\newpage
+\vspace*{-7mm}
+\begin{align*}
+s(u,i) &= \widetilde{s}_{\mathrm{graph}}(u,i) \\
+ &\quad + 1.0\,z_u\!\left(s_{\mathrm{ItemCF}}(u,i)\right) \\
+ &\quad + 0.6\,\langle\mathbf{a}_u,\mathbf{q}_i\rangle .
+\end{align*}
+\vspace{-3mm}
+\small
+$\widetilde{s}_{\mathrm{graph}},z_u$: standardized scores.\\[2mm]
+$\mathbf{a}_u$: aspect weights; $\mathbf{q}_i$: book quality.\\[2mm]
+$1.0,\,0.6$: validation-selected weights.
+\end{document}
