@@ -16935,11 +16935,24 @@
       {
         "rounds": 15,
         "label": "完整 · 15 轮",
-        "note": "178 对，全量指标待重评"
+        "note": "178 对，完整修正版全量结果已发布"
       }
     ],
-    "table_rows": [],
-    "note": "在线 L2：浏览器直连推理引擎，对 GraphEns top-30 跑 Batcher 排序网络（K=30 完整 15 轮、178 对，轮次越少越快）。全量指标待重评；案例内 NDCG@10 为当前 30 候选范围实时计算。",
+    "table_rows": [
+      {
+        "label": "GraphEns + L2 · 3 轮（协议 v2 全量 6000 人，15/178 修正版）",
+        "ndcg@10": 0.03725896240255377
+      },
+      {
+        "label": "GraphEns + L2 · 5 轮（协议 v2 全量 6000 人，15/178 修正版）",
+        "ndcg@10": 0.03777375946808504
+      },
+      {
+        "label": "GraphEns + L2 · 15 轮（协议 v2 全量 6000 人，15/178 修正版）",
+        "ndcg@10": 0.03800836644784027
+      }
+    ],
+    "note": "在线 L2：浏览器直连推理引擎，对 GraphEns top-30 跑 Batcher 排序网络（K=30 完整 15 轮、178 对，轮次越少越快）。全量表格仅使用修正版评测；案例内 NDCG@10 为当前 30 候选范围实时计算。",
     "historical_results": {
       "schedule": "legacy 107 comparisons; not the repaired network",
       "rows": [

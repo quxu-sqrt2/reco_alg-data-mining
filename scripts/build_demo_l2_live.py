@@ -170,7 +170,7 @@ def main() -> None:
         "instructions": INSTRUCTIONS,
         "tiers": [{"rounds": 3, "label": "精简 · 3 轮", "note": "三轮截断，延迟以实测为准"},
                   {"rounds": 5, "label": "标准 · 5 轮", "note": "现场默认，CUDA Graph 优化"},
-                  {"rounds": 15, "label": "完整 · 15 轮", "note": "178 对，全量指标待重评"}],
+                  {"rounds": 15, "label": "完整 · 15 轮", "note": "178 对，完整修正版全量结果已发布"}],
         "table_rows": load_full_test_table_rows(),
         "note": ("在线 L2：浏览器直连推理引擎，对 GraphEns top-30 跑 Batcher 排序网络"
                  "（K=30 完整 15 轮、178 对，轮次越少越快）。全量表格仅使用修正版评测；"

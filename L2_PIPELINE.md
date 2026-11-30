@@ -1,10 +1,11 @@
 # L2 文本重排管线（正式方法）
 
-> 注意：下方历史全量分数来自缺少归并基例的 10 轮 / 107 对旧网络，仅用于追溯；修正版 15 轮 / 178 对正在单独重评，不能沿用旧分数。
+> 修正版 15 轮 / 178 对全量重评已完成（同一固定 6000 人、seed=0、7 个连续用户分片）。旧 10 轮 / 107 对分数仅用于追溯。
 
 > 在 L1（GraphEns 图集成 / Graph-hybrid）之上，用 0.8B 决策模型做两两选择重排。
-> 协议 v2 test NDCG@10：L1 0.03294 → L2 **0.03543**（Δ+0.0025，CI [+0.0011, +0.0039]，显著）。
-> GraphEns+stage-3 融合：L1 0.03575 → ~0.0374（评测中）。
+> Graph-hybrid + stage-3：NDCG@10 **0.032937 → 0.036546**，配对 Δ=+0.003609，95% CI [+0.000918, +0.006307]，显著。
+> GraphEns + stage-3：NDCG@10 **0.035755 → 0.038008**，配对 Δ=+0.002253，95% CI [-0.000428, +0.004953]，点估计提升但显著性不足。
+> 原始结果：`docs/benchmark_v2_l2_15r178_hybrid.json` 与 `docs/benchmark_v2_l2_15r178_ensemble.json`。
 
 ## 架构
 
@@ -83,7 +84,7 @@ python scripts/jev_train.py \
   --out outputs/pairwise_s3 --epochs 2 --batch 96 --grad-ckpt --max-len 2048
 ```
 
-### 6. 评测（~90min on A100）
+### 6. 评测（完整 15/178，支持多 A100 用户分片）
 ```bash
 # L1 = Graph-hybrid + L2 = stage-3
 python scripts/build_goodreads_l2_v2.py \
@@ -99,6 +100,17 @@ python scripts/build_goodreads_l2_v2.py \
   --adapter outputs/pairwise_s3/adapter_ep0 \
   --out outputs/gr_l2v2_profile_6000_k30_ensemble_s3_15r178.json
 ```
+
+本次全量结果使用 `--save-shard-data` 和连续分片 `0/1400 + 1400/1200 + 2600/1000 + 3600/800 + 4400/600 + 5000/500 + 5500/500`（offset/users）。A/B 摆放由 `SeedSequence([seed, user_id])` 派生，不随分片改变。全部 15 轮完成后分别聚合：
+
+```bash
+PYTHONPATH=src:scripts python scripts/aggregate_l2_shards.py --mode hybrid \
+  --out outputs/gr_l2v2_profile_6000_k30_hybrid_s3_15r178.json <7 个 hybrid 分片 JSON>
+PYTHONPATH=src:scripts python scripts/aggregate_l2_shards.py --mode ensemble \
+  --out outputs/gr_l2v2_profile_6000_k30_ensemble_s3_15r178.json <7 个 ensemble 分片 JSON>
+```
+
+聚合器校验 6000 人连续无重复，按用户重算逐轮指标和 paired bootstrap，并用逐轮 Top10 并集重算覆盖率；不是分片平均值的近似拼接。
 
 ### 7. 附加实验
 ```bash
@@ -121,7 +133,7 @@ python scripts/run_graph_ensemble_eval.py --device cuda
    （target vs L1 高分书）。单阶段直接硬负例会因标签污染失效。
 3. **排序网络**：Batcher 奇偶归并网络，K=30 为 15 轮 178 对（修正版；旧实现缺
    归并 base case 比较，仅 107 对且位置 0 永不参与——PR #4 审查发现，0-1 原则验证）。
-   跨用户批量化，单用户时延 ~2s（A100）。
+   跨用户批量化；完整 15 轮单用户 A100 时延约 3s，现场 demo 前 5 轮在本机 CUDA Graph 服务实测约 514ms。
 4. **画像用原始 LLM 生成**（genre/plot/themes/tone + loves/dislikes/pattern）——
    v3 元数据注入（系列/作者）对 NDCG 无额外增益（s4 ≈ s3），非必要组件。
 

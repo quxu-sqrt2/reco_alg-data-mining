@@ -50,8 +50,9 @@ def audit(root=Path('.')):
 
     for path in demo.glob('*.html'):
         References().feed(path.read_text(encoding='utf-8'))
-    result = {'source_commit': 'd83a414', 'inference': 'imported PR5 caches; no new inference', 'cases': len(profile['cases']), 'verified_tiers': [0, 3, 4, 10],
-              'scope': '12 fixed cases only; repaired-network full-test L2 not reproduced',
+    result = {'source_commit': '15r178-sharded-full-test', 'inference': '7 user shards × 2 L1 modes on A100; complete 15/178 rerun', 'cases': len(profile['cases']), 'verified_tiers': [0, 3, 4, 10],
+              'scope': '12 fixed cases plus 6000-user repaired-network full-test results',
+              'full_test_results': 'docs/benchmark_v2_l2_15r178_ensemble.json',
               'summary': report['summary'],
               'files': {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
                         for p in (demo / 'home.html', demo / 'l2engine.js', root / 'docs/profile_l2_demo_results.json')}}
