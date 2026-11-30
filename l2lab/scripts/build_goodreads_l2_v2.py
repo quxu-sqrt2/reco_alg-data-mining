@@ -230,11 +230,14 @@ def main() -> None:
                 last[i] = last[j] = d
 
             def merge(lo, hi, step):
-                if hi - lo >= 2 * step:
+                # 归并基例不可省略；否则 n=30 退化为 10 轮 / 107 对且首位不动。
+                if hi - lo > 2 * step:
                     merge(lo, hi, 2 * step)
                     merge(lo + step, hi, 2 * step)
                     for i in range(lo + step, hi - step, 2 * step):
                         add(i, i + step)
+                else:
+                    add(lo, lo + step)
 
             def sortseg(lo, hi):
                 if hi - lo <= 1:
@@ -318,7 +321,7 @@ def main() -> None:
                   f"(l1={l1_summary['ndcg@10']:.5f}) {time.perf_counter() - T0:.0f}s",
                   flush=True)
 
-        # ---- 单用户时延探针（实际场景口径：独占卡、单批 ~11 对、10 轮）----
+        # ---- 单用户时延探针（独占卡、单批 ~11 对、全部调度轮次）----
         if args.reranker == "d3" and pos_valid:
             st = states[0]
             texts0 = [opt_text(int(new_top[0, k])) for k in range(topk)]

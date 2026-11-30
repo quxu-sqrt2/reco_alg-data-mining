@@ -87,15 +87,17 @@ python scripts/jev_train.py \
 ```bash
 # L1 = Graph-hybrid + L2 = stage-3
 python scripts/build_goodreads_l2_v2.py \
-  --users 6000 --topk 30 --l1-mode hybrid \
+  --users 6000 --topk 30 --seed 0 --l1-mode hybrid \
   --l2-method pairs --l2-sort network --pairs-chunk 384 \
-  --adapter outputs/pairwise_s3/adapter_ep0
+  --adapter outputs/pairwise_s3/adapter_ep0 \
+  --out outputs/gr_l2v2_profile_6000_k30_hybrid_s3_15r178.json
 
-# L1 = GraphEns + L2 = stage-3（最强方法）
+# L1 = GraphEns + L2 = stage-3（与上一项并行时使用另一张 GPU）
 python scripts/build_goodreads_l2_v2.py \
-  --users 6000 --topk 30 --l1-mode ensemble \
+  --users 6000 --topk 30 --seed 0 --l1-mode ensemble \
   --l2-method pairs --l2-sort network --pairs-chunk 384 \
-  --adapter outputs/pairwise_s3/adapter_ep0
+  --adapter outputs/pairwise_s3/adapter_ep0 \
+  --out outputs/gr_l2v2_profile_6000_k30_ensemble_s3_15r178.json
 ```
 
 ### 7. 附加实验
