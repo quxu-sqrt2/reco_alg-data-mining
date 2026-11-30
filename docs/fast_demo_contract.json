@@ -10,7 +10,7 @@
     "demo_goodreads/l2engine.js": "bb22c5840e9f1b1ec1350115c0ecde8eb22ea77cccae70b41f34ad8937f11122",
     "scripts/goodreads_l2_inference.py": "8cec6a20be1edd7e52abd8d93b102f59e1c33b9663dd66ee15a580cc26112742",
     "tests/test_home_l2_engine.mjs": "49517ec01ebfa788ba37c6782495b9e21da57659ace5a4c654c07d39af9896f4",
-    "demo_goodreads/用法.md": "4170cc9f74d63573c9f18b1db661034978ee783f28742d4d734f5c10743f745b"
+    "demo_goodreads/用法.md": "1195e9d9d4c164fdfa5d8ae155746081ecaee6631f7a12b3ba1de56c05746044"
   },
-  "home_inline_sha256": "cb576ff86fcfbf01a17a49ca2db3d972de0b803eb8724832c3a08f67664a949d"
+  "home_inline_sha256": "35cbfb7150626c7a52aafa3458cf11039a2d742b7e437ae1764a3d6b85afe246"
 }

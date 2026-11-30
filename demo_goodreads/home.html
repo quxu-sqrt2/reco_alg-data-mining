@@ -378,7 +378,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
       + '再交给决策模型。OpenAI 兼容接口。</p>'
       + '<label>Base URL</label><input id="cfg-llm-base" placeholder="http://localhost:3001/v1">'
       + '<label>API Key</label><input id="cfg-llm-key" type="password">'
-      + '<label>Model</label><input id="cfg-llm-model" placeholder="auto">'
+      + '<label>Model</label><input id="cfg-llm-model" placeholder="模型名称（必填）" required>'
       + '<div class="row"><button class="btn small" id="test-llm" type="button">测试连接</button><span id="test-llm-msg" class="mini"></span></div></div>'
       + '<div class="panel"><h3>本地决策模型网关（L2）</h3>'
       + '<p class="desc">startlux_decision 两两决策服务，用于对图推荐 top-30 逐轮重排。</p>'
@@ -399,6 +399,12 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
       cfg.l2_base = el.querySelector('#cfg-l2-base').value.trim();
       cfg.l2_key = el.querySelector('#cfg-l2-key').value.trim();
     }
+    ['#cfg-llm-base', '#cfg-llm-key', '#cfg-llm-model', '#cfg-l2-base', '#cfg-l2-key'].forEach(function(id){
+      el.querySelector(id).addEventListener('input', function(){
+        collect(); saveCfg();
+        el.querySelector('#cfg-msg').textContent = '已自动保存到本浏览器。';
+      });
+    });
     el.querySelector('#save-cfg').addEventListener('click', function(){
       collect(); saveCfg();
       el.querySelector('#cfg-msg').textContent = '已保存到本浏览器。';
@@ -407,7 +413,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
       localStorage.removeItem(CFG_KEY); cfg = loadCfg(); showSettings();
     });
     el.querySelector('#test-l2').addEventListener('click', async function(){
-      collect();
+      collect(); saveCfg();
       var msg = el.querySelector('#test-l2-msg'); msg.textContent = '连接中…'; msg.className='mini';
       try{
         var r = await fetch(cfg.l2_base.replace(/\/+$/,'')+'/health', {headers:{'Authorization':'Bearer '+cfg.l2_key}});
@@ -417,7 +423,7 @@ summary{cursor:pointer;color:var(--ink);font-size:13.5px}
       }catch(e){ msg.textContent = '失败：'+e.message; msg.className='mini test-bad'; }
     });
     el.querySelector('#test-llm').addEventListener('click', async function(){
-      collect();
+      collect(); saveCfg();
       var msg = el.querySelector('#test-llm-msg'); msg.textContent = '连接中…'; msg.className='mini';
       try{
         var r = await fetch(cfg.llm_base.replace(/\/+$/,'')+'/models', {headers:{'Authorization':'Bearer '+cfg.llm_key}});
